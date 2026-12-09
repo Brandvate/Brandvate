@@ -1,3 +1,4 @@
+import { initSparkLattice } from "./sparkLattice.js";
 import { services } from "./data.js";
 
 const sections = ["header", "hero", "services", "package", "cta", "footer"];
@@ -31,3 +32,4 @@ async function loadSection(name) {
 const els = await Promise.all(sections.map(loadSection));
 els.forEach(el => app.appendChild(el));
 sections.forEach(name => render[name]?.());
+initSparkLattice(document.getElementById("hero-bg"), { accent: "#7c3aed" });
