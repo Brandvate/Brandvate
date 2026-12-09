@@ -1,0 +1,21 @@
+BRANDVATE — FILE GUIDE (dummy landing page)
+===========================================
+
+index.html
+  Header (brand, gooey nav, "Get a Quote", mobile menu) + one hero section holding the Spark Lattice background.
+
+css/
+  01-global-base-header-buttons.css   Variables, base rules, header, buttons.
+  02-landing-hero.css                 Hero + lattice canvas sizing.
+  09-rubber-navigation.css            Gooey navigation styles (unchanged from the original).
+  13-mobile-final.css                 Mobile header / nav rules.
+
+js/
+  01-mobile-menu.js                   Mobile menu toggle.
+  02-spark-lattice.js                 Spark Lattice background. Settings are in the OPTS block at the top.
+  09-rubber-navigation.js             Gooey navigation animation (unchanged from the original).
+
+assets/ , pages/
+  Empty folders, ready for images, documents and sub-pages.
+
+Nav links (#services, #packages, #work, #about, #contact) are placeholders; add sections or pages with those ids later.

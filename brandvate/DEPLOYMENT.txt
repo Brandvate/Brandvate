@@ -1,0 +1,2 @@
+STATIC DEPLOYMENT
+Plain HTML/CSS/JS, no build step. Vercel: Framework "Other", no build command. Netlify: publish directory ".". GitHub Pages: upload to repo root.
