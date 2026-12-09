@@ -1,0 +1,6 @@
+.services { background: var(--purple-50); }
+.services__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.card__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px;
+              border-radius: 12px; background: var(--purple-50); color: var(--purple-500); font-size: 1.3rem; }
+.services .card h3 { margin-bottom: 8px; }
+.services .card p  { color: var(--muted); }

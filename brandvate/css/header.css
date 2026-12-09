@@ -1,0 +1,6 @@
+.header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.85); backdrop-filter: blur(10px); border-bottom: 1px solid #ece8f7; }
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.header__logo { font-size: 1.4rem; font-weight: 800; color: var(--purple-700); }
+.header__nav { display: flex; align-items: center; gap: 28px; font-weight: 500; }
+.header__nav .btn { padding: 10px 22px; color: #fff; }
+@media (max-width: 600px) { .header__nav a:not(.btn) { display: none; } }

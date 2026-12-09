@@ -1,0 +1,9 @@
+.package { background: var(--purple-900); color: #fff; }
+.package__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.package h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.package p  { color: var(--purple-300); margin: 12px 0 28px; }
+.package__list { display: grid; gap: 12px; }
+.package__list li { display: flex; align-items: center; gap: 16px; padding: 16px 20px;
+                    border: 1px solid rgba(255,255,255,.15); border-radius: var(--radius); background: rgba(255,255,255,.05); }
+.package__list span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--purple-500); font-weight: 700; }
+@media (max-width: 800px) { .package__inner { grid-template-columns: 1fr; } }
