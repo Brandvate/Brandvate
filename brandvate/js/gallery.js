@@ -60,13 +60,17 @@ const c = document.querySelector('canvas'), g = c.getContext('2d', { alpha: fals
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let w, h, d, p = 0, target = 0, dirty = true;
 
-function range() { return Math.max(1, document.documentElement.scrollHeight - innerHeight); }
-function readScroll() { target = clamp(scrollY / range(), 0, 1) * TRAVEL; dirty = true; }
+const section = document.querySelector('.gallery'); // the tall block that drives the walk
+function range() { return Math.max(1, section.offsetHeight - innerHeight); }
+function readScroll() {
+  const t = clamp(-section.getBoundingClientRect().top / range(), 0, 1) * TRAVEL;
+  if (t !== target) { target = t; dirty = true; }
+}
 function resize() {
   w = c.clientWidth; h = c.clientHeight;
   d = Math.min(devicePixelRatio || 1, w < 700 ? MAX_DPR.mobile : MAX_DPR.desktop);
   c.width = Math.round(w * d); c.height = Math.round(h * d);
-  g.setTransform(d, 0, 0, d, 0, 0); readScroll();
+  g.setTransform(d, 0, 0, d, 0, 0); readScroll(); dirty = true;
 }
 addEventListener('resize', resize);
 addEventListener('scroll', readScroll, { passive: true });
@@ -75,7 +79,7 @@ resize(); p = target;
 ROOMS.forEach((room, i) => {
   const b = document.createElement('button');
   b.setAttribute('aria-label', `Go to ${room.title}`);
-  b.onclick = () => scrollTo({ top: range() * i / (ROOMS.length - 1), behavior: reduced.matches ? 'instant' : 'smooth' });
+  b.onclick = () => scrollTo({ top: scrollY + section.getBoundingClientRect().top + range() * i / (ROOMS.length - 1), behavior: reduced.matches ? 'instant' : 'smooth' });
   dots.append(b);
 });
 
