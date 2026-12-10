@@ -1,5 +1,0 @@
-/* ===== Landing hero: curved scroll gallery ===== */
-/* The hero is tall; the canvas sticks to the screen while you scroll through it. */
-.hero{position:relative;height:900vh;background:#0b0518}
-.curve-gallery{position:sticky;top:0;width:100%;height:100vh;height:100svh;display:block;max-width:none;touch-action:pan-y;cursor:grab}
-.curve-gallery:active{cursor:grabbing}
