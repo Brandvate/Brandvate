@@ -1,6 +1,6 @@
 /* Shared header and footer, injected on every page so they are written once. */
 (function () {
-  const links = [["index.html", "Home"], ["services.html", "Services"], ["packages.html", "Packages"], ["contact.html", "Contact"]];
+const links = [["index.html", "Home"], ["about.html", "About Us"], ["services.html", "Services"], ["packages.html", "Packages"], ["contact.html", "Contact"]];
   const page = location.pathname.split("/").pop() || "index.html";
   const nav = links.map(([href, label]) =>
     `<a href="${href}"${href === page ? ' aria-current="page"' : ""}>${label}</a>`).join("");
