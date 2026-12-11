@@ -65,6 +65,12 @@ footer{border-top:1px solid #ffffff1a;padding:3rem 0;color:var(--muted)}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:2rem}
 .foot>div:nth-child(2){display:grid;gap:.4rem;align-content:start}
 .foot a{text-decoration:none}.fine{font-size:.85rem;margin-top:1rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem}
+.split p{margin:.8rem 0}
+.split .btn{margin-top:.6rem}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.values article{background:#fff;border-radius:var(--r);border-top:3px solid var(--purple);padding:2rem}
+.values p{color:#5a4768;margin-top:.5rem}
 @media(max-width:860px){
   .hero .wrap,.cats,.packs,.foot{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
