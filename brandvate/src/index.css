@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 12 12 12;
+  --fg: 215 226 234;
+  --alt: 255 255 255;
+  --alt-fg: 12 12 12;
+  --gradient-from: #646973;
+  --gradient-to: #bbccd7;
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg: 245 247 250;
+  --fg: 12 12 12;
+  --alt: 12 12 12;
+  --alt-fg: 215 226 234;
+  --gradient-from: #0c0c0c;
+  --gradient-to: #646973;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  background: rgb(var(--bg));
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, var(--gradient-from) 0%, var(--gradient-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
