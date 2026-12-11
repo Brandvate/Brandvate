@@ -3,7 +3,7 @@ import { navLinks, site } from '../../data/site'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-fg/10 bg-bg px-6 py-10 md:px-10">
+    <footer className="bg-bg px-6 pb-36 pt-10 md:px-10">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 text-fg md:flex-row">
         <Link to="/" className="text-2xl font-black uppercase tracking-tight">
           {site.name}
