@@ -1,6 +1,6 @@
 import { site } from '../data/site'
 
-const accent = 'font-extrabold italic text-[#FF5C77]'
+const accent = 'font-extrabold italic text-[#45556C]'
 
 export default function HeroSection() {
   return (
