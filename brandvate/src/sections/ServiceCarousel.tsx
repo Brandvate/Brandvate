@@ -41,7 +41,7 @@ export default function ServiceCarousel() {
     <section ref={section} id="services" className="relative z-10 h-screen overflow-hidden px-6 pt-28 md:px-10">
       <div className="flex h-full flex-col gap-6 pb-12 md:flex-row md:items-center md:gap-0">
         <h2 className="mt-2 text-5xl font-semibold leading-none tracking-tight md:mt-0 md:w-1/3 md:text-6xl lg:text-7xl">
-          Our <em className="font-extrabold italic text-[#FF5C77]">Services</em>
+          Our <em className="font-extrabold italic text-[#45556C]">Services</em>
         </h2>
         <p className="max-w-xs text-sm font-light leading-relaxed md:absolute md:right-10 md:top-28 md:text-right md:text-base">
           From the first sketch to the final deploy, one team for every layer of your product.
