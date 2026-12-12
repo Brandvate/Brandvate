@@ -148,7 +148,7 @@ export default function ParticleField({ ready }: { ready: boolean }) {
       const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z
       const wide = camera.aspect >= 1
       const k = flow.intro
-      points.position.set(wide ? THREE.MathUtils.lerp(halfH * camera.aspect * 0.36, -halfH * camera.aspect * 0.62, k) : 0,
+      points.position.set(wide ? THREE.MathUtils.lerp(0, -halfH * camera.aspect * 0.62, k) : 0,
         wide ? 0 : THREE.MathUtils.lerp(-halfH * 0.42, halfH * 0.3, k), 0)
       points.scale.setScalar(THREE.MathUtils.lerp(wide ? 1 : 0.7, wide ? 0.72 : 0.55, k))
 
