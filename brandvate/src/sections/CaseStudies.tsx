@@ -8,7 +8,7 @@ export default function CaseStudies() {
   return (
     <section id="cases" className="relative z-10 bg-black px-6 py-32 md:px-10">
       <h2 className="mb-16 text-5xl font-semibold tracking-tight md:text-6xl">
-        Case <em className="font-extrabold italic text-[#FF5C77]">Studies</em>
+        Case <em className="font-extrabold italic text-[#45556C]">Studies</em>
       </h2>
 
       <div className="grid gap-12 md:grid-cols-2">
