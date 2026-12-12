@@ -19,9 +19,9 @@
 }
 
 @layer base {
-  h1,
+   h1,
   h2 {
-    @apply text-[#FF2E51];
+    @apply text-[#314158];
   }
 
   h3,
