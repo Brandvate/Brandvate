@@ -41,7 +41,7 @@ export default function MarqueeSection() {
   return (
     <section ref={ref} className="flex flex-col gap-6 overflow-hidden bg-bg pb-10 pt-24 sm:pt-32 md:pt-40">
       <MarqueeRow words={rowOneWords} x={offset - 3000} className="text-fg" />
-      <MarqueeRow words={rowTwoWords} x={-offset} className="text-[#FF2E51]" />
+      <MarqueeRow words={rowTwoWords} x={-offset} className="text-[#314158]" />
     </section>
   )
 }
