@@ -23,16 +23,6 @@ export interface Project {
   hue: number
 }
 
-export interface BlogPost {
-  slug: string
-  title: string
-  category: string
-  date: string
-  hue: number
-  excerpt: string
-  content: string[]
-}
-
 export interface ProcessStep {
   number: string
   title: string
