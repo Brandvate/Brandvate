@@ -31,13 +31,9 @@ export default function ServicesSection() {
             marketing together. Whether you're starting from scratch, strengthening your existing presence or looking
             for a specific service, Brandvate has you covered.
           </p>
-          <button
-            type="button"
-            onClick={() => document.getElementById('service-list')?.scrollIntoView({ behavior: 'smooth' })}
-            className="rounded-full border border-fg/40 px-8 py-3 text-xs font-medium uppercase tracking-widest transition-colors hover:border-fg sm:text-sm"
-          >
-            Explore Our Services ↓
-          </button>
+          <GradientButton onClick={() => document.getElementById('service-list')?.scrollIntoView({ behavior: 'smooth' })}>
+            Explore Our Services
+          </GradientButton>
         </FadeIn>
       </section>
 
@@ -63,7 +59,7 @@ export default function ServicesSection() {
                   ))}
                 </ul>
                 <div className="mt-3">
-                  <GradientButton to="/contact">{cta} ↗</GradientButton>
+                  <GradientButton to="/contact">{cta}</GradientButton>
                 </div>
               </div>
             </FadeIn>
@@ -96,8 +92,8 @@ export default function ServicesSection() {
           you need, whenever you need it.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <GradientButton to="/packages">Explore Packages ↗</GradientButton>
-          <GradientButton to="/contact">Customise My Services ↗</GradientButton>
+          <GradientButton to="/packages">Explore Packages</GradientButton>
+          <GradientButton to="/contact">Customise My Services</GradientButton>
         </div>
       </section>
 
@@ -111,7 +107,7 @@ export default function ServicesSection() {
         <p className={`${intro} mb-10`}>
           Have a project in mind or unsure which service your business needs? Let's figure it out together.
         </p>
-        <GradientButton to="/contact">Let's Talk ↗</GradientButton>
+        <GradientButton to="/contact">Let's Talk</GradientButton>
       </section>
     </>
   )
