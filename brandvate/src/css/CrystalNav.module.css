@@ -15,7 +15,7 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: repeat(6, 1fr); /* equal columns, as wide as the longest label */
+  grid-template-columns: repeat(5, 1fr); /* equal columns, as wide as the longest label */
   isolation: isolate;
   width: max-content;
   max-width: 100%;
