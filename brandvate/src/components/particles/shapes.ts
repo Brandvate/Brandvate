@@ -179,10 +179,10 @@ export function buildWordmark(count: number, text = 'Brandvate'): Float32Array {
 
   const out = new Float32Array(count * 3)
   if (!lit.length) return out
-  const scale = 6.4 / (maxX - minX), cx = (minX + maxX) / 2, cy = (minY + maxY) / 2
+  const scale = 9 / (maxX - minX), cx = (minX + maxX) / 2, cy = (minY + maxY) / 2
   for (let i = 0; i < count; i++) {
     const px = lit[Math.floor(r() * lit.length)]
-    out[i * 3] = ((px % W) - cx + r() - 0.5) * scale
+    out[i * 3] = ((px % W) - cx + r() - 0.5) * scale - 1
     out[i * 3 + 1] = -(Math.floor(px / W) - cy + r() - 0.5) * scale
     out[i * 3 + 2] = between(-0.05, 0.05)
   }
