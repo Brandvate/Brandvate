@@ -10,10 +10,12 @@ const stages = [
   { title: 'Accelerate Your Growth', services: ['Meta Ads', 'Lead Generation', 'Remarketing', 'Analytics'] },
 ]
 
-// timing (seconds): change these to make it faster or slower
+// SPEED: higher is faster. K: size of the ghost.
+const SPEED = 1.8
+const K = 0.7
 const STEP = 2.3 // time spent on each card
 const JUMP = 0.8
-const LOOP = stages.length * STEP + 2
+const LOOP = stages.length * STEP + 1.5 // then it replays
 const SIZE = 130 // ghost canvas, px
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
@@ -90,8 +92,8 @@ export default function JourneyGhost() {
     const ctx = cv?.getContext('2d')
     if (!root || !cv || !ctx) return
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    cv.width = cv.height = SIZE * dpr
-    ctx.scale(dpr, dpr)
+    cv.width = cv.height = SIZE * K * dpr
+    ctx.scale(K * dpr, K * dpr)
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const render = (t: number) => {
@@ -106,9 +108,9 @@ export default function JourneyGhost() {
       const from = i ? seats[i - 1] : { x: seats[0].x, y: -90 }
       const e = clamp(local / JUMP)
       const x = from.x + (seats[i].x - from.x) * e
-      const y = from.y + (seats[i].y - from.y) * e - (i ? 110 * 4 * e * (1 - e) : 0)
+      const y = from.y + (seats[i].y - from.y) * e - (i ? 70 * 4 * e * (1 - e) : 0)
       const squash = e < 1 ? -0.08 * Math.sin(e * Math.PI) : 0.22 * bump(local - JUMP - 0.05) + 0.1 * bump(local - 1.25)
-      cv.style.transform = `translate(${x - 65}px, ${y - 105}px)`
+      cv.style.transform = `translate(${x - 65 * K}px, ${y - 105 * K}px)`
       drawGhost(ctx, t, local > 1.15 && local < 1.9, squash, e < 1 ? Math.sign(seats[i].x - from.x) * 3 : 0)
 
       els.forEach((el, n) => {
@@ -144,7 +146,7 @@ export default function JourneyGhost() {
     let start: number | null = null
     const tick = (now: number) => {
       start ??= now
-      render(((now - start) / 1000) % LOOP)
+      render((((now - start) / 1000) * SPEED) % LOOP)
       raf = requestAnimationFrame(tick)
     }
     // plays only while on screen, and starts from the first card each time
@@ -173,26 +175,26 @@ export default function JourneyGhost() {
           </h2>
         </FadeIn>
 
-        <div ref={box} className="relative mt-20 flex flex-col">
+        <div ref={box} className="relative mx-auto mt-14 flex max-w-2xl flex-col">
           <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none">
             {stages.slice(1).map((s, i) => (
               <path key={s.title} ref={(el) => { lines.current[i] = el }} stroke="#19b5b5" strokeWidth="1.6" style={{ filter: 'drop-shadow(0 0 5px #008080)' }} />
             ))}
           </svg>
-          <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute left-0 top-0" style={{ width: SIZE, height: SIZE }} />
+          <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute left-0 top-0" style={{ width: SIZE * K, height: SIZE * K }} />
           {stages.map((stage, i) => (
             <div
               key={stage.title}
               ref={(el) => { cards.current[i] = el }}
-              className={`relative z-10 w-[92%] rounded-3xl border border-[#008080]/50 bg-gradient-to-b from-[#008080]/20 to-black/70 p-5 opacity-0 backdrop-blur-xl md:w-[48%] ${
+              className={`relative z-10 w-[92%] rounded-2xl border border-[#008080]/50 bg-gradient-to-b from-[#008080]/20 to-black/70 px-4 py-3 opacity-0 backdrop-blur-xl md:w-[48%] ${
                 i % 2 ? 'self-end' : 'self-start'
-              } ${i ? 'mt-20 md:-mt-4' : ''}`}
+              } ${i ? 'mt-14 md:-mt-3' : ''}`}
             >
               <span className="font-sans text-xs font-semibold tracking-widest text-[#19b5b5]">0{i + 1}</span>
-              <h3 className="font-sans text-xl font-semibold text-white">{stage.title}</h3>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
+              <h3 className="font-sans text-base font-semibold text-white">{stage.title}</h3>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
                 {stage.services.map((service) => (
-                  <li key={service} className="rounded-full border px-3 py-1 font-sans text-sm text-white">{service}</li>
+                  <li key={service} className="rounded-full border px-2.5 py-0.5 font-sans text-xs text-white">{service}</li>
                 ))}
               </ul>
             </div>
