@@ -8,6 +8,9 @@ import Loader from '../sections/Loader'
 import HeroSection from '../sections/HeroSection'
 import ServiceCarousel from '../sections/ServiceCarousel'
 import CaseStudies from '../sections/CaseStudies'
+import PackagesSection from '../sections/PackagesSection'
+import AboutSection from '../sections/AboutSection'
+import ContactSection from '../sections/ContactSection'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -44,6 +47,9 @@ export default function Home() {
       <HeroSection />
       <ServiceCarousel />
       <CaseStudies />
+      <PackagesSection />
+      <AboutSection />
+      <ContactSection />
       <ParticleField ready={ready} />
     </div>
   )
