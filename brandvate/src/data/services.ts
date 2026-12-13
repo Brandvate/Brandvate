@@ -3,30 +3,47 @@ import type { Service } from '../types'
 export const services: Service[] = [
   {
     number: '01',
-    name: 'Logo & Brand Design',
+    name: 'Logo Design & Branding',
+    headline: 'Give Your Business an Identity.',
     description:
-      'A memorable logo and a complete visual identity, with colours, typography and guidelines, so your business looks the same and looks professional everywhere.',
-    includes: ['Logo concepts', 'Colour & type system', 'Brand guidelines'],
+      'Every memorable brand begins with a distinctive identity. We transform your ideas, values and personality into meaningful visual experiences that help your business stand out, build recognition and leave a lasting impression.',
+    includes: ['Custom Logo Design', 'Brand Identity Development', 'Colour Palette & Typography', 'Brand Guidelines', 'Business Cards & Stationery', 'Packaging Design', 'Brand Refresh & Rebranding'],
+    cta: 'Build My Brand',
   },
   {
     number: '02',
-    name: 'Website Development',
+    name: 'Website Design & Development',
+    headline: 'Designed to Impress. Built to Convert.',
     description:
-      'Fast, mobile-first websites designed to turn visitors into enquiries, from a clean business site to a full online store.',
-    includes: ['Custom design', 'Responsive build', 'Speed & security'],
+      'Your website is often the first interaction customers have with your business. We create visually engaging, responsive and performance-focused websites that communicate your brand, simplify navigation and turn visitors into potential customers.',
+    includes: ['Custom Website Design', 'Business & Corporate Websites', 'E-commerce Development', 'Landing Pages', 'Portfolio Websites', 'UI/UX Design', 'Website Redesign', 'Domain & Hosting Setup', 'Website Maintenance & Support'],
+    cta: 'Build My Website',
   },
   {
     number: '03',
-    name: 'SEO: Basic to Advanced',
+    name: 'Basic SEO',
+    headline: 'Get Found Where It Matters.',
     description:
-      'Start with a solid on-page foundation, then grow into technical SEO, content and link building that keeps you ranking above competitors.',
-    includes: ['Audit & keywords', 'Technical & local SEO', 'Links & monthly reports'],
+      'A beautiful website deserves to be discovered. We establish a strong SEO foundation that helps search engines understand your website, improves online visibility and makes it easier for potential customers to find your business.',
+    includes: ['Keyword Research', 'On-Page SEO', 'Meta Titles & Descriptions', 'Image Optimisation', 'Sitemap & Robots.txt Setup', 'Google Search Console Setup', 'Google Analytics Integration', 'Basic Local SEO'],
+    cta: 'Improve My Visibility',
   },
   {
     number: '04',
-    name: 'Digital Marketing',
+    name: 'Advanced SEO',
+    headline: 'Stay Visible. Stay Ahead.',
     description:
-      'Social media, paid ads, email and content that bring the right audience to your door and keep them coming back.',
-    includes: ['Social media', 'Google & Meta ads', 'Email & content'],
+      'Take your organic presence further with advanced search optimisation. We combine technical improvements, competitor research, content strategies and performance analysis to attract relevant traffic and support sustainable business growth.',
+    includes: ['Comprehensive SEO Audits', 'Advanced Keyword Research', 'Technical SEO', 'Competitor Analysis', 'Backlink Strategy', 'Schema Markup', 'Core Web Vitals Optimisation', 'Local SEO & Google Business Profile', 'AI Search Optimisation', 'Monthly Performance Reporting'],
+    cta: 'Grow My Rankings',
+  },
+  {
+    number: '05',
+    name: 'Digital Marketing & Social Media Management',
+    headline: 'From Attention to Action.',
+    description:
+      'From creative posts and engaging reels to targeted advertising and lead generation campaigns, we manage your digital marketing from start to finish. We combine creative storytelling with audience insights to build awareness, generate enquiries and strengthen customer relationships.',
+    includes: ['Social Media Management', 'Content Planning & Strategy', 'Creative Posts & Carousels', 'Reels & Video Editing', 'Caption Writing & Hashtag Research', 'Content Scheduling & Publishing', 'Meta Ads & Google Ads', 'Lead Generation Campaigns', 'Audience Targeting & Retargeting', 'Community Management', 'Campaign Optimisation', 'Analytics & Monthly Reports'],
+    cta: 'Grow My Business',
   },
 ]
