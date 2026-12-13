@@ -5,7 +5,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { buildShapes } from './shapes'
+import { buildShapes, buildWordmark } from './shapes'
 
 /** Global animation speed (1 = original). */
 const SPEED = 0.35
@@ -14,9 +14,9 @@ const SPEED = 0.35
 export const flow = { intro: 0, svc: 0, fade: 1, assemble: 0 }
 
 const vertexShader = /* glsl */ `
-  uniform float uTime, uProgress, uAssemble, uPx, uLogo, uPulse;
+  uniform float uTime, uProgress, uAssemble, uPx, uLogo, uPulse, uWord;
   uniform vec3 uMouse;
-  attribute vec3 aFrom, aTo;
+  attribute vec3 aFrom, aTo, aWord;
   attribute vec4 aRand;
   varying float vRot, vGlint;
   varying vec3 vColor;
@@ -25,7 +25,7 @@ const vertexShader = /* glsl */ `
 
   void main() {
     float t = smoothstep(0.0, 1.0, uProgress);
-    vec3 p = mix(aFrom, aTo, t);
+    vec3 p = mix(mix(aFrom, aWord, uWord * uLogo), aTo, t);
 
     // burst apart at the middle of the morph, then reassemble
     float burst = sin(3.14159 * t);
@@ -38,8 +38,8 @@ const vertexShader = /* glsl */ `
     // loader: particles assemble from random positions
     vec3 scatter = (vec3(h(aRand.w * 12.9), h(aRand.x * 78.2), h(aRand.y * 37.7)) - 0.5) * 28.0;
     p = mix(scatter, p, smoothstep(0.0, 1.0, clamp(uAssemble * 1.6 - aRand.w * 0.6, 0.0, 1.0)));
-    
-    // periodic scatter: the logo bursts apart, then re-forms
+
+    // periodic scatter: the hero shape bursts apart, then re-forms
     p += (vec3(h(aRand.z * 21.7), h(aRand.w * 63.1), h(aRand.x * 44.9)) - 0.5) * 9.0 * uPulse * uLogo * (1.0 - t);
 
     // cursor repulsion
@@ -57,7 +57,7 @@ const vertexShader = /* glsl */ `
     vec3 silver = mix(vec3(0.91, 0.925, 1.0), vec3(0.72, 0.753, 1.0), h(aRand.w * 3.1));
     vec3 violet = mix(vec3(0.486, 0.424, 0.941), vec3(0.294, 0.247, 0.82), h(aRand.x * 6.7));
     vColor = h(aRand.z * 9.7) > 0.88 ? violet : silver;
-    vColor = mix(vColor, vec3(0.0, 0.502, 0.502), uLogo * (1.0 - t)); // logo teal #008080, fades to silver as it morphs
+    vColor = mix(vColor, vec3(0.0, 0.502, 0.502), uLogo * (1.0 - t) * (1.0 - uWord)); // logo teal #008080; the name stays white
   }
 `
 
@@ -92,16 +92,23 @@ export default function ParticleField({ ready }: { ready: boolean }) {
     const scene = new THREE.Scene()
 
     const shapes = buildShapes(count).map((array) => new THREE.BufferAttribute(array, 3))
+    const word = new THREE.BufferAttribute(buildWordmark(count), 3)
+    document.fonts.ready.then(() => {
+      ;(word.array as Float32Array).set(buildWordmark(count))
+      word.needsUpdate = true
+    })
     const rand = new Float32Array(count * 4).map(Math.random)
     const geometry = new THREE.BufferGeometry()
     geometry.setAttribute('position', shapes[0])
     geometry.setAttribute('aRand', new THREE.BufferAttribute(rand, 4))
     geometry.setAttribute('aFrom', shapes[0])
     geometry.setAttribute('aTo', shapes[1])
+    geometry.setAttribute('aWord', word)
 
     const uniforms = {
       uTime: { value: 0 }, uProgress: { value: 0 }, uAssemble: { value: 0 },
-      uPx: { value: dpr }, uLogo: { value: 1 }, uPulse: { value: 0 }, uMouse: { value: new THREE.Vector3(99, 99, 0) },
+      uPx: { value: dpr }, uLogo: { value: 1 }, uPulse: { value: 0 }, uWord: { value: 0 },
+      uMouse: { value: new THREE.Vector3(99, 99, 0) },
     }
     const material = new THREE.ShaderMaterial({
       uniforms, vertexShader, fragmentShader,
@@ -151,11 +158,11 @@ export default function ParticleField({ ready }: { ready: boolean }) {
       uniforms.uAssemble.value = flow.assemble
       uniforms.uTime.value = reduced ? 0 : gsap.ticker.time * SPEED
 
-      // hero: centre, large; services: left third, smaller
+      // hero: centre-right, large; services: left third, smaller
       const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z
       const wide = camera.aspect >= 1
       const k = flow.intro
-      points.position.set(wide ? THREE.MathUtils.lerp(0, -halfH * camera.aspect * 0.62, k) : 0,
+      points.position.set(wide ? THREE.MathUtils.lerp(1.8, -halfH * camera.aspect * 0.62, k) : 0,
         wide ? THREE.MathUtils.lerp(-0.7, 0, k) : THREE.MathUtils.lerp(-halfH * 0.42, halfH * 0.3, k), 0)
       points.scale.setScalar(THREE.MathUtils.lerp(wide ? 1.15 : 0.7, wide ? 0.72 : 0.55, k))
 
@@ -170,9 +177,11 @@ export default function ParticleField({ ready }: { ready: boolean }) {
 
     const ctx = gsap.context(() => {
       const scrub = reduced ? true : 1
-            if (!reduced) {
+      // every 5 s: scatter, then re-form as the other shape (logo <-> name)
+      if (!reduced) {
         gsap.timeline({ repeat: -1, repeatDelay: 2.2, delay: 5 })
           .to(uniforms.uPulse, { value: 1, duration: 1.2, ease: 'power2.out' })
+          .call(() => { uniforms.uWord.value = 1 - uniforms.uWord.value })
           .to(uniforms.uPulse, { value: 0, duration: 1.6, ease: 'power2.inOut' })
       }
       gsap.to(flow, { intro: 1, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub } })
@@ -194,7 +203,7 @@ export default function ParticleField({ ready }: { ready: boolean }) {
 
   useEffect(() => {
     if (!ready || flow.assemble === 1) return
-    const tween = gsap.to(flow, { assemble: 1, duration: 2.8, ease: 'power3.inOut' })
+    const tween = gsap.to(flow, { assemble: 1, duration: 2.8, ease: 'power2.inOut' })
     return () => void tween.kill()
   }, [ready])
 
