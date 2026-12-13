@@ -14,7 +14,7 @@ const SPEED = 0.35
 export const flow = { intro: 0, svc: 0, fade: 1, assemble: 0 }
 
 const vertexShader = /* glsl */ `
-  uniform float uTime, uProgress, uAssemble, uPx, uLogo;
+  uniform float uTime, uProgress, uAssemble, uPx, uLogo, uPulse;
   uniform vec3 uMouse;
   attribute vec3 aFrom, aTo;
   attribute vec4 aRand;
@@ -38,6 +38,9 @@ const vertexShader = /* glsl */ `
     // loader: particles assemble from random positions
     vec3 scatter = (vec3(h(aRand.w * 12.9), h(aRand.x * 78.2), h(aRand.y * 37.7)) - 0.5) * 28.0;
     p = mix(scatter, p, smoothstep(0.0, 1.0, clamp(uAssemble * 1.6 - aRand.w * 0.6, 0.0, 1.0)));
+    
+    // periodic scatter: the logo bursts apart, then re-forms
+    p += (vec3(h(aRand.z * 21.7), h(aRand.w * 63.1), h(aRand.x * 44.9)) - 0.5) * 9.0 * uPulse * uLogo * (1.0 - t);
 
     // cursor repulsion
     vec4 world = modelMatrix * vec4(p, 1.0);
@@ -98,7 +101,7 @@ export default function ParticleField({ ready }: { ready: boolean }) {
 
     const uniforms = {
       uTime: { value: 0 }, uProgress: { value: 0 }, uAssemble: { value: 0 },
-      uPx: { value: dpr }, uLogo: { value: 1 }, uMouse: { value: new THREE.Vector3(99, 99, 0) },
+      uPx: { value: dpr }, uLogo: { value: 1 }, uPulse: { value: 0 }, uMouse: { value: new THREE.Vector3(99, 99, 0) },
     }
     const material = new THREE.ShaderMaterial({
       uniforms, vertexShader, fragmentShader,
@@ -167,6 +170,11 @@ export default function ParticleField({ ready }: { ready: boolean }) {
 
     const ctx = gsap.context(() => {
       const scrub = reduced ? true : 1
+            if (!reduced) {
+        gsap.timeline({ repeat: -1, repeatDelay: 2.2, delay: 5 })
+          .to(uniforms.uPulse, { value: 1, duration: 1.2, ease: 'power2.out' })
+          .to(uniforms.uPulse, { value: 0, duration: 1.6, ease: 'power2.inOut' })
+      }
       gsap.to(flow, { intro: 1, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub } })
       gsap.to(flow, { fade: 0, ease: 'none', scrollTrigger: { trigger: '#cases', start: 'top bottom', end: 'top 35%', scrub: true } })
     })
