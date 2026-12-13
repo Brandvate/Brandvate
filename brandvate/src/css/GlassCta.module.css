@@ -1,0 +1,179 @@
+/* Teal glass call-to-action: crystal sweep, kinetic letters, springy magnetic movement */
+.stage {
+  width: min(440px, 100vw);
+  height: 210px;
+  display: grid;
+  place-items: center;
+  perspective: 850px;
+}
+
+.cta {
+  --x: 28%;
+  --b: 72%;
+  --angle: 120deg;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: min(310px, 82vw);
+  height: 76px;
+
+  border: 1px solid transparent;
+  border-radius: 60px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(165deg, #18181c 0%, #0b0b0e 28%, #030304 55%, #08080a 80%, #111115 100%) padding-box,
+    linear-gradient(var(--angle), #008080, #00808033, #008080) border-box;
+
+  color: #f8f8fa;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: 0 0 30px -18px #008080;
+
+  transition: box-shadow 0.5s;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* crystal reflections */
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 28% 12% at var(--x) 0%, #00808099, transparent);
+}
+
+/* specular highlights */
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 18% 2px at var(--b) 99%, #008080, transparent);
+}
+
+.cta:hover {
+  box-shadow: 0 0 38px -16px #008080;
+}
+
+.cta:focus-visible {
+  outline: 2px solid #008080;
+  outline-offset: 6px;
+}
+
+/* crystal sweep */
+.sweep {
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  width: 32%;
+  left: -55%;
+  transform: skewX(-28deg);
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, #00808055, transparent);
+}
+
+.play .sweep {
+  animation: crystalSweep 1.15s cubic-bezier(.25, .65, .25, 1) forwards;
+}
+
+@keyframes crystalSweep {
+  0% { left: -55%; }
+  100% { left: 135%; }
+}
+
+/* kinetic typography */
+.text {
+  display: flex;
+  position: relative;
+  z-index: 3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.letter {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform;
+}
+
+.play .letter {
+  animation: letterWave 0.62s cubic-bezier(.2, .75, .3, 1) both;
+  animation-delay: calc(70ms + var(--i) * 35ms);
+}
+
+@keyframes letterWave {
+  0%, 100% { transform: translateY(0); }
+  32% { transform: translateY(-6px); color: #008080; }
+  60% { transform: translateY(2px); }
+  82% { transform: translateY(-1px); }
+}
+
+.arrow {
+  position: relative;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(.2, .8, .2, 1), filter 0.4s;
+}
+
+.cta:hover .arrow {
+  transform: translate(5px, -5px);
+  filter: drop-shadow(0 0 4px #008080);
+}
+
+/* click ripple */
+.ripple {
+  position: absolute;
+  width: 660px;
+  height: 660px;
+  margin: -330px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle closest-side, transparent 91%, #008080 95%, transparent 99%);
+  animation: rippleOut 0.95s cubic-bezier(.14, .6, .28, 1) forwards;
+}
+
+@keyframes rippleOut {
+  from { transform: scale(0.01); opacity: 1; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  .cta { height: 64px; font-size: 16px; gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta, .cta * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* everywhere except the About buttons: same button, without the big space around it */
+.compact {
+  width: 310px;
+  max-width: 100%;
+  height: auto;
+}
+
+.compact .cta {
+  width: 100%;
+}
+
+:global(.text-center) .compact {
+  margin-inline: auto;
+}
