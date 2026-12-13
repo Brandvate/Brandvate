@@ -1,10 +1,14 @@
 import { Check } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
 import GradientButton from '../components/common/GradientButton'
 import { packages } from '../data/packages'
 
 export default function PackagesSection() {
+  // the home page reuses this section, so the claw machine is limited to /packages
+  const showClaw = useLocation().pathname.replace(/\/$/, '') === '/packages'
+
   return (
     <section className="relative z-10 -mt-10 rounded-t-[40px] bg-bg px-5 py-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:py-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:py-32">
       <SectionHeading className="mb-6">Packages</SectionHeading>
@@ -44,22 +48,24 @@ export default function PackagesSection() {
       </div>
 
       {/* claw machine: cropped to its card so it shows as large as possible */}
-      <div
-        className="relative mx-auto mt-16 aspect-[7/5] w-full max-w-[min(64rem,calc((100vh-90px)*1.4))] overflow-hidden"
-        // soft edges, so no box is visible around the machine
-        style={{
-          maskImage:
-            'linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent)',
-          maskComposite: 'intersect',
-        }}
-      >
-        <iframe
-          src="/perihel-claw.html"
-          title="Pick your plan claw machine"
-          loading="lazy"
-          className="absolute left-[-18.57%] top-[-4%] h-[108%] w-[137.14%] max-w-none border-0"
-        />
-      </div>
+      {showClaw && (
+        <div
+          className="relative mx-auto mt-16 aspect-[7/5] w-full max-w-[min(64rem,calc((100vh-90px)*1.4))] overflow-hidden"
+          // soft edges, so no box is visible around the machine
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent)',
+            maskComposite: 'intersect',
+          }}
+        >
+          <iframe
+            src="/perihel-claw.html"
+            title="Pick your plan claw machine"
+            loading="lazy"
+            className="absolute left-[-18.57%] top-[-4%] h-[108%] w-[137.14%] max-w-none border-0"
+          />
+        </div>
+      )}
     </section>
   )
 }
