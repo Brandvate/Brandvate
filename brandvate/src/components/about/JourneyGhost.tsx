@@ -15,7 +15,8 @@ const SPEED = 3
 const K = 0.7
 const STEP = 2.3 // time spent on each card
 const JUMP = 0.8
-const LOOP = stages.length * STEP + 3 // then it replays
+const END = stages.length * STEP + 0.6 // plays once and stops here
+let played = false // stays true until the page is refreshed
 const SIZE = 130 // ghost canvas, px
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
@@ -146,19 +147,27 @@ export default function JourneyGhost() {
     let start: number | null = null
     const tick = (now: number) => {
       start ??= now
-      render((((now - start) / 1000) * SPEED) % LOOP)
-      raf = requestAnimationFrame(tick)
+      const t = Math.min(END, ((now - start) / 1000) * SPEED)
+      render(t)
+      if (t < END) raf = requestAnimationFrame(tick)
+      else played = true
     }
-    // plays only while on screen, and starts from the first card each time
+    // starts the first time the section is on screen
     const seen = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(raf)
-      start = null
-      if (reduced) render(LOOP - 0.5)
-      else if (entry.isIntersecting) raf = requestAnimationFrame(tick)
+      if (!entry.isIntersecting) return
+      seen.disconnect()
+      if (played || reduced) render(END)
+      else raf = requestAnimationFrame(tick)
     }, { threshold: 0.15 })
     seen.observe(root)
+    // keeps the finished picture in place if the window is resized
+    const resized = new ResizeObserver(() => {
+      if (played || reduced) render(END)
+    })
+    resized.observe(root)
     return () => {
       seen.disconnect()
+      resized.disconnect()
       cancelAnimationFrame(raf)
     }
   }, [])
