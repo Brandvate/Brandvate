@@ -8,7 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { buildShapes, buildWordmark } from './shapes'
 
 /** Global animation speed (1 = original). */
-const SPEED = 0.35
+const SPEED = 0.2
 
 /** Scroll-driven state shared with the sections: intro = hero -> first shape, svc = shape per service card. */
 export const flow = { intro: 0, svc: 0, fade: 1, assemble: 0 }
@@ -30,7 +30,7 @@ const vertexShader = /* glsl */ `
     // burst apart at the middle of the morph, then reassemble
     float burst = sin(3.14159 * t);
     vec3 dir = vec3(h(aRand.x * 91.7), h(aRand.y * 57.3), h(aRand.z * 33.1)) - 0.5;
-    p += dir * burst * 7.0 + 0.8 * burst * vec3(sin(uTime * 1.3 + aRand.w * 30.0), cos(uTime * 1.1 + aRand.x * 30.0), sin(uTime * 0.9 + aRand.y * 30.0));
+    p += dir * burst * 4.0 + 0.8 * burst * vec3(sin(uTime * 1.3 + aRand.w * 30.0), cos(uTime * 1.1 + aRand.x * 30.0), sin(uTime * 0.9 + aRand.y * 30.0));
 
     // idle noise drift
     p += 0.035 * vec3(sin(uTime * 0.5 + aRand.x * 40.0), cos(uTime * 0.4 + aRand.y * 40.0), sin(uTime * 0.45 + aRand.z * 40.0));
