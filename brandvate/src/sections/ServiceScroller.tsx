@@ -6,7 +6,7 @@ import { services } from '../data/services'
 
 // one-at-a-time scrolling is used only where a whole service fits on screen
 const query = '(min-width: 900px) and (min-height: 420px)' // desktops and laptops
-const ballColors = ['#008080', '#00A3A3', '#7FD1D1', '#314158']
+const ballSize = 170 // your code's own value is 120; higher = bigger
 const scrollPerService = 70 // % of screen height; lower = changes sooner
 
 export default function ServiceScroller() {
@@ -97,17 +97,9 @@ export default function ServiceScroller() {
 
         {/* right: animation */}
         {pinned && (
-          <div className="min-h-0">
-            <RubberSpheres
-              sourceMode="Colors"
-              background="transparent"
-              baseColor="#F0FFFF"
-              balloonColors={ballColors}
-              density={55}
-              dotSize={115}
-              field={{ spreadX: 90, spreadY: 100 }}
-              motion={{ parallax: 0 }}
-            />
+          <div className="min-h-0 overflow-hidden rounded-[32px]">
+            {/* your original animation: same logos and colours, only the balls are bigger */}
+            <RubberSpheres dotSize={ballSize} />
           </div>
         )}
       </div>
