@@ -14,8 +14,8 @@ const SPEED = 0.35
 export const flow = { intro: 0, svc: 0, fade: 1, assemble: 0 }
 
 const vertexShader = /* glsl */ `
-  uniform float uTime, uProgress, uAssemble, uPx, uLogo, uPulse, uWord;
-  uniform vec3 uMouse;
+  uniform float uTime, uProgress, uAssemble, uPx, uLogo, uPulse, uWord, uBlast;
+  uniform vec3 uMouse, uBlastPos;
   attribute vec3 aFrom, aTo, aWord;
   attribute vec4 aRand;
   varying float vRot, vGlint;
@@ -42,10 +42,18 @@ const vertexShader = /* glsl */ `
     // periodic scatter: the hero shape bursts apart, then re-forms
     p += (vec3(h(aRand.z * 21.7), h(aRand.w * 63.1), h(aRand.x * 44.9)) - 0.5) * 9.0 * uPulse * uLogo * (1.0 - t);
 
-    // cursor repulsion
+    // cursor: particles swirl and scatter around the pointer, then spring back
     vec4 world = modelMatrix * vec4(p, 1.0);
-    float push = smoothstep(0.6, 0.0, length(world.xy - uMouse.xy));
-    world.xy += (vec2(h(aRand.x * 17.3), h(aRand.y * 29.1)) - 0.5) * 2.0 * push * push * 0.6; // random scatter, no ring
+    vec2 away = world.xy - uMouse.xy;
+    float d = length(away);
+    float push = smoothstep(1.5, 0.0, d);
+    vec2 rnd = (vec2(h(aRand.x * 17.3), h(aRand.y * 29.1)) - 0.5) * 2.0;
+    vec2 swirl = vec2(-away.y, away.x) / (d + 0.05);
+    world.xy += (rnd * 0.8 + swirl * 0.5 + normalize(away + 1e-4) * 0.2) * push * push;
+
+    // click / tap: shockwave pushes everything outward, then it re-forms
+    vec2 blastAway = world.xy - uBlastPos.xy;
+    world.xy += normalize(blastAway + 1e-4) * sin(3.14159 * uBlast) * 2.4 * exp(-length(blastAway) * 0.3) * (0.6 + h(aRand.z * 3.3));
 
     vec4 mv = viewMatrix * world;
     gl_Position = projectionMatrix * mv;
@@ -107,8 +115,8 @@ export default function ParticleField({ ready }: { ready: boolean }) {
 
     const uniforms = {
       uTime: { value: 0 }, uProgress: { value: 0 }, uAssemble: { value: 0 },
-      uPx: { value: dpr }, uLogo: { value: 1 }, uPulse: { value: 0 }, uWord: { value: 0 },
-      uMouse: { value: new THREE.Vector3(99, 99, 0) },
+      uPx: { value: dpr }, uLogo: { value: 1 }, uPulse: { value: 0 }, uWord: { value: 0 }, uBlast: { value: 0 },
+      uMouse: { value: new THREE.Vector3(99, 99, 0) }, uBlastPos: { value: new THREE.Vector3(99, 99, 0) },
     }
     const material = new THREE.ShaderMaterial({
       uniforms, vertexShader, fragmentShader,
@@ -140,8 +148,22 @@ export default function ParticleField({ ready }: { ready: boolean }) {
       target.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1)
     }
     addEventListener('pointermove', onMove)
+    const onLeave = (e: PointerEvent) => {
+      if (e.relatedTarget) return
+      moved = false
+      uniforms.uMouse.value.set(99, 99, 0)
+    }
+    addEventListener('pointerout', onLeave)
 
     const ray = new THREE.Vector3()
+    const onDown = (e: PointerEvent) => {
+      if (reduced || flow.fade < 0.01) return
+      const m = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1)
+      const dir = new THREE.Vector3(m.x, m.y, 0.5).unproject(camera).sub(camera.position).normalize()
+      uniforms.uBlastPos.value.copy(camera.position).addScaledVector(dir, -camera.position.z / dir.z)
+      gsap.fromTo(uniforms.uBlast, { value: 0 }, { value: 1, duration: 1.6, ease: 'power2.out', overwrite: true })
+    }
+    addEventListener('pointerdown', onDown)
     let segment = 0
     const render = () => {
       canvas.style.opacity = String(flow.fade)
@@ -194,6 +216,8 @@ export default function ParticleField({ ready }: { ready: boolean }) {
       ctx.revert()
       removeEventListener('resize', resize)
       removeEventListener('pointermove', onMove)
+      removeEventListener('pointerout', onLeave)
+      removeEventListener('pointerdown', onDown)
       geometry.dispose()
       material.dispose()
       composer.dispose()
@@ -203,7 +227,7 @@ export default function ParticleField({ ready }: { ready: boolean }) {
 
   useEffect(() => {
     if (!ready || flow.assemble === 1) return
-    const tween = gsap.to(flow, { assemble: 1, duration: 2.8, ease: 'power2.inOut' })
+    const tween = gsap.to(flow, { assemble: 1, duration: 2.8, ease: 'power3.inOut' })
     return () => void tween.kill()
   }, [ready])
 
