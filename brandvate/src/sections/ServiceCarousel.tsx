@@ -62,7 +62,7 @@ export default function ServiceCarousel() {
             <div key={name} data-part className="col-start-1 row-start-1">
               <h3 className="text-2xl font-semibold text-white md:text-3xl">{name}</h3>
               <p className="mt-3 text-base font-light leading-relaxed text-white md:text-lg">{text}</p>
-              <p className="mt-5 text-lg font-medium italic text-[#008080] md:text-xl">{tagline}</p>
+              <p className="mt-5 font-sans text-lg font-semibold text-[#008080] md:text-xl">{tagline}</p>
             </div>
           ))}
         </div>
