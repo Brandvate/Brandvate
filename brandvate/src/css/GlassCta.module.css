@@ -1,4 +1,4 @@
-/* Prismatic glass call-to-action: crystal sweep, kinetic letters, springy magnetic movement */
+/* Teal glass call-to-action: crystal sweep, kinetic letters, springy magnetic movement */
 .stage {
   width: min(440px, 100vw);
   height: 210px;
@@ -27,11 +27,7 @@
 
   background:
     linear-gradient(165deg, #18181c 0%, #0b0b0e 28%, #030304 55%, #08080a 80%, #111115 100%) padding-box,
-    conic-gradient(
-      from var(--angle),
-      #322743, #b379ff, #fff0ff, #ff7979, #ffbf6b, #38312a, #25252b,
-      #405b99, #71efff, #f0ffff, #858aff, #a647ff, #452d55, #26262e, #322743
-    ) border-box;
+    linear-gradient(var(--angle), #008080, #00808033, #008080) border-box;
 
   color: #f8f8fa;
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -41,9 +37,7 @@
   text-decoration: none;
   cursor: pointer;
 
-  box-shadow:
-    -12px -6px 30px -20px #805aff99,
-    13px 7px 30px -20px #ff774477;
+  box-shadow: 0 0 30px -18px #008080;
 
   transition: box-shadow 0.5s;
   will-change: transform;
@@ -56,11 +50,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 28% 12% at var(--x) 0%, #ffffffc4, #9eaaff44 25%, transparent),
-    radial-gradient(ellipse 25% 13% at var(--b) 100%, #ffcf9aa9, #ff65452b 35%, transparent),
-    radial-gradient(ellipse 9% 75% at 0% 40%, #7955ff32, transparent),
-    radial-gradient(ellipse 9% 70% at 100% 65%, #ff88442b, transparent);
+  background: radial-gradient(ellipse 28% 12% at var(--x) 0%, #00808099, transparent);
 }
 
 /* specular highlights */
@@ -69,19 +59,15 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 17% 2px at var(--x) 1px, #fff, #9aeaff66 40%, transparent),
-    radial-gradient(ellipse 18% 2px at var(--b) 99%, #fff0cd, #ff875555 45%, transparent);
+  background: radial-gradient(ellipse 18% 2px at var(--b) 99%, #008080, transparent);
 }
 
 .cta:hover {
-  box-shadow:
-    -16px -8px 36px -19px #7955ffaa,
-    18px 9px 36px -19px #ff774499;
+  box-shadow: 0 0 38px -16px #008080;
 }
 
 .cta:focus-visible {
-  outline: 2px solid #a3afff;
+  outline: 2px solid #008080;
   outline-offset: 6px;
 }
 
@@ -95,11 +81,7 @@
   transform: skewX(-28deg);
   pointer-events: none;
   z-index: 1;
-  background: linear-gradient(
-    90deg,
-    transparent, #7555ff12 20%, #8aafff25 35%, #a9eaff42 45%, #ffffff65 50%,
-    #ffe0ab35 55%, #ff88551c 65%, #ff55b510 75%, transparent
-  );
+  background: linear-gradient(90deg, transparent, #00808055, transparent);
 }
 
 .play .sweep {
@@ -132,11 +114,10 @@
 }
 
 @keyframes letterWave {
-  0% { transform: translateY(0); color: #fff; text-shadow: none; }
-  32% { transform: translateY(-6px); color: #dbedff; text-shadow: -1px 0 #63eaff80, 1px 0 #ff76c080; }
-  60% { transform: translateY(2px); color: #e3ccff; }
+  0%, 100% { transform: translateY(0); }
+  32% { transform: translateY(-6px); color: #008080; }
+  60% { transform: translateY(2px); }
   82% { transform: translateY(-1px); }
-  100% { transform: translateY(0); color: #fff; text-shadow: none; }
 }
 
 .arrow {
@@ -150,10 +131,10 @@
 
 .cta:hover .arrow {
   transform: translate(5px, -5px);
-  filter: drop-shadow(-0.8px 0 #63eaff) drop-shadow(0.8px 0 #ff74ab);
+  filter: drop-shadow(0 0 4px #008080);
 }
 
-/* spectral click ripple */
+/* click ripple */
 .ripple {
   position: absolute;
   width: 660px;
@@ -162,11 +143,7 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 2;
-  background: radial-gradient(
-    circle closest-side,
-    transparent 91%, #6633ff18 92%, #7555ff75 93%, #448affaa 94%, #61faffad 95%,
-    #ffffffb0 95.5%, #ffd080a0 96%, #ff557777 97%, transparent 99%
-  );
+  background: radial-gradient(circle closest-side, transparent 91%, #008080 95%, transparent 99%);
   animation: rippleOut 0.95s cubic-bezier(.14, .6, .28, 1) forwards;
 }
 
