@@ -1,8 +1,10 @@
 export interface Service {
   number: string
   name: string
+  headline: string
   description: string
   includes: string[]
+  cta: string
 }
 
 export interface Package {
