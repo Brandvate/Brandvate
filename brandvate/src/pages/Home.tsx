@@ -10,7 +10,7 @@ import ServiceCarousel from '../sections/ServiceCarousel'
 import CaseStudies from '../sections/CaseStudies'
 import PackagesSection from '../sections/PackagesSection'
 import WhatIsBrandvate from '../sections/WhatIsBrandvate'
-import ContactSection from '../sections/ContactSection'
+import GlassCta from '../components/common/GlassCta'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -49,7 +49,10 @@ export default function Home() {
       <CaseStudies />
       <PackagesSection />
       <WhatIsBrandvate />
-      <ContactSection />
+      <section className="relative z-10 flex flex-col items-center bg-black px-6 py-16 text-center md:py-24">
+        <h2 className="font-sans text-4xl font-semibold tracking-tight text-white sm:text-5xl">Have an idea?</h2>
+        <GlassCta to="/contact">Contact Us</GlassCta>
+      </section>
       <ParticleField ready={ready} />
     </div>
   )
