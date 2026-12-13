@@ -97,9 +97,9 @@ export default function ServiceScroller() {
 
         {/* right: animation */}
         {pinned && (
-          <div className="min-h-0 overflow-hidden rounded-[32px]">
-            {/* your original animation: same logos and colours, only the balls are bigger */}
-            <RubberSpheres dotSize={ballSize} />
+          <div className="min-h-0">
+            {/* original logos and colours; no box behind it */}
+            <RubberSpheres background="transparent" dotSize={ballSize} />
           </div>
         )}
       </div>
