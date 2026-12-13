@@ -104,7 +104,7 @@ export default function About() {
           </FadeIn>
           </div>
           <div className="h-72 md:h-[360px]">
-            <BerylCap />
+            <BerylCap mark="/logo.png" print={{ tint: false }} />
           </div>
         </div>
       </section>
