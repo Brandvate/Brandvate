@@ -158,7 +158,7 @@ export default function ContactSection() {
         <FadeIn className="order-1 lg:order-2">
           <div ref={card} className="scroll-mt-24 rounded-[28px] border border-[#008080]/40 bg-[#0a0a0d] p-6 shadow-[0_0_40px_-20px_#008080] sm:p-10">
             <h2 className="font-sans text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl">
-              Let’s Talk <span className="rounded-2xl bg-[#008080] px-3 [box-decoration-break:clone]">Business</span>.
+              Let’s Talk Business.
             </h2>
             <p className="mt-5 max-w-2xl text-lg text-white/70">
               Whether you’re starting a new business, refreshing your brand or looking to attract more customers, tell us what you
