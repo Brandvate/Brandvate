@@ -1,8 +1,8 @@
 export const site = {
   name: 'BrandVate',
   title: 'BrandVate -- Branding, Web, SEO & Marketing Agency',
-  tagline: 'Logo design, websites, SEO and marketing. Everything your brand needs to get found and get chosen.',
-  email: 'hello@brandvate.com',
+  tagline: 'From Start to Present. Everything your brand needs to get found and get chosen.',
+  email: 'brandvatecompany@gmail.com',
 }
 
 export const navLinks = [
