@@ -150,3 +150,41 @@ export function buildShapes(count: number): Float32Array[] {
     return out
   })
 }
+
+/** Particle positions that spell a word (sampled from rendered text), about 6.4 units wide. */
+export function buildWordmark(count: number, text = 'Brandvate'): Float32Array {
+  const W = 1200, H = 260
+  const canvas = document.createElement('canvas')
+  canvas.width = W
+  canvas.height = H
+  const g = canvas.getContext('2d')!
+  g.fillStyle = '#fff'
+  g.textAlign = 'center'
+  g.textBaseline = 'middle'
+  g.font = '800 180px "Plus Jakarta Sans", Arial, sans-serif'
+  g.fillText(text, W / 2, H / 2)
+
+  const data = g.getImageData(0, 0, W, H).data
+  const lit: number[] = []
+  let minX = W, maxX = 0, minY = H, maxY = 0
+  for (let i = 0; i < W * H; i++) {
+    if (data[i * 4 + 3] < 128) continue
+    const x = i % W, y = Math.floor(i / W)
+    lit.push(i)
+    if (x < minX) minX = x
+    if (x > maxX) maxX = x
+    if (y < minY) minY = y
+    if (y > maxY) maxY = y
+  }
+
+  const out = new Float32Array(count * 3)
+  if (!lit.length) return out
+  const scale = 6.4 / (maxX - minX), cx = (minX + maxX) / 2, cy = (minY + maxY) / 2
+  for (let i = 0; i < count; i++) {
+    const px = lit[Math.floor(r() * lit.length)]
+    out[i * 3] = ((px % W) - cx + r() - 0.5) * scale
+    out[i * 3 + 1] = -(Math.floor(px / W) - cy + r() - 0.5) * scale
+    out[i * 3 + 2] = between(-0.05, 0.05)
+  }
+  return out
+}
