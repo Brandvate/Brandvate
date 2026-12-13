@@ -24,12 +24,8 @@
   border-radius: 16px;
   background:
     linear-gradient(175deg, #080808 5%, #19171e 25%, #030303 65%, #101014) padding-box,
-    linear-gradient(var(--prism-angle), #ffffff, #ffad63, #f948a8, #546bff, #b9ffff, #ffffff, #ffbe51) border-box;
-  box-shadow:
-    0 0 6px #ffffff40,
-    0 0 16px #ffffff12,
-    inset 0 2px 6px #ffffff30,
-    inset 0 -3px 6px #ffffff20;
+    linear-gradient(var(--prism-angle), #008080, #00808055, #008080) border-box;
+  box-shadow: 0 0 10px #00808040;
   transform-style: preserve-3d;
   transition:
     transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -43,34 +39,11 @@
   border-radius: inherit;
   pointer-events: none;
   z-index: -1;
-  background:
-    radial-gradient(
-      ellipse at var(--mouse-x) var(--mouse-y),
-      #ffffffa0 0%,
-      #ffca6960 4%,
-      #ff4a9b25 10%,
-      #3a5bff20 20%,
-      transparent 38%
-    ),
-    linear-gradient(
-      115deg,
-      transparent 12%,
-      #ff5a2a16 18%,
-      #ffdb8e30 21%,
-      transparent 27%,
-      transparent 70%,
-      #3a5bff22 77%,
-      #d8d6e630 80%,
-      transparent 85%
-    );
+  background: radial-gradient(ellipse at var(--mouse-x) var(--mouse-y), #00808066, transparent 38%);
 }
 
 .glassNav:hover {
-  box-shadow:
-    0 0 10px #ffffff35,
-    0 0 20px #3a5bff20,
-    inset 0 2px 6px #ffffff40,
-    inset 0 -3px 6px #ffffff20;
+  box-shadow: 0 0 14px #00808070;
 }
 
 .navLink {
@@ -122,7 +95,7 @@
   width: 22%;
   height: 100%;
   transform: translateX(-50%) skewX(-24deg);
-  background: linear-gradient(90deg, transparent, #ff5a2a20, #ffffff77, #b9ffff44, #3a5bff33, transparent);
+  background: linear-gradient(90deg, transparent, #00808055, transparent);
   filter: blur(2px);
   opacity: 0;
   transition:
@@ -141,7 +114,7 @@
   height: 90px;
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(0.1);
-  background: radial-gradient(circle, transparent 24%, #ff3fa84d 29%, #ffffff88 31%, #3a5bff66 34%, transparent 43%);
+  background: radial-gradient(circle, transparent 24%, #00808088 31%, transparent 43%);
   opacity: 0;
 }
 
@@ -152,13 +125,13 @@
   100% { opacity: 0;   transform: translate(-50%, -50%) scale(3.5); }
 }
 
-/* Rainbow dash under the active page */
+/* Teal dash under the active page */
 .indicator {
   position: absolute;
   bottom: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #ff4f28, #fff5a4, #ffffff, #70c8ff, #a83cff, transparent);
-  box-shadow: 0 0 8px #ffffff70;
+  background: linear-gradient(90deg, transparent, #008080, transparent);
+  box-shadow: 0 0 8px #008080;
   pointer-events: none;
   transition:
     left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
