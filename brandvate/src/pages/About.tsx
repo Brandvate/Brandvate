@@ -1,6 +1,5 @@
-import { useRef } from 'react'
-import { motion, useInView, useScroll } from 'framer-motion'
 import usePageTitle from '../hooks/usePageTitle'
+import JourneyGhost from '../components/about/JourneyGhost'
 import BerylCap from '../components/about/BerylCap'
 import FadeIn from '../components/motion/FadeIn'
 import WordReveal, { teal } from '../components/motion/WordReveal'
@@ -15,71 +14,6 @@ const reasons = [
   { title: 'Freedom to Choose', text: 'Need just a website? Only SEO? A complete marketing strategy? Choose individual services or build a package around your needs.' },
   { title: 'Consistency at Every Stage', text: 'Your branding, website, content and advertising work together to create a recognisable and consistent business identity.' },
 ]
-
-const stages = [
-  { title: 'Create Your Identity', services: ['Logo Design', 'Branding', 'Visual Identity'] },
-  { title: 'Build Your Presence', services: ['Website Design', 'Development', 'E-commerce'] },
-  { title: 'Get Discovered', services: ['Basic SEO', 'Advanced SEO', 'Technical SEO'] },
-  { title: 'Reach Your Audience', services: ['Social Media Management', 'Posts', 'Reels', 'Campaigns'] },
-  { title: 'Accelerate Your Growth', services: ['Meta Ads', 'Lead Generation', 'Remarketing', 'Analytics'] },
-]
-
-function Stage({ number, title, services }: { number: string; title: string; services: string[] }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const on = useInView(ref, { once: true, margin: '0px 0px -45% 0px' })
-
-  return (
-    <div ref={ref} className="relative grid grid-cols-[48px_1fr] gap-6 pb-12 last:pb-0 md:gap-10">
-      <div
-        className={`z-10 grid h-12 w-12 place-items-center rounded-full border font-sans text-sm font-semibold transition-all duration-700 ${
-          on ? 'border-[#008080] bg-black text-white shadow-[0_0_28px_#00808088]' : 'border-white/15 bg-black text-white/30'
-        }`}
-      >
-        {number}
-      </div>
-      <div className={`transition-all duration-700 ${on ? 'opacity-100' : 'opacity-25'}`}>
-        <h3 className="font-sans text-2xl font-semibold text-white md:text-3xl">{title}</h3>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {services.map((service) => (
-            <li key={service} className="rounded-full border border-white/20 px-4 py-1.5 text-base text-white">
-              {service}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  )
-}
-
-function Journey() {
-  const list = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: list, offset: ['start 0.55', 'end 0.55'] })
-
-  return (
-    <section className="px-6 py-12 md:px-10 md:py-16">
-      <div className="mx-auto max-w-4xl">
-        <FadeIn>
-          <p className={label}>Your journey with us</p>
-          <h2 className="mt-4 font-sans text-3xl font-semibold leading-[1.05] tracking-tight text-white md:text-4xl">
-            From an idea to an <span className={teal}>established brand.</span>
-          </h2>
-        </FadeIn>
-
-        <div ref={list} className="relative mt-10">
-          {/* dim track, then a teal line that grows as you scroll */}
-          <div className="absolute bottom-6 left-6 top-6 w-px -translate-x-1/2 bg-white/10" />
-          <motion.div
-            style={{ scaleY: scrollYProgress, transformOrigin: 'top' }}
-            className="absolute bottom-6 left-6 top-6 w-px -translate-x-1/2 bg-[#008080] shadow-[0_0_14px_#008080]"
-          />
-          {stages.map((stage, i) => (
-            <Stage key={stage.title} number={`0${i + 1}`} {...stage} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 
 export default function About() {
   usePageTitle('About')
@@ -160,7 +94,7 @@ export default function About() {
       </section>
 
       {/* 04 your journey */}
-      <Journey />
+      <JourneyGhost />
 
       {/* 05 philosophy */}
       <section className="px-6 py-12 md:px-10 md:py-16">
