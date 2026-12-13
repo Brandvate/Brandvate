@@ -87,7 +87,7 @@ export default function About() {
   return (
     <div className="-mt-16 bg-black text-white md:-mt-20">
       {/* 01 hero */}
-      <section className="px-6 pb-10 pt-32 md:px-10">
+      <section className="px-6 pb-0 pt-24 md:px-10">
         <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
           <div>
           <p className={label}>The idea behind Brandvate</p>
@@ -103,7 +103,7 @@ export default function About() {
             </p>
           </FadeIn>
           </div>
-          <div className="h-80 md:h-[420px]">
+          <div className="h-72 md:h-[360px]">
             <BerylCap />
           </div>
         </div>
