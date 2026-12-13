@@ -3,6 +3,7 @@ import Layout from './components/layout/Layout'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Projects from './pages/Projects'
+import Packages from './pages/Packages'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import About from './pages/About'
@@ -16,6 +17,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="services" element={<Services />} />
         <Route path="projects" element={<Projects />} />
+        <Route path="packages" element={<Packages />} />
         <Route path="blog" element={<Blog />} />
         <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="about" element={<About />} />
