@@ -1,3 +1,5 @@
+import GlassCta from '../components/common/GlassCta'
+
 export default function WhatIsBrandvate() {
   return (
     <section className="relative z-10 flex min-h-screen items-center justify-center bg-black px-6 py-24 text-center md:px-10">
@@ -13,6 +15,9 @@ export default function WhatIsBrandvate() {
           <p>From branding and website development to SEO and digital marketing, we bring everything under one roof.</p>
           <p>Understanding your business at every stage to deliver more personalised and effective solutions.</p>
           <p>Whether you need a single service or a complete digital strategy, Brandvate grows with you.</p>
+        </div>
+        <div className="mt-6 flex justify-center">
+          <GlassCta to="/about">About Us?</GlassCta>
         </div>
       </div>
     </section>
