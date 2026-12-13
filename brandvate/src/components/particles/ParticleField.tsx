@@ -54,7 +54,7 @@ const vertexShader = /* glsl */ `
     vec3 silver = mix(vec3(0.91, 0.925, 1.0), vec3(0.72, 0.753, 1.0), h(aRand.w * 3.1));
     vec3 violet = mix(vec3(0.486, 0.424, 0.941), vec3(0.294, 0.247, 0.82), h(aRand.x * 6.7));
     vColor = h(aRand.z * 9.7) > 0.88 ? violet : silver;
-    vColor = mix(vColor, vec3(0.588, 0.133, 0.749), uLogo * (1.0 - t)); // logo purple, fades to silver as it morphs
+    vColor = mix(vColor, vec3(0.0, 0.502, 0.502), uLogo * (1.0 - t)); // logo teal #008080, fades to silver as it morphs
   }
 `
 
@@ -148,20 +148,16 @@ export default function ParticleField({ ready }: { ready: boolean }) {
       uniforms.uAssemble.value = flow.assemble
       uniforms.uTime.value = reduced ? 0 : gsap.ticker.time * SPEED
 
-      // hero: right side; services: left third, smaller
+      // hero: centre, large; services: left third, smaller
       const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z
       const wide = camera.aspect >= 1
       const k = flow.intro
-      points.position.set(wide ? THREE.MathUtils.lerp(halfH * camera.aspect * 0.42, -halfH * camera.aspect * 0.62, k) : 0,
+      points.position.set(wide ? THREE.MathUtils.lerp(0, -halfH * camera.aspect * 0.62, k) : 0,
         wide ? 0 : THREE.MathUtils.lerp(-halfH * 0.42, halfH * 0.3, k), 0)
-      points.scale.setScalar(THREE.MathUtils.lerp(wide ? 1 : 0.7, wide ? 0.72 : 0.55, k))
+      points.scale.setScalar(THREE.MathUtils.lerp(wide ? 1.3 : 0.7, wide ? 0.72 : 0.55, k))
 
-      // idle rotation + mouse parallax
+      // cursor position on the z = 0 plane, for the scatter effect
       mouse.lerp(target, 0.06)
-      const sway = reduced ? 0 : Math.sin(gsap.ticker.time * SPEED * 0.3) * 0.55 // flat shapes stay readable
-      points.rotation.set(mouse.y * -0.15, sway + mouse.x * 0.25, 0)
-
-      // cursor position on the z = 0 plane, for repulsion
       ray.set(mouse.x, mouse.y, 0.5).unproject(camera).sub(camera.position).normalize()
       if (moved) uniforms.uMouse.value.copy(camera.position).addScaledVector(ray, -camera.position.z / ray.z)
 
