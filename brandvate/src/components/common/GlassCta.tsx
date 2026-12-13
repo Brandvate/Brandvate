@@ -1,13 +1,20 @@
-import { useEffect, useRef, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import styles from '../../css/GlassCta.module.css'
 
 const clamp = (v: number) => Math.max(-1, Math.min(1, v))
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function GlassCta({ to, children }: { to: string; children: string }) {
+interface GlassCtaProps {
+  children: string
+  to?: string // leave out to get a button
+  onClick?: () => void // without it, a button submits its form
+  compact?: boolean // no large empty space around the button
+}
+
+export default function GlassCta({ to, children, onClick: action, compact }: GlassCtaProps) {
   const stage = useRef<HTMLDivElement>(null)
-  const button = useRef<HTMLAnchorElement>(null)
+  const button = useRef<HTMLAnchorElement & HTMLButtonElement>(null)
   // spring state for the magnetic movement
   const m = useRef({ tx: 0, ty: 0, x: 0, y: 0, vx: 0, vy: 0, scale: 1, sv: 0, active: false, pressed: false, running: false, prev: 0, raf: 0 })
 
@@ -82,7 +89,8 @@ export default function GlassCta({ to, children }: { to: string; children: strin
     start()
   }
 
-  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+  const onClick = (e: MouseEvent<HTMLElement>) => {
+    action?.()
     if (reduced()) return
     const el = button.current!
     if ((e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch' || e.detail === 0) playEffect()
@@ -94,25 +102,8 @@ export default function GlassCta({ to, children }: { to: string; children: strin
     ripple.addEventListener('animationend', () => ripple.remove())
   }
 
-  return (
-    <div ref={stage} className={styles.stage} onPointerMove={onMove} onPointerLeave={onLeave}>
-      <Link
-        ref={button}
-        to={to}
-        className={styles.cta}
-        aria-label={children}
-        onClick={onClick}
-        onPointerEnter={playEffect}
-        onFocus={(e) => e.currentTarget.matches(':focus-visible') && playEffect()}
-        onPointerDown={(e) => {
-          m.current.pressed = true
-          e.currentTarget.setPointerCapture(e.pointerId)
-          start()
-        }}
-        onPointerUp={release}
-        onPointerCancel={release}
-        onLostPointerCapture={release}
-      >
+  const content = (
+    <>
         <span className={styles.sweep} />
         <span className={styles.text} aria-hidden="true">
           {[...children].map((letter, i) => (
@@ -122,7 +113,39 @@ export default function GlassCta({ to, children }: { to: string; children: strin
         <svg className={styles.arrow} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 19 19 5M5 5H19V19" />
         </svg>
-      </Link>
+    </>
+  )
+
+  const props = {
+    ref: button,
+    className: styles.cta,
+    'aria-label': children,
+    onClick,
+    onPointerEnter: playEffect,
+    onFocus: (e: FocusEvent<HTMLElement>) => {
+      if (e.currentTarget.matches(':focus-visible')) playEffect()
+    },
+    onPointerDown: (e: PointerEvent<HTMLElement>) => {
+      m.current.pressed = true
+      e.currentTarget.setPointerCapture(e.pointerId)
+      start()
+    },
+    onPointerUp: release,
+    onPointerCancel: release,
+    onLostPointerCapture: release,
+  }
+
+  return (
+    <div ref={stage} className={compact ? `${styles.stage} ${styles.compact}` : styles.stage} onPointerMove={onMove} onPointerLeave={onLeave}>
+      {to ? (
+        <Link to={to} {...props}>
+          {content}
+        </Link>
+      ) : (
+        <button type={action ? 'button' : 'submit'} {...props}>
+          {content}
+        </button>
+      )}
     </div>
   )
 }
