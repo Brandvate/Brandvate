@@ -1,8 +1,7 @@
 import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
-import BigNumber from '../components/common/BigNumber'
 import GradientButton from '../components/common/GradientButton'
-import { services } from '../data/services'
+import ServiceScroller from './ServiceScroller'
 
 const steps = [
   { title: 'Discover', text: 'We understand your business, audience, challenges and ambitions.' },
@@ -38,34 +37,7 @@ export default function ServicesSection() {
       </section>
 
       {/* Services */}
-      <section id="service-list" className={`scroll-mt-20 rounded-t-[40px] bg-alt text-alt-fg md:rounded-t-[60px] ${pad}`}>
-        <div className="mx-auto max-w-5xl border-b border-alt-fg/15">
-          {services.map(({ number, name, headline, description, includes, cta }) => (
-            <FadeIn
-              key={number}
-              className="flex flex-col gap-4 border-t border-alt-fg/15 py-10 sm:flex-row sm:gap-8 md:gap-12 md:py-14"
-            >
-              <BigNumber>{number}</BigNumber>
-              <div className="flex flex-col items-start gap-4">
-                <p className="text-xs uppercase tracking-widest text-[#008080]">{name}</p>
-                <h2 className="text-2xl font-semibold leading-tight md:text-4xl">{headline}</h2>
-                <p className="max-w-2xl text-base font-light leading-relaxed opacity-70 md:text-lg">{description}</p>
-                <h3 className="mt-2 text-sm font-medium uppercase tracking-widest">What's included</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {includes.map((item) => (
-                    <li key={item} className="rounded-full border border-alt-fg/30 px-4 py-1 text-xs uppercase tracking-widest">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-3">
-                  <GradientButton to="/contact">{cta}</GradientButton>
-                </div>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </section>
+      <ServiceScroller />
 
       {/* How we work */}
       <section className={`bg-bg ${pad}`}>
