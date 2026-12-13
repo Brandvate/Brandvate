@@ -1,38 +1,10 @@
 type Vec = [number, number, number]
+type P2 = [number, number]
 
 const TAU = Math.PI * 2
 const r = Math.random
 const between = (a: number, b: number) => a + (b - a) * r()
-const pick = <T,>(list: T[]) => list[Math.floor(r() * list.length)]
 const lerp3 = (a: Vec, b: Vec, t: number): Vec => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
-
-/** A point on the edges (50%) or faces of a box. */
-function box([cx, cy, cz]: Vec, [w, h, d]: Vec): Vec {
-  const half = [w / 2, h / 2, d / 2]
-  const p: Vec = [between(-half[0], half[0]), between(-half[1], half[1]), between(-half[2], half[2])]
-  if (r() < 0.5) {
-    const axis = Math.floor(r() * 3)
-    for (let k = 0; k < 3; k++) if (k !== axis) p[k] = (r() < 0.5 ? -1 : 1) * half[k]
-  } else {
-    const area = [h * d, w * d, w * h]
-    let u = r() * (area[0] + area[1] + area[2])
-    const axis = u < area[0] ? 0 : u < area[0] + area[1] ? 1 : 2
-    p[axis] = (r() < 0.5 ? -1 : 1) * half[axis]
-  }
-  return [cx + p[0], cy + p[1], cz + p[2]]
-}
-
-/** A point on the edges (55%) or triangles of a mesh. */
-function mesh(v: Vec[], tris: number[][], edges: number[][]): Vec {
-  if (r() < 0.55) {
-    const [a, b] = pick(edges)
-    return lerp3(v[a], v[b], r())
-  }
-  const [a, b, c] = pick(tris)
-  let s = r(), t = r()
-  if (s + t > 1) { s = 1 - s; t = 1 - t }
-  return [0, 1, 2].map((k) => v[a][k] + s * (v[b][k] - v[a][k]) + t * (v[c][k] - v[a][k])) as Vec
-}
 
 /** BV logo outlines (holes included), traced from the brand mark. Pieces never overlap, so even-odd fill is exact. */
 const LOGO: [number, number][][] = [
@@ -74,84 +46,147 @@ const logo = (): Vec => {
   }
 }
 
-const cube = (): Vec => box([0, 0, 0], [3.2, 3.2, 3.2])
-
-const diamond = (() => {
-  const ring = (radius: number, y: number, offset: number): Vec[] =>
-    Array.from({ length: 8 }, (_, k) => [Math.cos(offset + (k * TAU) / 8) * radius, y, Math.sin(offset + (k * TAU) / 8) * radius])
-  const v: Vec[] = [...ring(2.1, 0.3, 0), ...ring(1.15, 1.1, Math.PI / 8), [0, -2.4, 0], [0, 1.1, 0]]
-  const tris: number[][] = []
-  const edges: number[][] = []
-  for (let k = 0; k < 8; k++) {
-    const n = (k + 1) % 8
-    tris.push([k, n, 8 + k], [n, 8 + n, 8 + k], [8 + k, 8 + n, 17], [k, n, 16])
-    edges.push([k, n], [8 + k, 8 + n], [k, 8 + k], [n, 8 + k], [k, 16])
+/** Random point along a polyline (closed by default). */
+const path = (pts: P2[], closed = true) => {
+  const segs = pts.map((a, k) => [a, pts[(k + 1) % pts.length]] as const).slice(0, closed ? pts.length : -1)
+  const len = segs.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]))
+  const total = len.reduce((sum, l) => sum + l, 0)
+  return (): P2 => {
+    let u = r() * total
+    let k = 0
+    while (k < segs.length - 1 && u > len[k]) u -= len[k++]
+    const [a, b] = segs[k]
+    const t = u / len[k]
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
   }
-  return (): Vec => mesh(v, tris, edges)
-})()
-
-const bars = (): Vec => {
-  const u = r()
-  if (u < 0.7) {
-    const k = Math.floor(r() * 5)
-    const h = [1.2, 1.9, 1.5, 2.6, 3.4][k]
-    return box([-1.6 + k * 0.8, -2 + h / 2, 0], [0.55, h, 0.55])
-  }
-  const a: Vec = [-2.4, -0.6, 0]
-  const b: Vec = [2.4, 2.7, 0]
-  if (u < 0.92) return lerp3(a, b, r())
-  const back = Math.atan2(a[1] - b[1], a[0] - b[0]) + (r() < 0.5 ? -0.5 : 0.5)
-  const len = r() * 0.8
-  return [b[0] + Math.cos(back) * len, b[1] + Math.sin(back) * len, 0]
 }
 
-const helix = (): Vec => {
-  const t = between(-1, 1)
-  const angle = t * 3.3 * TAU
-  const strand = (offset: number): Vec => [Math.cos(angle + offset) * 1.2, t * 3.2, Math.sin(angle + offset) * 1.2]
-  const u = r()
-  const jitter = () => between(-0.04, 0.04)
-  const p = u < 0.76 ? strand(u < 0.38 ? 0 : Math.PI) : lerp3(strand(0), strand(Math.PI), r())
-  return [p[0] + jitter(), p[1] + jitter(), p[2] + jitter()]
-}
+const circle = (cx: number, cy: number, rad: number) =>
+  path(Array.from({ length: 28 }, (_, k): P2 => [cx + Math.cos((k * TAU) / 28) * rad, cy + Math.sin((k * TAU) / 28) * rad]))
 
-const sparkle = (): Vec => {
-  const u = r()
-  const [cx, cy, size] = u < 0.6 ? [0, 0, 2.6] : u < 0.8 ? [2.4, 1.7, 1] : [-2.3, -1.6, 1]
-  const t = r() * TAU
-  const k = r() < 0.4 ? 1 : Math.pow(r(), 0.6)
-  return [cx + Math.pow(Math.cos(t), 3) * size * k, cy + Math.pow(Math.sin(t), 3) * size * k, between(-0.2, 0.2) * (1 - k)]
-}
-
-const shield = (() => {
-  const outline: [number, number][] = [[-1.7, 1.5], [0, 2.1], [1.7, 1.5], [1.7, -0.4], [0, -2.3], [-1.7, -0.4]]
-  const tick: [number, number][] = [[-0.7, 0], [-0.2, -0.6], [0.8, 0.7]]
-  return (): Vec => {
-    if (r() < 0.15) {
-      const [a, b] = r() < 0.35 ? [tick[0], tick[1]] : [tick[1], tick[2]]
-      const t = r()
-      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, between(-0.15, 0.15)]
+/** Rounded rectangle outline. */
+const roundRect = (x0: number, y0: number, x1: number, y1: number, rad: number) => {
+  const pts: P2[] = []
+  const corners: [number, number, number][] = [[x1 - rad, y1 - rad, 0], [x0 + rad, y1 - rad, 1], [x0 + rad, y0 + rad, 2], [x1 - rad, y0 + rad, 3]]
+  for (const [cx, cy, q] of corners) {
+    for (let k = 0; k <= 6; k++) {
+      const a = ((q + k / 6) * Math.PI) / 2
+      pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad])
     }
-    const u = r()
-    const scale = u < 0.5 ? 1 : u < 0.8 ? 0.8 : 0.6
-    const k = Math.floor(r() * 6)
-    const [a, b] = [outline[k], outline[(k + 1) % 6]]
-    const t = r()
-    return [(a[0] + (b[0] - a[0]) * t) * scale, (a[1] + (b[1] - a[1]) * t) * scale, between(-0.3, 0.3) * scale]
   }
+  return path(pts)
+}
+
+const rect = (x0: number, y0: number, x1: number, y1: number) => path([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
+const fill = (x0: number, y0: number, x1: number, y1: number) => (): P2 => [between(x0, x1), between(y0, y1)]
+
+/** Weighted mix of 2D parts, flattened into a thin 3D slab. */
+const flat = (parts: [number, () => P2][], depth = 0.12) => {
+  const total = parts.reduce((sum, [w]) => sum + w, 0)
+  return (): Vec => {
+    let u = r() * total
+    let k = 0
+    while (k < parts.length - 1 && u > parts[k][0]) u -= parts[k++][0]
+    const [x, y] = parts[k][1]()
+    return [x, y, between(-depth, depth)]
+  }
+}
+
+/** Point inside a polygon (rejection sampling). */
+const inside = (poly: P2[], x: number, y: number) => {
+  let hit = false
+  for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+    const [x1, y1] = poly[a], [x2, y2] = poly[b]
+    if ((y1 > y) !== (y2 > y) && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) hit = !hit
+  }
+  return hit
+}
+const fillPoly = (poly: P2[]) => {
+  const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1])
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+  return (): P2 => {
+    for (;;) {
+      const x = between(x0, x1), y = between(y0, y1)
+      if (inside(poly, x, y)) return [x, y]
+    }
+  }
+}
+
+/** Fountain-pen nib. */
+const penNib = (() => {
+  const left: P2[] = [[0, -2.3], [-0.35, -1.6], [-0.85, -0.85], [-1.25, -0.1], [-1.4, 0.5], [-1.2, 1.0], [-0.8, 1.3], [-0.8, 2.3]]
+  const body: P2[] = [...left, ...left.map(([x, y]): P2 => [-x, y]).reverse()]
+  const inner = body.map(([x, y]): P2 => [x * 0.8, y * 0.8])
+  return flat([
+    [40, path(body)],
+    [14, path(inner)],
+    [12, path([[0, -2.25], [0, -0.36]], false)],
+    [8, circle(0, -0.1, 0.24)],
+    [5, path([[-0.8, 1.3], [0.8, 1.3]], false)],
+    [15, fillPoly(body)],
+  ], 0.15)
 })()
 
-/** Particle positions for every shape, in scroll order: BV logo, cube, diamond, bar chart, shield, sparkles, DNA. */
+/** Browser / app window. */
+const appWindow = flat([
+  [26, roundRect(-2.4, -1.7, 2.4, 1.7, 0.18)],
+  [6, path([[-2.4, 1.05], [2.4, 1.05]], false)],
+  [4, circle(-2.0, 1.4, 0.09)],
+  [4, circle(-1.7, 1.4, 0.09)],
+  [4, circle(-1.4, 1.4, 0.09)],
+  [8, roundRect(-0.9, 1.22, 1.9, 1.52, 0.1)],
+  [10, rect(-2.2, -1.5, -1.3, 0.85)],
+  [12, rect(-1.1, 0.05, 2.2, 0.85)],
+  [6, fill(-1.1, 0.05, 2.2, 0.85)],
+  [9, rect(-1.1, -1.5, 0.4, -0.2)],
+  [9, rect(0.7, -1.5, 2.2, -0.2)],
+], 0.1)
+
+/** Wireframe globe: latitude rings, meridians and a light surface, tilted. */
+const globe = (): Vec => {
+  const R = 2.2, u = r(), a = r() * TAU
+  let p: Vec
+  if (u < 0.4) {
+    const lat = ((Math.floor(r() * 5) - 2) * 30 * Math.PI) / 180
+    p = [Math.cos(lat) * Math.cos(a) * R, Math.sin(lat) * R, Math.cos(lat) * Math.sin(a) * R]
+  } else if (u < 0.8) {
+    const lon = (Math.floor(r() * 6) * Math.PI) / 6
+    p = [Math.cos(a) * Math.cos(lon) * R, Math.sin(a) * R, Math.cos(a) * Math.sin(lon) * R]
+  } else {
+    const y = between(-1, 1), ring = Math.sqrt(1 - y * y)
+    p = [Math.cos(a) * ring * R, y * R, Math.sin(a) * ring * R]
+  }
+  const tilt = 0.35
+  return [p[0] * Math.cos(tilt) - p[1] * Math.sin(tilt), p[0] * Math.sin(tilt) + p[1] * Math.cos(tilt), p[2]]
+}
+
+/** Smartphone showing a rising growth graph. */
+const phone = flat([
+  [26, roundRect(-1.2, -2.3, 1.2, 2.3, 0.3)],
+  [12, roundRect(-1.02, -2.05, 1.02, 2.05, 0.18)],
+  [4, path([[-0.3, 1.82], [0.3, 1.82]], false)],
+  [3, path([[-0.35, -1.9], [0.35, -1.9]], false)],
+  [5, path([[-0.75, -1.2], [0.75, -1.2]], false)],
+  [10, rect(-0.7, -1.2, -0.45, -0.6)],
+  [10, rect(-0.35, -1.2, -0.1, -0.2)],
+  [10, rect(0.0, -1.2, 0.25, 0.3)],
+  [10, rect(0.35, -1.2, 0.6, 0.9)],
+  [9, fill(-0.7, -1.2, 0.6, -0.4)],
+  [14, path([[-0.75, -0.5], [-0.35, 0.1], [-0.05, -0.1], [0.3, 0.8], [0.72, 1.35]], false)],
+  [4, path([[0.45, 1.3], [0.72, 1.35], [0.67, 1.07]], false)],
+], 0.1)
+
+/** Particle positions for every shape, in scroll order: BV logo, pen nib, app window, globe, phone + growth graph. */
 export function buildShapes(count: number): Float32Array[] {
-  const generators = [logo, cube, diamond, bars, shield, sparkle, helix] as ((i: number, n: number) => Vec)[]
+  const generators = [logo, penNib, appWindow, globe, phone] as (() => Vec)[]
   return generators.map((make) => {
     const out = new Float32Array(count * 3)
-    for (let i = 0; i < count; i++) out.set(make(i, count), i * 3)
+    for (let i = 0; i < count; i++) out.set(make(), i * 3)
     return out
   })
 }
 
-/** Particle positions that spell a word (sampled from rendered text), about 6.4 units wide. */
+/** Particle positions that spell a word (sampled from rendered text), about 9 units wide. */
 export function buildWordmark(count: number, text = 'Brandvate'): Float32Array {
   const W = 1200, H = 260
   const canvas = document.createElement('canvas')
