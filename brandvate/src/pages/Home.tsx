@@ -9,7 +9,7 @@ import HeroSection from '../sections/HeroSection'
 import ServiceCarousel from '../sections/ServiceCarousel'
 import CaseStudies from '../sections/CaseStudies'
 import PackagesSection from '../sections/PackagesSection'
-import AboutSection from '../sections/AboutSection'
+import WhatIsBrandvate from '../sections/WhatIsBrandvate'
 import ContactSection from '../sections/ContactSection'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -48,7 +48,7 @@ export default function Home() {
       <ServiceCarousel />
       <CaseStudies />
       <PackagesSection />
-      <AboutSection />
+      <WhatIsBrandvate />
       <ContactSection />
       <ParticleField ready={ready} />
     </div>
