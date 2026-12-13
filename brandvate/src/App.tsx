@@ -21,6 +21,8 @@ export default function App() {
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="blog" element={<Blog />} />
+<Route path="blog/:slug" element={<BlogPost />} />
       </Route>
     </Routes>
   )
