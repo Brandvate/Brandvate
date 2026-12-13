@@ -11,11 +11,11 @@ const stages = [
 ]
 
 // SPEED: higher is faster. K: size of the ghost.
-const SPEED = 1.8
+const SPEED = 3
 const K = 0.7
 const STEP = 2.3 // time spent on each card
 const JUMP = 0.8
-const LOOP = stages.length * STEP + 1.5 // then it replays
+const LOOP = stages.length * STEP + 3 // then it replays
 const SIZE = 130 // ghost canvas, px
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
