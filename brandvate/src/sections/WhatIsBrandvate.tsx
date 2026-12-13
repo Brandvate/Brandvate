@@ -1,6 +1,6 @@
 export default function WhatIsBrandvate() {
   return (
-    <section className="relative z-10 flex min-h-screen items-center justify-center bg-bg px-6 py-24 text-center md:px-10">
+    <section className="relative z-10 flex min-h-screen items-center justify-center bg-black px-6 py-24 text-center md:px-10">
       <div className="max-w-3xl">
         <h2 className="text-4xl font-semibold leading-none tracking-tight text-[#008080] md:text-6xl lg:text-7xl">
           What Brandvate is?
