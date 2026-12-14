@@ -3,6 +3,8 @@ export const site = {
   title: 'BrandVate -- Branding, Web, SEO & Marketing Agency',
   tagline: 'From Start to Present. Everything your brand needs to get found and get chosen.',
   email: 'brandvatecompany@gmail.com',
+  whatsapp: '917569572650',   // country code + number, no + or spaces
+  phone: '+918374104569',
 }
 
 export const navLinks = [
