@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 12 12 12;
+  --fg: 255 255 255;
+  --alt: 255 255 255;
+  --alt-fg: 12 12 12;
+  color-scheme: dark;
+}
+
+@layer base {
+   h1,
+  h2 {
+    @apply text-[#314158];
+  }
+
+  h3,
+  h4 {
+    @apply text-[#45556C];
+  }
+
+  p,
+  h3,
+  h4 {
+    @apply font-serif;
+  }
+}
+
+html,
+body,
+#root {
+  background: rgb(var(--bg));
+}
