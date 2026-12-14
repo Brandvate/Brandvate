@@ -8,20 +8,35 @@ import { submitEnquiry, type Enquiry } from '../lib/enquiry'
 const MAX_MESSAGE = 5000
 
 const label = 'font-sans text-sm font-medium text-white'
-const field =
-  'w-full rounded-full border border-white/20 bg-white/5 px-5 py-2 font-sans text-sm text-white outline-none transition-colors placeholder:text-white/40 focus:border-[#2bb8b8]'
+const eyebrow = 'font-sans text-xs font-medium uppercase tracking-[0.25em] text-white/60'
+const inputBase =
+  'w-full border border-white/20 bg-white/5 px-5 py-2 font-sans text-sm text-white outline-none transition-colors placeholder:text-white/40 focus:border-[#2bb8b8]'
+const field = `${inputBase} rounded-full`
+const area = `${inputBase} resize-y rounded-3xl`
 const iconBtn =
   'inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-colors hover:border-[#2bb8b8] hover:bg-[#2bb8b8]/10'
 
 type TextKey = 'name' | 'business' | 'email' | 'whatsapp' | 'location' | 'link'
 
-const textFields: { key: TextKey; label: string; placeholder: string; type?: string; required?: boolean; icon?: ReactNode }[] = [
+const textFields: {
+  key: TextKey
+  label: string
+  placeholder: string
+  type?: string
+  required?: boolean
+  icon?: ReactNode
+}[] = [
   { key: 'name', label: 'Your name', placeholder: 'e.g. Ananya Rao', required: true },
   { key: 'business', label: 'Business / brand name', placeholder: 'e.g. Brandvate' },
   { key: 'email', label: 'Email address', placeholder: 'e.g. name@company.com', type: 'email', required: true },
   { key: 'whatsapp', label: 'WhatsApp number', placeholder: 'e.g. +91 98765 43210', type: 'tel', required: true },
   { key: 'location', label: 'Business location', placeholder: 'e.g. Hyderabad, India', icon: <MapPin size={16} /> },
-  { key: 'link', label: 'Existing Website / Instagram (optional)', placeholder: 'e.g. www.brandvate.in or @brandvate', icon: <Link2 size={16} /> },
+  {
+    key: 'link',
+    label: 'Existing Website / Instagram (optional)',
+    placeholder: 'e.g. www.brandvate.in or @brandvate',
+    icon: <Link2 size={16} />,
+  },
 ]
 
 const empty: Enquiry = {
@@ -96,20 +111,23 @@ export default function ContactSection() {
       <div className="mx-auto max-w-4xl">
         <FadeIn>
           <div className="relative -mt-2 flex flex-col rounded-[32px] border border-white/20 bg-[#0a0a0d] p-5 sm:p-7 md:min-h-[calc(100svh-6.5rem)] md:justify-between md:px-10 md:py-4">
-            <div>
-            <div className="flex items-center justify-center gap-4">
-              <span className="h-px w-10 bg-white/25 sm:w-20" />
-              <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-white/60">Get in touch</p>
-              <span className="h-px w-10 bg-white/25 sm:w-20" />
-            </div>
-            <h2 className="mt-2 text-center font-sans text-2xl font-semibold leading-[1.15] tracking-tight text-white sm:text-3xl">
-              Let’s Talk Business.
-            </h2>
-            <div className="mx-auto mt-3 h-[3px] w-16 rounded bg-[#2bb8b8] shadow-[0_0_12px_#2bb8b8]" />
-            </div>
+            <header>
+              <div className="flex items-center justify-center gap-4">
+                <span className="h-px w-10 bg-white/25 sm:w-20" />
+                <p className={eyebrow}>Get in touch</p>
+                <span className="h-px w-10 bg-white/25 sm:w-20" />
+              </div>
+              <h2 className="mt-2 text-center font-sans text-2xl font-semibold leading-[1.15] tracking-tight text-white sm:text-3xl">
+                Let’s Talk Business.
+              </h2>
+              <div className="mx-auto mt-3 h-[3px] w-16 rounded bg-[#2bb8b8] shadow-[0_0_12px_#2bb8b8]" />
+            </header>
 
             {status === 'sent' ? (
-              <div role="status" className="flex items-start gap-3.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 font-sans text-emerald-300">
+              <div
+                role="status"
+                className="flex items-start gap-3.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 font-sans text-emerald-300"
+              >
                 <CheckCircle2 size={22} className="mt-0.5 shrink-0" />
                 <div>
                   <p className="text-lg font-semibold">Enquiry sent. Thank you!</p>
@@ -128,7 +146,9 @@ export default function ContactSection() {
                         {text} {required && <span className="text-[#2bb8b8]">*</span>}
                       </span>
                       <span className="relative block">
-                        {icon && <span className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-white/50">{icon}</span>}
+                        {icon && (
+                          <span className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-white/50">{icon}</span>
+                        )}
                         <input
                           type={type ?? 'text'}
                           value={data[key]}
@@ -144,84 +164,3 @@ export default function ContactSection() {
 
                 <label className="mt-2.5 flex flex-col gap-1">
                   <span className={label}>What are your requirements, or if it’s a startup and confused with it</span>
-                  <textarea
-                    value={data.message}
-                    maxLength={MAX_MESSAGE}
-                    rows={2}
-                    placeholder="Tell us about your goals, ideas or what you’re looking for…"
-                    onChange={(e) => set('message', e.target.value)}
-                    className="w-full resize-y rounded-3xl border border-white/20 bg-white/5 px-5 py-2 font-sans text-sm text-white outline-none transition-colors placeholder:text-white/40 focus:border-[#2bb8b8]"
-                  />
-                </label>
-
-                <label className="mt-2.5 flex cursor-pointer items-center gap-3 font-sans text-sm text-white/80">
-                  <input
-                    type="checkbox"
-                    checked={guidance}
-                    onChange={(e) => setGuidance(e.target.checked)}
-                    className="h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-md border border-white/30 bg-white/5 transition-colors checked:border-[#2bb8b8] checked:bg-[#2bb8b8]"
-                  />
-                  I’m starting a business and need guidance.
-                </label>
-
-                {/* honeypot: hidden from people, bots fill it */}
-                <input
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  value={trap}
-                  onChange={(e) => setTrap(e.target.value)}
-                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
-                />
-
-                {status === 'mail' && (
-                  <div role="status" className="mt-5 flex items-start gap-3 rounded-2xl border border-[#2bb8b8]/40 bg-[#2bb8b8]/10 p-4 font-sans text-sm text-[#7fe0e0]">
-                    <CheckCircle2 size={20} className="mt-0.5 shrink-0" />
-                    <p>Gmail opened with your enquiry filled in. Press Send there to complete it.</p>
-                  </div>
-                )}
-                {status === 'error' && (
-                  <div role="alert" className="mt-5 flex items-start gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 font-sans text-sm text-red-300">
-                    <AlertCircle size={20} className="mt-0.5 shrink-0" />
-                    <p>Something went wrong. Please try again, or reach us on WhatsApp or call below.</p>
-                  </div>
-                )}
-
-                <div className="mt-1 flex justify-center">
-                  <GradientButton>{status === 'sending' ? 'Sending…' : 'Send Enquiry'}</GradientButton>
-                </div>
-              </form>
-            )}
-
-            <div className="mt-4 flex flex-col items-center gap-2 text-center md:mt-0">
-              <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-white/60">Want to communicate directly?</p>
-              <a
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-sans text-base text-white transition-colors hover:text-[#2bb8b8]"
-              >
-                {site.email}
-              </a>
-              <div className="flex gap-4">
-                <a href={`tel:${site.phone}`} aria-label="Call us" className={iconBtn}>
-                  <Phone size={20} />
-                </a>
-                <a
-                  href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi BrandVate, I would like to enquire about your services.')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chat on WhatsApp"
-                  className={iconBtn}
-                >
-                  <WhatsAppIcon />
-                </a>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-      </div>
-    </section>
-  )
-}
