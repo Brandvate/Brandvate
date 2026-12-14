@@ -40,7 +40,9 @@ export const openMailApp = (e: Enquiry) => {
       line('Prefers to connect via', e.connect) +
       `\n${e.message}`,
   )
-  window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=${subject}&body=${body}`
+const win = window.open(gmail, '_blank', 'noopener')
+if (!win) window.location.href = gmail // popup blocked, open in same tab
 }
 
 /** Returns 'saved' when stored in the database, 'mail' when the email app was opened instead. */
