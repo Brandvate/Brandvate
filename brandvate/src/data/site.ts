@@ -4,7 +4,8 @@ export const site = {
   tagline: 'From Start to Present. Everything your brand needs to get found and get chosen.',
   email: 'brandvatecompany@gmail.com',
   whatsapp: '917569572650',
-  phone: '+918374104569',
+    phone: '+918374104569',
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbzJNncjROE8WgxaO90gG887kXUMoPg4ZhI6jo0gQvI_zK8Yw3cJJSMnpWPwvWjJbJYtuw/exec',
 }
 
 export const navLinks = [
