@@ -164,3 +164,90 @@ export default function ContactSection() {
 
                 <label className="mt-2.5 flex flex-col gap-1">
                   <span className={label}>What are your requirements, or if it’s a startup and confused with it</span>
+                                    <textarea
+                    value={data.message}
+                    maxLength={MAX_MESSAGE}
+                    rows={2}
+                    placeholder="Tell us about your goals, ideas or what you’re looking for…"
+                    onChange={(e) => set('message', e.target.value)}
+                    className={area}
+                  />
+                </label>
+
+                <label className="mt-2.5 flex cursor-pointer items-center gap-3 font-sans text-sm text-white/80">
+                  <input
+                    type="checkbox"
+                    checked={guidance}
+                    onChange={(e) => setGuidance(e.target.checked)}
+                    className="h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-md border border-white/30 bg-white/5 transition-colors checked:border-[#2bb8b8] checked:bg-[#2bb8b8]"
+                  />
+                  I’m starting a business and need guidance.
+                </label>
+
+                {/* honeypot: hidden from people, bots fill it */}
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={trap}
+                  onChange={(e) => setTrap(e.target.value)}
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
+
+                {status === 'mail' && (
+                  <div
+                    role="status"
+                    className="mt-5 flex items-start gap-3 rounded-2xl border border-[#2bb8b8]/40 bg-[#2bb8b8]/10 p-4 font-sans text-sm text-[#7fe0e0]"
+                  >
+                    <CheckCircle2 size={20} className="mt-0.5 shrink-0" />
+                    <p>Gmail opened with your enquiry filled in. Press Send there to complete it.</p>
+                  </div>
+                )}
+                {status === 'error' && (
+                  <div
+                    role="alert"
+                    className="mt-5 flex items-start gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 font-sans text-sm text-red-300"
+                  >
+                    <AlertCircle size={20} className="mt-0.5 shrink-0" />
+                    <p>Something went wrong. Please try again, or reach us on WhatsApp or call below.</p>
+                  </div>
+                )}
+
+                <div className="mt-4 flex justify-center">
+                  <GradientButton>{status === 'sending' ? 'Sending…' : 'Send Enquiry'}</GradientButton>
+                </div>
+              </form>
+            )}
+
+            <footer className="mt-8 flex flex-col items-center gap-2 text-center md:mt-10">
+              <p className={eyebrow}>Want to communicate directly?</p>
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-sans text-base text-white transition-colors hover:text-[#2bb8b8]"
+              >
+                {site.email}
+              </a>
+              <div className="flex gap-4">
+                <a href={`tel:${site.phone}`} aria-label="Call us" className={iconBtn}>
+                  <Phone size={20} />
+                </a>
+                <a
+                  href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi BrandVate, I would like to enquire about your services.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  className={iconBtn}
+                >
+                  <WhatsAppIcon />
+                </a>
+              </div>
+            </footer>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  )
+}
