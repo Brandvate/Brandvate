@@ -5,7 +5,7 @@ export const site = {
   email: 'brandvatecompany@gmail.com',
   whatsapp: '917569572650',
     phone: '+918374104569',
-  sheetUrl: 'https://script.google.com/macros/s/AKfycbzJNncjROE8WgxaO90gG887kXUMoPg4ZhI6jo0gQvI_zK8Yw3cJJSMnpWPwvWjJbJYtuw/exec',
+  sheetUrl: https://script.google.com/macros/s/AKfycbyWhLcT_jnURrRZzOt63N3OQOLFrgUHkaljYtLA8qc4LoijXstwx-AuZbVg3V6aTvc-/exec
 }
 
 export const navLinks = [
