@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { flow } from '../components/particles/ParticleField'
-
+import LogoLoop from './LogoLoop'
 const parts = [
   {
     name: 'Branding',
@@ -52,7 +52,7 @@ export default function ServiceCarousel() {
 
   return (
     <section ref={section} id="services" className="relative z-10 h-[100svh] overflow-hidden px-6 max-md:px-3 pt-28 max-md:pt-16 md:px-10">
-      <div className="flex h-full flex-col justify-center gap-10 max-md:gap-5 pb-12 ml-auto w-1/2">
+      <div className="flex h-full flex-col justify-center gap-10 max-md:gap-5 pb-32 md:pb-36 ml-auto w-1/2">
         <h2 className="text-4xl max-md:text-[clamp(20px,6vw,36px)] font-semibold leading-none tracking-tight text-white md:text-5xl lg:text-6xl">
           <span className="text-[#008080]">Services we</span> provide
         </h2>
@@ -67,6 +67,7 @@ export default function ServiceCarousel() {
           ))}
         </div>
       </div>
+      <LogoLoop />
     </section>
   )
 }
