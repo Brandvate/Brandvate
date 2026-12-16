@@ -67,7 +67,6 @@
 .navLink:hover,
 .active {
   color: #ffffff;
-  text-shadow: 0 0 8px #ffffff99;
 }
 
 .navLink:hover { transform: translateY(-2px) scale(1.06); }
