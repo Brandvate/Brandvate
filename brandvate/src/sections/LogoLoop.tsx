@@ -31,21 +31,20 @@ const ROW_TWO: Logo[] = [
 ]
 
 const CSS = `
-.ll{position:relative;overflow:hidden;padding:6px 0 30px;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+.ll{--ll-h:clamp(26px,3vw,36px);--ll-gap:clamp(34px,4vw,56px);position:relative;overflow:hidden;padding:4px 0 20px;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
 .ll__track{display:flex;width:max-content;animation:ll-scroll var(--ll-dur) linear infinite;will-change:transform}
 .ll--rev .ll__track{animation-direction:reverse}
 .ll:hover .ll__track{animation-play-state:paused}
 .ll__list{display:flex;align-items:center;margin:0;padding:0;list-style:none}
-.ll__item{position:relative;flex:0 0 auto;margin-right:64px;height:44px;color:rgba(255,255,255,.7);transition:color .35s ease}
+.ll__item{position:relative;flex:0 0 auto;margin-right:var(--ll-gap);height:var(--ll-h);color:rgba(255,255,255,.7);transition:color .35s ease}
 .ll__item svg{display:block;height:100%;width:auto;aspect-ratio:1/1;fill:currentColor;transition:transform .3s cubic-bezier(.4,0,.2,1)}
 .ll__item:hover{color:var(--ll-c)}
 .ll__item:hover svg{transform:scale(1.2)}
-.ll__tip{position:absolute;top:100%;left:50%;margin-top:10px;font:500 12px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;white-space:nowrap;color:#fff;opacity:0;translate:-50% 4px;pointer-events:none;transition:opacity .25s ease,translate .25s ease}
-.ll__item:hover .ll__tip{opacity:.8;translate:-50% 0}
+.ll__tip{position:absolute;top:100%;left:50%;margin-top:4px;font:500 11px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;white-space:nowrap;color:#fff;opacity:0;translate:-50% 4px;pointer-events:none;transition:opacity .25s ease,translate .25s ease}
+.ll__item:hover .ll__tip{opacity:.85;translate:-50% 0}
 @keyframes ll-scroll{from{transform:translateX(0)}to{transform:translateX(-25%)}}
 @media (prefers-reduced-motion:reduce){.ll__track{animation:none}}
 `
-
 function Row({ logos, label, seconds, reverse }: { logos: Logo[]; label: string; seconds: number; reverse?: boolean }) {
   // 4 identical copies; the track slides by exactly one copy (-25%) and then loops seamlessly
   return (
@@ -70,11 +69,13 @@ function Row({ logos, label, seconds, reverse }: { logos: Logo[]; label: string;
 
 export default function LogoLoop() {
   return (
-    <section className="relative z-10 bg-black py-10 md:py-14">
+    <div className="absolute inset-x-0 bottom-0 z-10 pb-2 md:pb-4">
       <style>{CSS}</style>
       <Row logos={ROW_ONE} label="Marketing, automation and analytics tools" seconds={45} />
-      <div className="mt-2" />
       <Row logos={ROW_TWO} label="Development, design and cloud tools" seconds={50} reverse />
+    </div>
+  )
+}
     </section>
   )
 }
