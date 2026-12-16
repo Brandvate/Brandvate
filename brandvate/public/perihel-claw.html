@@ -38,7 +38,7 @@ addEventListener('resize', resize);
 const params = new URLSearchParams(location.search);
 const rec = params.has('rec');
 window.claw = Claw.createPerihelClaw(stage.firstElementChild, {
-  options: ['Starter', 'Growth', 'Scale'], // your plan names
+  options: ['Logo', 'Website', 'SEO', 'Growth', 'Full Package', 'Customise'], // your plan names
   demo: rec || params.get('demo') !== '0',
   rec,
   callbacks: { onChange: value => window.dispatchEvent(new CustomEvent('planchange', {detail:value})) }
