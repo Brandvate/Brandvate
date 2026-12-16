@@ -787,6 +787,7 @@ function __OriginkitBase_RubberSpheres(props: RubberSpheresProps) {
 
     const live = useRef<Live>({} as Live)
     live.current = {
+        anchorX: (props as any).anchorX ?? 0,
         baseColor,
         accentColor,
         colorMode,
