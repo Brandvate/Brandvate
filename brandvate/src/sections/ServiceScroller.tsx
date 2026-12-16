@@ -87,3 +87,35 @@ export default function ServiceScroller() {
             style={pinned ? { transform: `translateY(-50%) scale(${scale})`, transformOrigin: 'left center' } : undefined}
           >
           {services.map(({ number, name, headline, description, includes, cta }, i) => (
+            <article
+              key={number}
+              className={
+                pinned
+                  ? `flex flex-col items-start gap-2 transition-all duration-500 motion-reduce:transition-none [grid-area:1/1] [&_a]:!h-14 ${
+                      i === active ? 'opacity-100' : `invisible opacity-0 ${i < active ? '-translate-y-8' : 'translate-y-8'}`
+                    }`
+                  : 'flex flex-col items-start gap-3'
+              }
+            >
+              <div className="flex items-center gap-3">
+                <BigNumber>{number}</BigNumber>
+                <p className="text-xs max-md:text-[9px] uppercase tracking-widest text-[#008080]">{name}</p>
+              </div>
+              <h2 className="text-2xl max-md:text-[clamp(15px,4.4vw,24px)] font-semibold leading-tight xl:text-3xl">{headline}</h2>
+              <p className="max-w-xl text-base max-md:text-[clamp(11px,3vw,16px)] font-light leading-snug opacity-70">{description}</p>
+              <ul className="flex max-w-xl flex-wrap gap-1.5">
+                {includes.map((item) => (
+                  <li key={item} className="rounded-full border border-alt-fg/30 px-3 max-md:px-2 py-0.5 text-[11px] max-md:text-[9px] uppercase tracking-wider">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <GradientButton to="/contact">{cta}</GradientButton>
+            </article>
+          ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
