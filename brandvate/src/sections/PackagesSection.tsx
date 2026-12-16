@@ -50,7 +50,7 @@ export default function PackagesSection() {
       {/* claw machine: cropped to its card so it shows as large as possible */}
       {showClaw && (
         <div
-          className="relative mx-auto mt-16 aspect-[7/5] w-full max-w-[min(64rem,calc((100vh-90px)*1.4))] overflow-hidden"
+          className="relative mx-auto mt-16 aspect-[7/5] w-full max-w-[min(100rem,calc((100vh-40px)*1.4))] overflow-hidden"
           // soft edges, so no box is visible around the machine
           style={{
             maskImage:
