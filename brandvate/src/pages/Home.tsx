@@ -49,7 +49,6 @@ export default function Home() {
       <Loader onDone={onDone} />
       <HeroSection />
       <ServiceCarousel />
-      <LogoLoop />
       <CaseStudies />
       <PackagesSection />
       <WhatIsBrandvate />
