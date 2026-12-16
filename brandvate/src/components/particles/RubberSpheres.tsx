@@ -1028,8 +1028,8 @@ function __OriginkitBase_RubberSpheres(props: RubberSpheresProps) {
             const force = (l.mouseForce / 100) * 10 * MOUSE_SCALE
             const restitution = 0.3 + (l.bounciness / 100) * 0.7
 
-            anchor.set(
-                0,
+            const halfW = CAM_Z * Math.tan(THREE.MathUtils.degToRad(CAM_FOV / 2)) * camera.aspect
+anchor.set(l.anchorX * halfW,
                 l.gravityAnchor === "Bottom"
                     ? -15
                     : l.gravityAnchor === "Top"
