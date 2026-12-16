@@ -152,3 +152,14 @@
   .navLink:hover,
   .navLink:active { transform: none; }
 }
+.glassNav::before,
+.prism,
+.ripple { display: none; }
+
+.glassNav,
+.glassNav:hover { box-shadow: none; }
+
+.navLink:hover,
+.active { text-shadow: none; }
+
+.indicator { box-shadow: none; }
