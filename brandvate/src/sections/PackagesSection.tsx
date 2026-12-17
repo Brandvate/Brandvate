@@ -21,7 +21,7 @@ export default function PackagesSection() {
           <FadeIn
             key={name}
             delay={i * 0.1}
-            className={`flex flex-col gap-6 max-md:w-[72%] max-md:shrink-0 max-md:snap-center rounded-[40px] border-2 p-8 max-md:p-5 text-fg ${featured ? 'border-fg' : 'border-fg/20'}`}
+            className={`flex flex-col gap-6 max-md:w-[72%] max-md:shrink-0 max-md:snap-center rounded-[40px] crystal p-8 max-md:p-5 text-fg ${featured ? 'shadow-[0_0_30px_#00808080]' : ''}
           >
             <div className="flex flex-col gap-2">
               <p className="text-xs uppercase tracking-widest opacity-60">{featured ? 'Most popular' : 'Package'}</p>
