@@ -45,7 +45,7 @@ export default function ServicesSection() {
         <SectionHeading className="mb-12 md:mb-16">From Understanding to Execution.</SectionHeading>
         <ol className="mx-auto flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-5 lg:overflow-visible">
           {steps.map(({ title, text }, i) => (
-            <FadeIn as="li" key={title} delay={i * 0.1} className="max-lg:w-[60%] max-lg:shrink-0 max-lg:snap-center md:max-lg:w-[32%] rounded-3xl border border-fg/20 p-6">
+            <FadeIn as="li" key={title} delay={i * 0.1} className="max-lg:w-[60%] max-lg:shrink-0 max-lg:snap-center md:max-lg:w-[32%] rounded-3xl crystal p-6">
               <span className="text-sm text-[#008080]">0{i + 1}</span>
               <h3 className="mb-2 mt-3 text-xl font-medium text-fg">{title}</h3>
               <p className="font-light leading-relaxed opacity-60">{text}</p>
