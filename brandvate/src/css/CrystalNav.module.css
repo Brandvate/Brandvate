@@ -15,7 +15,7 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* equal columns, as wide as the longest label */
+  grid-template-columns: repeat(6, 1fr); /* equal columns, as wide as the longest label */
   isolation: isolate;
   width: max-content;
   max-width: 100%;
@@ -140,7 +140,7 @@
 @media (max-width: 767px) {
   .glassNav {
     width: 100%;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     border-radius: 14px;
   }
   .navLink { font-size: clamp(8px, 2.3vw, 12px); padding: 8px 1px; }
