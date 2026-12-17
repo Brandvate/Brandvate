@@ -194,8 +194,8 @@ export default function ParticleField() {
       const halfW = halfH * camera.aspect
       const k = flow.intro
       const size = THREE.MathUtils.lerp(0.9, 0.72, k) * Math.max(0.3, fit)
-points.position.set(THREE.MathUtils.lerp(-halfW * 0.93 + 4.5 * size, -halfW * 0.55, k), THREE.MathUtils.lerp(-1.3, 0, k), 0)
-points.scale.setScalar(size)
+points.position.set(THREE.MathUtils.lerp(-halfW * 0.93 + 5.5 * size, -halfW * 0.55, k), THREE.MathUtils.lerp(-1.3, 0, k), 0)
+  points.scale.setScalar(size)
 
       // cursor position on the z = 0 plane, for the scatter effect
       mouse.lerp(target, 0.06)
