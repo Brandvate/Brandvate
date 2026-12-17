@@ -13,22 +13,16 @@ export default function CrystalCard({ children, className = '' }: { children: Re
     const rect = el.getBoundingClientRect()
     const x = (e.clientX - rect.left) / rect.width
     const y = (e.clientY - rect.top) / rect.height
-    el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-3px)`
-    el.style.setProperty('--mx', `${x * 100}%`)
-    el.style.setProperty('--my', `${y * 100}%`)
-    el.style.setProperty('--angle', `${100 + x * 80}deg`)
+    el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-3px)`    
   }
 
   const onLeave = () => {
     const el = card.current!
-    el.style.transform = ''
-    el.style.setProperty('--mx', '30%')
-    el.style.setProperty('--my', '20%')
-    el.style.setProperty('--angle', '120deg')
+    el.style.transform = ''  
   }
 
   return (
-    <div ref={card} className={`${styles.card} ${className}`} onPointerMove={onMove} onPointerLeave={onLeave}>
+    <div ref={card} className={`crystal ${styles.card} ${className}`} onPointerMove={onMove} onPointerLeave={onLeave}>
       {children}
     </div>
   )
