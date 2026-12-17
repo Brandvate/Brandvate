@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #060A08;
+  --bg-card: #0D1511;
+  --border-subtle: #1A2B23;
+  --accent-primary: #10B981;
+  --accent-secondary: #34D399;
+  --cta-bg: #F8FAFC;
+  --cta-text: #060A08;
+  --text-heading: #F8FAFC;
+  --text-body: #8FA89B;
+  --badge-metric: #34D399;
+  color-scheme: dark;
+}
+
+@layer base {
+   h1,
+  h2 {
+    color: var(--text-heading);
+  }
+
+  h3,
+  h4 {
+    color: var(--text-heading);
+  }
+
+  p,
+  h3,
+  h4 {
+    @apply font-serif;
+  }
+
+  p {
+    color: var(--text-body);
+  }
+}
+
+html,
+body,
+#root {
+  background: var(--bg-canvas);
+}
+
+section {
+  scroll-margin-top: 112px;
+}
+.crystal {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
