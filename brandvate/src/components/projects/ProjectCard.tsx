@@ -22,7 +22,7 @@ export default function ProjectCard({ project, index, total, progress }: Project
     <div className="h-[95svh]">
       <div className="sticky top-24 md:top-32">
         <motion.div
-          className={`relative border-2 border-fg bg-bg p-4 text-fg sm:p-6 md:p-8 ${radius}`}
+          className={`relative crystal p-4 text-fg sm:p-6 md:p-8 ${radius}`}
           style={{ scale, top: index * 28, transformOrigin: 'top' }}
         >
           <div className="mb-4 flex items-center gap-4 sm:mb-6 sm:gap-8">
