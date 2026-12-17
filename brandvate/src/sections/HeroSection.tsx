@@ -16,7 +16,6 @@ export default function HeroSection() {
         <p className="text-base font-light leading-relaxed text-white md:text-xl">{site.tagline}</p>
         <GradientButton to="/contact">Get a Free Growth Audit</GradientButton>
         <GradientButton to="/projects">See Verified Results</GradientButton>
-        <p className="text-xs text-white/70">Top search rankings · ₹32–₹105 per lead · +130.6% growth in profile views</p>
       </div>
     </section>
   )
