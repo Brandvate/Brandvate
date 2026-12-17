@@ -20,11 +20,11 @@
   width: max-content;
   max-width: 100%;
   padding: 4px;
-    border: 1px solid #00808099;
+  border: 1px solid transparent;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  background:
+    linear-gradient(175deg, #0b0b0d 0%, #16181a 18%, #020202 50%, #0a0c0c 100%) padding-box,
+    conic-gradient(from var(--prism-angle), #003d3d, #008080, #5ff5e6, #008080, #004d4d, #00b3a4, #c4fff8, #003d3d) border-box;
   box-shadow: 0 0 10px #00808040;
   transform-style: preserve-3d;
   transition:
@@ -39,7 +39,9 @@
   border-radius: inherit;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse at var(--mouse-x) var(--mouse-y), #00808066, transparent 38%);
+  background:
+    radial-gradient(60px 18px at var(--mouse-x) var(--mouse-y), #d9fffa59, transparent 70%),
+    linear-gradient(180deg, #5ff5e61f, transparent 35%);
 }
 
 .glassNav:hover {
@@ -60,7 +62,6 @@
   -webkit-tap-highlight-color: transparent;
   transition:
     color 0.25s ease,
-    text-shadow 0.25s ease,
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -94,7 +95,7 @@
   width: 22%;
   height: 100%;
   transform: translateX(-50%) skewX(-24deg);
-  background: linear-gradient(90deg, transparent, #00808055, transparent);
+  background: linear-gradient(90deg, transparent, #00808066, #7ffff255, #00b3a466, transparent);
   filter: blur(2px);
   opacity: 0;
   transition:
@@ -113,7 +114,7 @@
   height: 90px;
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(0.1);
-  background: radial-gradient(circle, transparent 24%, #00808088 31%, transparent 43%);
+  background: radial-gradient(circle, transparent 22%, #00808088 28%, #7ffff299 32%, #00b3a455 37%, transparent 45%);
   opacity: 0;
 }
 
@@ -130,7 +131,6 @@
   bottom: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, #008080, transparent);
-  box-shadow: 0 0 8px #008080;
   pointer-events: none;
   transition:
     left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -152,14 +152,3 @@
   .navLink:hover,
   .navLink:active { transform: none; }
 }
-.glassNav::before,
-.prism,
-.ripple { display: none; }
-
-.glassNav,
-.glassNav:hover { box-shadow: none; }
-
-.navLink:hover,
-.active { text-shadow: none; }
-
-.indicator { box-shadow: none; }
