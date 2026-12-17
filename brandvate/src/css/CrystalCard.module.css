@@ -1,37 +1,8 @@
-/* Glossy black crystal glass card with a thin teal border */
 .card {
-  --mx: 30%;
-  --my: 20%;
-  --angle: 120deg;
-
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   padding: 36px;
-  border: 1px solid transparent;
   border-radius: 28px;
-
-  background:
-    linear-gradient(165deg, #16161b 0%, #0a0a0d 35%, #040405 65%, #0b0b0f 100%) padding-box,
-    linear-gradient(var(--angle), #008080, #00808033, #008080) border-box;
-
-  box-shadow: 0 0 30px -20px #008080;
-  transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), box-shadow 0.5s;
+  transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
   will-change: transform;
-}
-
-/* reflections that follow the cursor */
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 45% 32% at var(--mx) var(--my), #00808030, transparent 70%);
-}
-
-.card:hover {
-  box-shadow: 0 0 40px -18px #008080;
 }
 
 @media (prefers-reduced-motion: reduce) {
