@@ -20,11 +20,11 @@
   width: max-content;
   max-width: 100%;
   padding: 4px;
-  border: 1px solid transparent;
+    border: 1px solid #00808099;
   border-radius: 16px;
-  background:
-    linear-gradient(175deg, #080808 5%, #19171e 25%, #030303 65%, #101014) padding-box,
-    linear-gradient(var(--prism-angle), #008080, #00808055, #008080) border-box;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
   box-shadow: 0 0 10px #00808040;
   transform-style: preserve-3d;
   transition:
