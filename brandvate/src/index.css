@@ -37,3 +37,10 @@ body,
 section {
   scroll-margin-top: 112px;
 }
+.crystal {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(260px at var(--mx, 30%) var(--my, 0%), #5ff5e626, transparent 70%) padding-box,
+    linear-gradient(175deg, #0b0b0d 0%, #16181a 18%, #020202 50%, #0a0c0c 100%) padding-box,
+    conic-gradient(from 110deg, #003d3d, #008080, #5ff5e6, #008080, #004d4d, #00b3a4, #c4fff8, #003d3d) border-box;
+}
