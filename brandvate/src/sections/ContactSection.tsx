@@ -102,7 +102,7 @@ export default function ContactSection() {
     <section className="bg-bg px-4 pb-10 pt-0 sm:px-8 md:px-10">
       <div className="mx-auto max-w-4xl">
         <FadeIn>
-          <div className="relative -mt-2 flex flex-col rounded-[32px] border border-white/20 bg-[#0a0a0d] p-5 sm:p-7 md:min-h-[calc(100svh-6.5rem)] md:justify-between md:px-10 md:py-4">
+          <div className="relative -mt-2 flex flex-col rounded-[32px] crystal p-5 sm:p-7 md:min-h-[calc(100svh-6.5rem)] md:justify-between md:px-10 md:py-4">
             <header>
               <div className="flex items-center justify-center gap-4">
                 <span className="h-px w-10 bg-white/25 sm:w-20" />
