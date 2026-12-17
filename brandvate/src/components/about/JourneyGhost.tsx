@@ -195,7 +195,7 @@ export default function JourneyGhost() {
             <div
               key={stage.title}
               ref={(el) => { cards.current[i] = el }}
-              className={`relative z-10 w-[48%] rounded-2xl border border-[#008080]/50 bg-gradient-to-b from-[#008080]/20 to-black/70 px-4 max-md:px-2 py-3 opacity-0 backdrop-blur-xl md:w-[48%] ${
+              className={`relative z-10 w-[48%] rounded-2xl crystal px-4 max-md:px-2 py-3 opacity-0 backdrop-blur-xl md:w-[48%] ${
                 i % 2 ? 'self-end' : 'self-start'
               } ${i ? '-mt-3' : ''}`}
             >
