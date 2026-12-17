@@ -50,7 +50,7 @@ export default function ProjectCard({ project, index, total, progress }: Project
 
             <ul className="col-span-3 flex flex-col justify-center gap-2 text-sm max-md:text-[10px] md:text-lg">
               {results.map((result) => (
-                <li key={result} className={`border border-fg/20 px-4 max-md:px-2 py-1 md:py-2 ${tile}`}>{result}</li>
+                <li key={result} className={`crystal px-4 max-md:px-2 py-1 md:py-2 ${tile}`}>{result}</li>
               ))}
             </ul>
           </div>
