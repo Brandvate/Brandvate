@@ -119,7 +119,7 @@ export default function PackagesSection() {
           )
         })}
       </div>
-
+import ResultsStrip from './ResultsStrip'
       {/* claw machine: cropped to its card so it shows as large as possible */}
       {showClaw && (
         <div
