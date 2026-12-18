@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://brandvate.com/sitemap.xml
