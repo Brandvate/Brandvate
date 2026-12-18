@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import usePageTitle from '../hooks/usePageTitle'
 import HeroSection from '../sections/HeroSection'
-import ResultsStrip from '../sections/ResultsStrip'
 import ServiceCarousel from '../sections/ServiceCarousel'
 import CaseStudies from '../sections/CaseStudies'
 import PackagesSection from '../sections/PackagesSection'
@@ -57,7 +56,6 @@ export default function Home() {
       <HeroSection />
             <ServiceCarousel />
       <CaseStudies />
-      <ResultsStrip />
       <PackagesSection />
       <WhatIsBrandvate />
       <section className="relative z-10 flex flex-col items-center bg-bg px-6 py-16 text-center md:py-24">
