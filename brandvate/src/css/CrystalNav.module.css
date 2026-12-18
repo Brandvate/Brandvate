@@ -15,12 +15,10 @@
   width: max-content;
   max-width: 100%;
   padding: 4px;
-   border: 1px solid var(--glass-border);
+     border: 1px solid transparent;
   border-radius: 16px;
-  background: var(--glass-fill);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
+  background: var(--crystal-surface) padding-box, var(--crystal-edge) border-box;
+  box-shadow: var(--crystal-shadow);
   transition:
     transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
