@@ -127,13 +127,7 @@ export default function PackagesSection() {
       {/* claw machine: cropped to its card so it shows as large as possible */}
       {showClaw && (
         <div
-          className="relative mx-auto mt-16 aspect-[7/5] w-full max-w-[min(100rem,calc((100vh-40px)*1.4))] overflow-hidden"
-          // soft edges, so no box is visible around the machine
-          style={{
-            maskImage:
-              'linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent)',
-            maskComposite: 'intersect',
-          }}
+          className="relative mx-auto mt-16 aspect-[7/5] w-full max-w-[min(100rem,calc((100vh-40px)*1.4))] overflow-hidden rounded-[32px] bg-white"
         >
           <iframe
             src="/perihel-claw.html"
