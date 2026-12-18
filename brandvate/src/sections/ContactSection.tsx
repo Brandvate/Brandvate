@@ -288,7 +288,7 @@ export default function ContactSection() {
                 href={site.calUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-alt px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-alt-fg transition-transform hover:scale-[1.02]"
+                className="inline-flex shrink-0 items-center gap-2 glass-pill rounded-full px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] transition-transform hover:scale-[1.02]"
               >
                 Book 15-Min Call
                 <ArrowUpRight size={14} />
