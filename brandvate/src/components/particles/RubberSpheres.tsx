@@ -1378,7 +1378,7 @@ anchor.set(l.anchorX * halfW,
         new THREE.Color(baseColor).getHSL(hsl)
         const ambient = new THREE.Color().setHSL(
             hsl.h,
-            1,
+            hsl.s,
             Math.max(0.5, hsl.l * 0.8)
         )
         hemi.color.copy(ambient)
