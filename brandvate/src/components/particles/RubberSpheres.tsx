@@ -10,8 +10,8 @@ import * as React from "react"
 import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 
-const CAM_Z = 30
-const CAM_FOV = 45
+const CAM_Z = 46
+const CAM_FOV = 30
 const EXPOSURE = 1.15
 const LOGO_DEPTH = 0.15
 const SIZE_RANDOM = 0.25
@@ -69,6 +69,7 @@ type ImageItem = {
     fit?: ImageFit
     offsetX?: number
     offsetY?: number
+    color?: string
 }
 
 export interface RubberSpheresProps {
@@ -141,6 +142,7 @@ interface Decal {
     fit: ImageFit
     offsetX: number
     offsetY: number
+    color?: string
 }
 
 interface DecalUniforms {
@@ -806,6 +808,8 @@ function __OriginkitBase_RubberSpheres(props: RubberSpheresProps) {
         const size = l.dotSize / 100
 
         for (const b of bodiesRef.current) {
+            const decals = decalsRef.current
+            const decal = sphereModeRef.current && decals.length > 0 ? decals[bodiesRef.current.indexOf(b) % decals.length] : null
             for (let i = 0; i < b.meshes.length; i++) {
                 const mat = b.meshes[i]
                     .material as THREE.MeshPhysicalMaterial
@@ -816,14 +820,15 @@ function __OriginkitBase_RubberSpheres(props: RubberSpheresProps) {
                               Math.floor(b.colorRoll * palette.length)
                           )]
                         : palette[0]
-                mat.color.copy(col)
+                const tint = decal?.color ? new THREE.Color(decal.color) : col
+                mat.color.copy(tint)
                 mat.roughness = rough
 
                 mat.metalness = 0.02 + gloss * 0.08
                 mat.clearcoat = gloss
                 mat.clearcoatRoughness = Math.max(0.15, 0.4 - gloss * 0.25)
                 mat.sheen = 0.5 + gloss * 0.5
-                mat.sheenColor.copy(col)
+                mat.sheenColor.copy(tint)
                 mat.sheenRoughness = Math.max(0.2, 0.5 - gloss * 0.3)
                 mat.reflectivity = 0.1 + gloss * 0.4
                 mat.ior = 1.45 + gloss * 0.05
@@ -1097,6 +1102,8 @@ anchor.set(l.anchorX * halfW,
         }
         stepRef.current = step
 
+        const faceMatrix = new THREE.Matrix4()
+        const faceUp = new THREE.Vector3(0, 1, 0)
         let raf = 0
         let last =
             typeof performance !== "undefined" ? performance.now() : Date.now()
@@ -1122,7 +1129,12 @@ anchor.set(l.anchorX * halfW,
             const alpha = acc / FIXED_DT
             for (const b of bodiesRef.current) {
                 b.root.position.lerpVectors(b.prev, b.pos, alpha)
-                b.root.quaternion.copy(b.quat)
+                if (sphereModeRef.current && decalsRef.current.length > 0) {
+                    faceMatrix.lookAt(camera.position, b.root.position, faceUp)
+                    b.root.quaternion.setFromRotationMatrix(faceMatrix)
+                } else {
+                    b.root.quaternion.copy(b.quat)
+                }
                 b.root.scale.setScalar(b.radius)
             }
             renderer.render(scene, camera)
@@ -1260,14 +1272,15 @@ anchor.set(l.anchorX * halfW,
                 it.fit === "Contain" ? "Contain" : "Cover",
                 Math.round(it.offsetX ?? 0),
                 Math.round(it.offsetY ?? 0),
+                it.color ?? "",
             ])
     )
 
     useEffect(() => {
-        const spec: [string, ImageFit, number, number][] = JSON.parse(framingKey)
+        const spec: [string, ImageFit, number, number, string][] = JSON.parse(framingKey)
         const cache = texturesRef.current
         const next: Decal[] = []
-        for (const [url, fit, offsetX, offsetY] of spec) {
+        for (const [url, fit, offsetX, offsetY, color] of spec) {
             const texture = cache.get(url)
             if (!texture) continue
             const img = texture.image as { width?: number; height?: number } | null
@@ -1277,11 +1290,13 @@ anchor.set(l.anchorX * halfW,
                 fit,
                 offsetX,
                 offsetY,
+                color: color || undefined,
             })
         }
         decalsRef.current = next
         applyDecals()
-    }, [framingKey, textureVersion, templateVersion, applyDecals, sourceMode])
+        applyMaterials()
+    }, [framingKey, textureVersion, templateVersion, applyDecals, applyMaterials, sourceMode])
 
     useEffect(() => {
         const cache = texturesRef.current
