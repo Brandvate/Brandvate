@@ -19,12 +19,14 @@ export default function CrystalNav() {
     const x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width))
     const y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height))
     if (reduced() || e.pointerType === 'touch') return
+        el.style.setProperty('--sx', String((x - 0.5) * 2))
     el.style.transform = `rotateX(${(0.5 - y) * 14}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-2px)`
   }
 
   const reset = () => {
     const el = nav.current!
     el.style.transform = ''
+        el.style.setProperty('--sx', '0')
   }
 
   const segment = 100 / count
