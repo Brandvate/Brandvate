@@ -124,17 +124,17 @@ export default function PackagesSection() {
       {/* client results: shown at the end of Packages on the home page only */}
       {!showClaw && <ResultsStrip />}
 
-      {/* claw machine: cropped to its card so it shows as large as possible */}
+      {/* claw machine: full-width white band behind the dark machine card */}
       {showClaw && (
-        <div
-          className="relative mx-auto mt-16 aspect-[7/5] w-full max-w-[min(100rem,calc((100vh-40px)*1.4))] overflow-hidden rounded-[32px] bg-white"
-        >
-          <iframe
-            src="/perihel-claw.html"
-            title="Interactive Scope Builder"
-            loading="lazy"
-            className="absolute left-[-18.57%] top-[-4%] h-[108%] w-[137.14%] max-w-none border-0"
-          />
+        <div className="-mx-5 -mb-20 mt-16 bg-white pb-20 pt-6 sm:-mx-8 sm:-mb-24 sm:pb-24 md:-mx-10 md:-mb-32 md:pb-32">
+          <div className="relative mx-auto aspect-[7/5] w-full max-w-[min(100rem,calc((100vh-40px)*1.4))] overflow-hidden">
+            <iframe
+              src="/perihel-claw.html"
+              title="Interactive Scope Builder"
+              loading="lazy"
+              className="absolute left-[-18.57%] top-[-4%] h-[108%] w-[137.14%] max-w-none border-0"
+            />
+          </div>
         </div>
       )}
 
