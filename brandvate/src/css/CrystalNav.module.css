@@ -58,9 +58,26 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 50%);
   pointer-events: none;
-  z-index: 1;
+  z-index: -1;
+  background:
+    linear-gradient(168deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 34%, rgba(255, 255, 255, 0) 35%),
+    radial-gradient(120% 60% at 50% -10%, rgba(153, 246, 228, 0.22), transparent 60%);
+}
+
+.glassNav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(115deg,
+    transparent calc(30% + var(--sx, 0) * 30%),
+    rgba(34, 211, 238, 0.18) calc(38% + var(--sx, 0) * 30%),
+    rgba(94, 234, 212, 0.3) calc(44% + var(--sx, 0) * 30%),
+    rgba(52, 211, 153, 0.18) calc(50% + var(--sx, 0) * 30%),
+    transparent calc(58% + var(--sx, 0) * 30%));
 }
 /* Accent dash under the active page */
 .indicator {
