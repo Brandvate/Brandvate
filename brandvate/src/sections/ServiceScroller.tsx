@@ -11,8 +11,15 @@ const query = '(min-height: 300px)' // side by side on phones, tablets and deskt
 const ballSize = 170 // your code's own value is 120; higher = bigger
 const scrollPerService = 70 // % of screen height; lower = changes sooner
 
-const logoFiles: string[] = []
-const logoImages = logoFiles.map((src) => ({ fit: 'Cover' as const, image: { src }, offsetX: 0, offsetY: 0 }))
+const logoFiles: string[] = [
+  '/logos/meta-ads.png', '/logos/google-ads.png', '/logos/hubspot.png', '/logos/n8n.png',
+  '/logos/zapier.png', '/logos/make.png', '/logos/google-sheets.png', '/logos/google-apps-script.png',
+  '/logos/power-bi.png', '/logos/google-analytics.png',
+  '/logos/git.png', '/logos/github.png', '/logos/vercel.png', '/logos/vscode.png',
+  '/logos/claude.png', '/logos/antigravity.png', '/logos/canva.png', '/logos/seo.svg',
+  '/logos/cmd.svg', '/logos/aws.png', '/logos/cursor.png', '/logos/google-cloud.png',
+]
+const logoImages = logoFiles.map((src) => ({ fit: 'Contain' as const, image: { src }, offsetX: 0, offsetY: 0 }))
 
 export default function ServiceScroller() {
   const section = useRef<HTMLElement>(null)
@@ -68,10 +75,12 @@ export default function ServiceScroller() {
           <div className="absolute inset-0 z-0">
             <RubberSpheres
               background="transparent"
+              colorMode="Single"
+              balloonColor="#ffffff"
               anchorX={0.5}
-              density={window.innerWidth < 768 ? 45 : 85}
+              density={window.innerWidth < 768 ? 22 : 44}
               dotSize={window.innerWidth < 1024 ? Math.round(window.innerWidth * 0.17) : ballSize}
-              images={logoImages.length ? logoImages : undefined}
+              images={logoImages}
             />
           </div>
         )}
