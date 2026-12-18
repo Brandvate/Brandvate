@@ -5,21 +5,19 @@ import BigNumber from '../components/common/BigNumber'
 import GradientButton from '../components/common/GradientButton'
 import RubberSpheres from '../components/particles/RubberSpheres'
 import { services } from '../data/services'
+import { ROW_ONE, ROW_TWO } from '../data/toolLogos'
 
 // one-at-a-time scrolling is used only where a whole service fits on screen
 const query = '(min-height: 300px)' // side by side on phones, tablets and desktops
 const ballSize = 170 // your code's own value is 120; higher = bigger
 const scrollPerService = 70 // % of screen height; lower = changes sooner
 
-const logoFiles: string[] = [
-  '/logos/meta-ads.png', '/logos/google-ads.png', '/logos/hubspot.png', '/logos/n8n.png',
-  '/logos/zapier.png', '/logos/make.png', '/logos/google-sheets.png', '/logos/google-apps-script.png',
-  '/logos/power-bi.png', '/logos/google-analytics.png',
-  '/logos/git.png', '/logos/github.png', '/logos/vercel.png', '/logos/vscode.png',
-  '/logos/claude.png', '/logos/antigravity.png', '/logos/canva.png', '/logos/seo.svg',
-  '/logos/cmd.svg', '/logos/aws.png', '/logos/cursor.png', '/logos/google-cloud.png',
-]
-const logoImages = logoFiles.map((src) => ({ fit: 'Contain' as const, image: { src }, offsetX: 0, offsetY: 0 }))
+// the 22 tool logos come from the same data as the logo loop; drawn as SVG on each ball
+const logoImages = [...ROW_ONE, ...ROW_TWO].map(({ c, p }) => {
+  const fill = c === '#FFFFFF' || c === '#E6E6E6' ? '#111111' : c // white logos need a dark colour on white balls
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24"><path fill="${fill}" d="${p}"/></svg>`
+  return { fit: 'Contain' as const, image: { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}` }, offsetX: 0, offsetY: 0 }
+})
 
 export default function ServiceScroller() {
   const section = useRef<HTMLElement>(null)
