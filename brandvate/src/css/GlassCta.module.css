@@ -17,13 +17,16 @@
   width: min(310px, 82vw);
   height: 76px;
 
-  border: 1px solid var(--cta-bg);
+   border: 1px solid var(--glass-border);
   border-radius: 60px;
   overflow: hidden;
 
-  background: var(--cta-bg);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
 
-  color: var(--cta-text);
+  color: #fff;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 17px;
   font-weight: 500;
