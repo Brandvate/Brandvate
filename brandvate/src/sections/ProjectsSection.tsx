@@ -28,7 +28,9 @@ export default function ProjectsSection() {
               progress={scrollYProgress}
             />
           ))}
-        </div>
+                </div>
+
+        <ResultsStrip />
       </div>
     </section>
   )
