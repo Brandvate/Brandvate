@@ -61,3 +61,34 @@ section {
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
 }
+.glass-pill {
+  position: relative;
+  color: #fff;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+
+/* middle package card: teal gradient */
+.crystal.card-teal {
+  background: linear-gradient(150deg, #0d9488 0%, #0f766e 55%, #134e4a 100%);
+  border-color: rgba(94, 234, 212, 0.55);
+  box-shadow: 0 20px 60px rgba(13, 148, 136, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.card-teal h3, .card-teal p, .card-teal li { color: #fff; }
+.card-teal p { opacity: 0.85; }
+.card-teal li svg { color: #a7f3d0; }
+
+/* last package card: gold membership */
+.crystal.card-gold {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.45) 45%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(145deg, #f7e08a 0%, #d4af37 38%, #b8860b 70%, #e6c565 100%);
+  border-color: rgba(255, 236, 160, 0.8);
+  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.card-gold h3, .card-gold p, .card-gold li { color: #2b1d00; }
+.card-gold p { opacity: 0.8; }
+.card-gold li svg { color: #5a3d00; }
