@@ -24,8 +24,8 @@ const RELAX_ITERS = 3
 const PRESETTLE_STEPS = 150
 const FIXED_DT = 1 / 60
 const MAX_STEPS_PER_FRAME = 6
-const SPHERE_SEGMENTS = 48
-const SHADOW_MAP = 2048
+const SPHERE_SEGMENTS = 32
+const SHADOW_MAP = 1024
 
 const AWAY = -9999
 
@@ -107,22 +107,7 @@ const DEFAULT_LOGO: Required<LogoGroup> = {
     useOriginalSvgColors: false,
 }
 
-const DEFAULT_IMAGES: ImageItem[] = [
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/idAnDTFapY/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/idW5s392j1/w/400/h/400/theme/dark/icon.jpeg?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/id6O2oGzv-/w/200/h/200/theme/dark/icon.jpeg?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/idf5VaJxyT/w/400/h/400/theme/dark/icon.jpeg?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/apple.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/google.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/microsoft.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/amazon.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/meta.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/nvidia.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/samsung.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/netflix.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/spotify.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-    { fit: "Cover", image: { src: "https://cdn.brandfetch.io/tesla.com/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B" }, offsetX: 0, offsetY: 0 },
-]
+const DEFAULT_IMAGES: ImageItem[] = []
 
 interface Body {
     root: THREE.Object3D
@@ -131,6 +116,7 @@ interface Body {
     srcColors: (THREE.Color | null)[]
     pos: THREE.Vector3
     vel: THREE.Vector3
+    prev: THREE.Vector3
     quat: THREE.Quaternion
     axis: THREE.Vector3
     spin: number
@@ -908,7 +894,7 @@ function __OriginkitBase_RubberSpheres(props: RubberSpheresProps) {
             antialias: true,
             alpha: true,
         })
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
 
         renderer.setClearColor(0x000000, 0)
         renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -993,7 +979,7 @@ function __OriginkitBase_RubberSpheres(props: RubberSpheresProps) {
         const clearPointer = () => mousePos.set(0, 0, AWAY)
         const onPointerLeave = () => clearPointer()
 
-        host.addEventListener("pointermove", onPointerMove, { passive: true })
+        window.addEventListener("pointermove", onPointerMove, { passive: true })
         host.addEventListener("pointerleave", onPointerLeave)
         window.addEventListener("blur", clearPointer)
 
@@ -1051,6 +1037,7 @@ anchor.set(l.anchorX * halfW,
 
             for (let i = 0; i < n; i++) {
                 const b = bodies[i]
+                b.prev.copy(b.pos)
                 b.radius = size * b.jitter
 
                 toCentre.copy(anchor).sub(b.pos)
@@ -1132,8 +1119,9 @@ anchor.set(l.anchorX * halfW,
                 steps++
             }
             if (acc >= FIXED_DT) acc = 0
+            const alpha = acc / FIXED_DT
             for (const b of bodiesRef.current) {
-                b.root.position.copy(b.pos)
+                b.root.position.lerpVectors(b.prev, b.pos, alpha)
                 b.root.quaternion.copy(b.quat)
                 b.root.scale.setScalar(b.radius)
             }
@@ -1145,7 +1133,7 @@ anchor.set(l.anchorX * halfW,
             cancelAnimationFrame(raf)
             io.disconnect()
             ro.disconnect()
-            host.removeEventListener("pointermove", onPointerMove)
+            window.removeEventListener("pointermove", onPointerMove)
             host.removeEventListener("pointerleave", onPointerLeave)
             window.removeEventListener("blur", clearPointer)
             window.removeEventListener("scroll", onScroll)
@@ -1343,6 +1331,7 @@ anchor.set(l.anchorX * halfW,
                     (Math.random() - 0.5) * 10
                 ),
                 vel: new THREE.Vector3(),
+                prev: new THREE.Vector3(),
                 quat: new THREE.Quaternion().setFromEuler(
                     new THREE.Euler(
                         Math.random() * Math.PI,
@@ -1371,6 +1360,7 @@ anchor.set(l.anchorX * halfW,
 
         const step = stepRef.current
         if (step) for (let i = 0; i < PRESETTLE_STEPS; i++) step()
+        for (const b of bodies) b.prev.copy(b.pos)
 
         return () => {
             const g = glRef.current
