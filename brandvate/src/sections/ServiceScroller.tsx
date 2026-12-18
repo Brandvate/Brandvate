@@ -10,7 +10,7 @@ import { ROW_ONE, ROW_TWO } from '../data/toolLogos'
 // one-at-a-time scrolling is used only where a whole service fits on screen
 const query = '(min-height: 300px)' // side by side on phones, tablets and desktops
 const ballSize = 170 // your code's own value is 120; higher = bigger
-const scrollPerService = 70 // % of screen height; lower = changes sooner
+const scrollPerService = 140 // % of screen height each service stays; higher = more scrolling before it changes
 
 // the 22 tool logos come from the same data as the logo loop: brand-coloured ball, logo drawn on it as SVG
 const logoImages = [...ROW_ONE, ...ROW_TWO].map(({ c, p }) => {
@@ -107,11 +107,12 @@ export default function ServiceScroller() {
                   <BigNumber>{number}</BigNumber>
                   <p className="text-xs max-md:text-[9px] uppercase tracking-widest text-accent">{name}</p>
                 </div>
-                <h2 className="text-2xl max-md:text-[clamp(15px,4.4vw,24px)] font-semibold leading-tight xl:text-3xl">{headline}</h2>
-                <p className="max-w-xl text-base max-md:text-[clamp(11px,3vw,16px)] font-light leading-snug opacity-70">{description}</p>
-                <ul className="flex max-w-xl flex-wrap gap-1.5">
+                <h2 className="text-2xl max-md:text-[clamp(15px,4.4vw,24px)] font-semibold leading-tight text-alt-fg xl:text-3xl">{headline}</h2>
+                <p className="max-w-xl text-base max-md:text-[clamp(11px,3vw,16px)] font-light leading-snug text-alt-fg/80">{description}</p>
+                <ul className="flex max-w-xl flex-col gap-1">
                   {includes.map((item) => (
-                    <li key={item} className="rounded-full border border-alt-fg/30 px-3 max-md:px-2 py-0.5 text-[11px] max-md:text-[9px] uppercase tracking-wider">
+                    <li key={item} className="flex items-center gap-2.5 text-xs max-md:text-[10px] uppercase tracking-wider text-alt-fg">
+                      <span className="h-px w-4 shrink-0 bg-accent" />
                       {item}
                     </li>
                   ))}
