@@ -98,7 +98,7 @@ export default function PackagesSection() {
             className={`flex flex-col gap-6 max-md:w-[72%] max-md:shrink-0 max-md:snap-center rounded-[40px] crystal p-8 max-md:p-5 text-fg ${featured ? 'card-teal' : ''} ${gold ? 'card-gold' : ''}`}
           >
             <div className="flex flex-col gap-2">
-              <p className="text-xs uppercase tracking-widest opacity-60">{featured ? 'Most popular' : 'Package'}</p>
+              <p className="text-xs uppercase tracking-widest opacity-60">{featured ? 'Most popular' : gold ? 'Premium' : 'Package'}</p>
               <h3 className="text-2xl font-black uppercase">{name}</h3>
               <p className="font-light opacity-60">{tagline}</p>
             </div>
