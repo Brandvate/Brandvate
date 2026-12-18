@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom'
 import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
 import GradientButton from '../components/common/GradientButton'
+import ResultsStrip from './ResultsStrip'
 import { packages } from '../data/packages'
 
 interface CapsuleSpec {
@@ -89,37 +90,40 @@ export default function PackagesSection() {
       </p>
 
       <div className="mx-auto flex max-w-6xl snap-x snap-mandatory gap-6 max-md:gap-3 overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
-                {packages.map(({ name, tagline, features, cta, focusParam, featured }, i) => {
+        {packages.map(({ name, tagline, features, cta, focusParam, featured }, i) => {
           const gold = i === packages.length - 1
           return (
-          <FadeIn
-            key={name}
-            delay={i * 0.1}
-            className={`flex flex-col gap-6 max-md:w-[72%] max-md:shrink-0 max-md:snap-center rounded-[40px] crystal p-8 max-md:p-5 text-fg ${featured ? 'card-teal' : ''} ${gold ? 'card-gold' : ''}`}
-          >
-            <div className="flex flex-col gap-2">
-              <p className="text-xs uppercase tracking-widest opacity-60">{featured ? 'Most popular' : gold ? 'Premium' : 'Package'}</p>
-              <h3 className="text-2xl font-black uppercase">{name}</h3>
-              <p className="font-light opacity-60">{tagline}</p>
-            </div>
-            <ul className="flex flex-1 flex-col gap-3">
-              {features.map((feature) => (
-                <li key={feature} className="flex items-start gap-3 font-light">
-                  <Check size={18} className="mt-1 shrink-0 text-accent" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            <div>
-              <GradientButton to={`/contact?package=${encodeURIComponent(name)}&focus=${encodeURIComponent(focusParam)}`}>
-                {cta}
-              </GradientButton>
-            </div>
-                   </FadeIn>
+            <FadeIn
+              key={name}
+              delay={i * 0.1}
+              className={`flex flex-col gap-6 max-md:w-[72%] max-md:shrink-0 max-md:snap-center rounded-[40px] crystal p-8 max-md:p-5 text-fg ${featured ? 'card-teal' : ''} ${gold ? 'card-gold' : ''}`}
+            >
+              <div className="flex flex-col gap-2">
+                <p className="text-xs uppercase tracking-widest opacity-60">{featured ? 'Most popular' : 'Package'}</p>
+                <h3 className="text-2xl font-black uppercase">{name}</h3>
+                <p className="font-light opacity-60">{tagline}</p>
+              </div>
+              <ul className="flex flex-1 flex-col gap-3">
+                {features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 font-light">
+                    <Check size={18} className="mt-1 shrink-0 text-accent" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <div>
+                <GradientButton to={`/contact?package=${encodeURIComponent(name)}&focus=${encodeURIComponent(focusParam)}`}>
+                  {cta}
+                </GradientButton>
+              </div>
+            </FadeIn>
           )
         })}
       </div>
-import ResultsStrip from './ResultsStrip'
+
+      {/* client results: shown at the end of Packages on the home page only */}
+      {!showClaw && <ResultsStrip />}
+
       {/* claw machine: cropped to its card so it shows as large as possible */}
       {showClaw && (
         <div
