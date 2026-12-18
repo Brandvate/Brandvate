@@ -37,7 +37,15 @@
   will-change: transform;
   -webkit-tap-highlight-color: transparent;
 }
-
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 50%);
+  pointer-events: none;
+  z-index: 1;
+}
 .cta:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 6px;
