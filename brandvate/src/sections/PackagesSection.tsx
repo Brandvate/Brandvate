@@ -89,11 +89,13 @@ export default function PackagesSection() {
       </p>
 
       <div className="mx-auto flex max-w-6xl snap-x snap-mandatory gap-6 max-md:gap-3 overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
-        {packages.map(({ name, tagline, features, cta, focusParam, featured }, i) => (
+                {packages.map(({ name, tagline, features, cta, focusParam, featured }, i) => {
+          const gold = i === packages.length - 1
+          return (
           <FadeIn
             key={name}
             delay={i * 0.1}
-            className={`flex flex-col gap-6 max-md:w-[72%] max-md:shrink-0 max-md:snap-center rounded-[40px] crystal p-8 max-md:p-5 text-fg ${featured ? 'outline outline-2 outline-accent' : ''}`}
+            className={`flex flex-col gap-6 max-md:w-[72%] max-md:shrink-0 max-md:snap-center rounded-[40px] crystal p-8 max-md:p-5 text-fg ${featured ? 'card-teal' : ''} ${gold ? 'card-gold' : ''}`}
           >
             <div className="flex flex-col gap-2">
               <p className="text-xs uppercase tracking-widest opacity-60">{featured ? 'Most popular' : 'Package'}</p>
@@ -113,8 +115,9 @@ export default function PackagesSection() {
                 {cta}
               </GradientButton>
             </div>
-          </FadeIn>
-        ))}
+                   </FadeIn>
+          )
+        })}
       </div>
 
       {/* claw machine: cropped to its card so it shows as large as possible */}
