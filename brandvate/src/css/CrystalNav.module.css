@@ -55,7 +55,15 @@
   outline-offset: -3px;
   border-radius: 8px;
 }
-
+.glassNav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 50%);
+  pointer-events: none;
+  z-index: 1;
+}
 /* Accent dash under the active page */
 .indicator {
   position: absolute;
