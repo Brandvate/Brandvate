@@ -55,9 +55,9 @@ export default function Home() {
   return (
     <div className="relative bg-bg text-fg">
       <HeroSection />
-      <ResultsStrip />
-      <ServiceCarousel />
+            <ServiceCarousel />
       <CaseStudies />
+      <ResultsStrip />
       <PackagesSection />
       <WhatIsBrandvate />
       <section className="relative z-10 flex flex-col items-center bg-bg px-6 py-16 text-center md:py-24">
