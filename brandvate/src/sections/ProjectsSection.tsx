@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useScroll } from 'framer-motion'
 import SectionHeading from '../components/common/SectionHeading'
 import ProjectCard from '../components/projects/ProjectCard'
+import ResultsStrip from './ResultsStrip'
 import { projects } from '../data/projects'
 
 export default function ProjectsSection() {
