@@ -31,7 +31,7 @@
   min-width: 0;
   padding: 9px 12px;
   display: block;
-  color: var(--text-body);
+    color: rgba(248, 250, 252, 0.78);
   font: 400 12.5px/1.2 'Plus Jakarta Sans', sans-serif;
   text-align: center;
   text-decoration: none;
