@@ -17,7 +17,7 @@
   width: min(310px, 82vw);
   height: 76px;
 
-     border: 1px solid transparent;
+  border: 1px solid transparent;
   border-radius: 60px;
   overflow: hidden;
 
@@ -35,15 +35,36 @@
   will-change: transform;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* crisp specular reflection on the upper part */
 .cta::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 50%);
   pointer-events: none;
-  z-index: 1;
+  z-index: -1;
+  background:
+    linear-gradient(168deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 34%, rgba(255, 255, 255, 0) 35%),
+    radial-gradient(120% 60% at 50% -10%, rgba(153, 246, 228, 0.22), transparent 60%);
 }
+
+/* teal dispersion band, follows the cursor through --sx (set in GlassCta.tsx) */
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(115deg,
+    transparent calc(30% + var(--sx, 0) * 30%),
+    rgba(34, 211, 238, 0.18) calc(38% + var(--sx, 0) * 30%),
+    rgba(94, 234, 212, 0.3) calc(44% + var(--sx, 0) * 30%),
+    rgba(52, 211, 153, 0.18) calc(50% + var(--sx, 0) * 30%),
+    transparent calc(58% + var(--sx, 0) * 30%));
+}
+
 .cta:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 6px;
@@ -99,7 +120,8 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 2;
-  border: 2px solid var(--accent-primary);
+  border: 1.5px solid #5eead4;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.55), inset 0 0 10px rgba(34, 211, 238, 0.3);
   animation: rippleOut 0.95s cubic-bezier(.14, .6, .28, 1) forwards;
 }
 
