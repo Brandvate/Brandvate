@@ -8,7 +8,6 @@ import ServiceCarousel from '../sections/ServiceCarousel'
 import CaseStudies from '../sections/CaseStudies'
 import PackagesSection from '../sections/PackagesSection'
 import WhatIsBrandvate from '../sections/WhatIsBrandvate'
-import ContactFaq from '../sections/ContactFaq'
 import FinalCta from '../sections/FinalCta'
 
 const ParticleField = lazy(() => import('../components/particles/ParticleField'))
@@ -59,9 +58,6 @@ export default function Home() {
       <CaseStudies />
       <PackagesSection />
       <WhatIsBrandvate />
-      <div className="relative z-10">
-        <ContactFaq />
-      </div>
       <FinalCta />
       {showParticles && (
         <Suspense fallback={null}>
