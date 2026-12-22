@@ -38,11 +38,9 @@ export default function About() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 max-md:gap-3 grid-cols-2">
           <div>
             <FadeIn as="p" className={label}>The idea behind Brandvate</FadeIn>
-            <WordReveal
-              text="We connect creativity with revenue."
-              highlight={['creativity', 'revenue']}
-              className={h2Hero}
-            />
+                        <FadeIn as="p" className={h2Hero}>
+              We connect <span className={accent}>creativity</span> with <span className={accent}>revenue.</span>
+            </FadeIn>
             <FadeIn delay={0.2}>
               <p className="mt-10 max-w-2xl text-lg max-md:text-[clamp(12px,3.2vw,18px)] font-light leading-relaxed text-fg">
                 Businesses often hire a design studio and a performance marketing agency separately. Brandvate replaces both with one accountable team.
