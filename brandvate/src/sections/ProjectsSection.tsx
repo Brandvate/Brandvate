@@ -10,7 +10,7 @@ export default function ProjectsSection() {
   const { scrollYProgress } = useScroll({ target: container, offset: ['start start', 'end end'] })
 
   return (
-    <section className="bg-bg px-5 py-16 sm:px-8 sm:py-20 md:px-10 md:py-24">
+    <section className="bg-bg px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-8 md:px-10 md:pb-24 md:pt-10">
       <div className="mx-auto max-w-6xl">
         <FadeIn as="p" className="mb-3 text-center font-sans text-xs uppercase tracking-[0.25em] text-body">
           Verified Client Work
