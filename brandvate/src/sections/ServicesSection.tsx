@@ -20,7 +20,7 @@ export default function ServicesSection() {
   return (
     <>
       {/* Hero */}
-      <section className={`bg-bg text-center ${pad}`}>
+      <section className="bg-bg px-5 pb-20 pt-6 text-center sm:px-8 sm:pb-24 sm:pt-8 md:px-10 md:pb-28 md:pt-10">
         <FadeIn>
           <p className={eyebrow}>Our Services</p>
           <h1 className="mx-auto mb-6 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-accent sm:text-5xl lg:text-6xl">
