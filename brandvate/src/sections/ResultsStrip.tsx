@@ -56,7 +56,7 @@ export default function ResultsStrip() {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
         {heroResults.map(({ value, label }, i) => (
           <div key={label} className="crystal relative flex flex-col items-center justify-center overflow-hidden rounded-2xl px-3 pb-4 pt-3 text-center">
-            <span className="font-sans text-lg font-bold tracking-tight text-metric sm:text-xl">
+            <span className="font-sans text-lg font-bold tracking-tight text-accent sm:text-xl">
               <CountUp value={value} play={inView} delay={i * 0.12} reduce={reduce} />
             </span>
             <span className="mt-1 font-sans text-[10px] uppercase tracking-[0.14em] text-body">{label}</span>
