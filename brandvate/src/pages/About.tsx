@@ -108,11 +108,9 @@ export default function About() {
       <section className="px-6 max-md:px-3 py-12 md:px-10 md:py-16">
         <div className="mx-auto max-w-6xl">
           <FadeIn as="p" className={label}>Our standard</FadeIn>
-          <WordReveal
-            text="High-craft design meets ruthless performance."
-            highlight={['design', 'ruthless', 'performance']}
-            className={h2Hero}
-          />
+                    <FadeIn as="p" className={h2Hero}>
+            High-craft <span className={accent}>design</span> meets <span className={accent}>ruthless</span> <span className={accent}>performance.</span>
+          </FadeIn>
           <FadeIn>
             <p className="mt-12 max-w-3xl text-lg max-md:text-[clamp(12px,3.2vw,18px)] font-light leading-relaxed text-fg">
               From your first visual identity and high-speed website to Google rankings, AI search visibility and paid lead generation, we build systems that compound over time.
