@@ -1,0 +1,108 @@
+/* Navigation (compact header version) */
+
+.wrap {
+  perspective: 900px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.glassNav {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* equal columns, as wide as the longest label */
+  isolation: isolate;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px;
+     border: 1px solid transparent;
+  border-radius: 16px;
+  background: var(--crystal-surface) padding-box, var(--crystal-edge) border-box;
+  box-shadow: var(--crystal-shadow);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.navLink {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  padding: 9px 12px;
+  display: block;
+    color: rgba(248, 250, 252, 0.78);
+  font: 400 12.5px/1.2 'Plus Jakarta Sans', sans-serif;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.25s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navLink:hover,
+.active {
+  color: var(--text-heading);
+}
+
+.navLink:hover { transform: translateY(-2px) scale(1.06); }
+.navLink:active { transform: translateY(2px) scale(0.97); }
+
+.navLink:focus-visible {
+  outline: 1px dashed var(--text-heading);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+.glassNav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(168deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 34%, rgba(255, 255, 255, 0) 35%),
+    radial-gradient(120% 60% at 50% -10%, rgba(240, 214, 140, 0.22), transparent 60%);
+}
+
+.glassNav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(115deg,
+    transparent calc(30% + var(--sx, 0) * 30%),
+    rgba(229, 193, 88, 0.18) calc(38% + var(--sx, 0) * 30%),
+    rgba(229, 193, 88, 0.3) calc(44% + var(--sx, 0) * 30%),
+    rgba(240, 214, 140, 0.18) calc(50% + var(--sx, 0) * 30%),
+    transparent calc(58% + var(--sx, 0) * 30%));
+}
+/* Accent dash under the active page */
+.indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  pointer-events: none;
+  transition:
+    left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (max-width: 767px) {
+  .glassNav {
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-radius: 14px;
+  }
+  .navLink { font-size: clamp(8px, 2.3vw, 12px); padding: 8px 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glassNav,
+  .glassNav * { animation: none !important; transition: none !important; }
+  .navLink:hover,
+  .navLink:active { transform: none; }
+}
