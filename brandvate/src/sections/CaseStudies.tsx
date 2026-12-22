@@ -12,7 +12,9 @@ export default function CaseStudies() {
           <h2 className="text-4xl max-md:text-[clamp(18px,5.4vw,36px)] font-semibold leading-[1.05] tracking-tight text-accent md:text-5xl lg:text-6xl">
             Ideas in Motion. <span className="text-fg">Impact in Action.</span>
           </h2>
-          <p>
+                    <p className="mt-6 max-md:mt-3 max-w-xl text-base max-md:text-[clamp(10px,2.8vw,16px)] font-light leading-relaxed text-fg md:text-lg">
+            We don’t just create campaigns, design websites, or build brands. We create experiences that make people stop, think, and take action. Every project is a combination of bold ideas, thoughtful strategies, and creative execution, turning business ambitions into meaningful digital impact.
+          </p>
           <div className="mt-6 max-md:mt-3">
             <GradientButton to="/projects">View projects</GradientButton>
           </div>
