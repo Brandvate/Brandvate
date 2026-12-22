@@ -1,5 +1,4 @@
 import FadeIn from '../components/motion/FadeIn'
-import WordReveal from '../components/motion/WordReveal'
 import GlassCta from '../components/common/GlassCta'
 
 export default function WhatIsBrandvate() {
@@ -16,10 +15,10 @@ export default function WhatIsBrandvate() {
           One Brand. One Team. Endless Possibilities.
         </FadeIn>
         <div className="mt-10 flex flex-col gap-4 text-base font-light leading-relaxed text-fg md:text-lg">
-          <WordReveal text="Brandvate helps businesses build, establish, and grow their digital presence." />
-          <WordReveal text="From branding and website development to SEO and digital marketing, we bring everything under one roof." />
-          <WordReveal text="Understanding your business at every stage to deliver more personalised and effective solutions." />
-          <WordReveal text="Whether you need a single service or a complete digital strategy, Brandvate grows with you." />
+          <FadeIn as="p">Brandvate helps businesses build, establish, and grow their digital presence.</FadeIn>
+          <FadeIn as="p">From branding and website development to SEO and digital marketing, we bring everything under one roof.</FadeIn>
+          <FadeIn as="p">Understanding your business at every stage to deliver more personalised and effective solutions.</FadeIn>
+          <FadeIn as="p">Whether you need a single service or a complete digital strategy, Brandvate grows with you.</FadeIn>
         </div>
         <FadeIn className="mt-6 flex justify-center">
           <GlassCta to="/about">About Us?</GlassCta>
