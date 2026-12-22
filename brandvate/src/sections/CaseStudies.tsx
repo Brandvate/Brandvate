@@ -1,5 +1,4 @@
 import FadeIn from '../components/motion/FadeIn'
-import WordReveal from '../components/motion/WordReveal'
 import GradientButton from '../components/common/GradientButton'
 import NewtonCradle from '../components/particles/NewtonCradle'
 
