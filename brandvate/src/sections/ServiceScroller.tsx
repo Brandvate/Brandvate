@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import BigNumber from '../components/common/BigNumber'
-import GradientButton from '../components/common/GradientButton'
 import RubberSpheres from '../components/particles/RubberSpheres'
 import { services } from '../data/services'
 import { ROW_ONE, ROW_TWO } from '../data/toolLogos'
@@ -69,63 +68,79 @@ export default function ServiceScroller() {
       className="rounded-t-[40px] bg-white text-alt-fg md:rounded-t-[60px]"
       style={pinned ? { height: `${100 + services.length * scrollPerService}vh` } : undefined}
     >
-      <div className={pinned ? 'sticky top-0 grid h-[100svh] grid-cols-2 grid-rows-1 gap-8 max-md:gap-2 px-10 max-md:px-3 pb-3 pt-20 max-md:pt-16' : 'px-5 py-12 sm:px-8'}>
-        {/* animation: full-size layer behind the text; balls rest in the right half and spread across the screen on hover */}
+      <div className={pinned ? 'sticky top-0 grid h-[100svh] grid-cols-1 grid-rows-1 px-10 max-md:px-4 pb-3 pt-20 max-md:pt-16 md:pb-10' : 'px-5 py-12 sm:px-8'}>
+        {/* animation: full-size layer behind the text; balls rest in the middle and spread across the screen on hover */}
         {pinned && (
-          <div className="absolute inset-0 z-0">
+          <div className="absolute inset-x-0 -bottom-[14%] top-[14%] z-0 max-md:opacity-25">
             <RubberSpheres
               background="transparent"
               colorMode="Single"
               balloonColor="#ffffff"
-              anchorX={0.5}
+              anchorX={0}
               density={window.innerWidth < 768 ? 22 : 44}
-              dotSize={window.innerWidth < 1024 ? Math.round(window.innerWidth * 0.17) : ballSize}
+              dotSize={window.innerWidth < 1024 ? Math.round(window.innerWidth * 0.17) : Math.min(ballSize, Math.round(window.innerHeight * 0.2))}
               images={logoImages}
             />
           </div>
         )}
 
-        {/* left: text (sits above the animation) */}
+        {/* text sits above the animation */}
         <div ref={box} className={pinned ? 'relative z-10 min-h-0' : ''}>
           <div
             ref={text}
-            className={pinned ? 'absolute inset-x-0 top-1/2 grid' : 'mx-auto flex max-w-2xl flex-col gap-12'}
-            style={pinned ? { transform: `translateY(-50%) scale(${scale})`, transformOrigin: 'left center' } : undefined}
+            className={pinned ? 'absolute inset-x-0 top-1/2 grid' : 'mx-auto flex max-w-6xl flex-col gap-16'}
+            style={pinned ? { transform: `translateY(-50%) scale(${scale})`, transformOrigin: 'center' } : undefined}
           >
             {services.map(({ number, slug, name, headline, description, includes, focusKey, cta }, i) => (
               <article
                 key={number}
                 className={
                   pinned
-                    ? `flex flex-col items-start gap-2 transition-all duration-500 motion-reduce:transition-none [grid-area:1/1] [&_a]:!h-14 ${
+                    ? `flex flex-col items-center gap-6 max-md:gap-3 transition-all duration-500 motion-reduce:transition-none [grid-area:1/1] ${
                         i === active ? 'opacity-100' : `invisible opacity-0 ${i < active ? '-translate-y-8' : 'translate-y-8'}`
                       }`
-                    : 'flex flex-col items-start gap-3'
+                    : 'flex flex-col items-center gap-5'
                 }
               >
-                <div className="flex items-center gap-3">
-                  <BigNumber>{number}</BigNumber>
-                  <p className="text-xs max-md:text-[9px] uppercase tracking-widest text-accent">{name}</p>
+                {/* number + name, then the headline, both centred */}
+                <div className="flex flex-col items-center gap-2 text-center">
+                  <div className="flex items-center gap-3">
+                    <BigNumber>{number}</BigNumber>
+                    <p className="text-sm max-md:text-[10px] uppercase tracking-widest text-accent">{name}</p>
+                  </div>
+                  <h2 className="text-[clamp(17px,2.85vw,44px)] max-md:text-[clamp(17px,5.2vw,24px)] font-semibold leading-tight text-alt-fg">{headline}</h2>
                 </div>
-                <h2 className="text-2xl max-md:text-[clamp(15px,4.4vw,24px)] font-semibold leading-tight text-alt-fg xl:text-3xl">{headline}</h2>
-                <p className="max-w-xl text-base max-md:text-[clamp(11px,3vw,16px)] font-light leading-snug text-alt-fg/80">{description}</p>
-                <ul className="flex max-w-xl flex-col gap-1">
-                  {includes.map((item) => (
-                    <li key={item} className="flex items-center gap-2.5 text-xs max-md:text-[10px] uppercase tracking-wider text-alt-fg">
-                      <span className="h-px w-4 shrink-0 bg-accent" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <GradientButton to={`/contact?focus=${focusKey}`}>{cta}</GradientButton>
-                  <Link
-                    to={`/services/${slug}`}
-                    className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-alt-fg/80 transition-colors hover:text-accent"
-                  >
-                    View Service Page
-                    <ArrowUpRight size={14} />
-                  </Link>
+
+                {/* description | balls | list */}
+                <div className="grid w-full grid-cols-1 items-center gap-4 md:grid-cols-[1fr_1fr_1fr] md:gap-0">
+                  <div className="flex flex-col items-center gap-4 max-md:gap-2 md:items-start md:self-stretch md:justify-center md:border-r md:border-accent/40 md:pr-8">
+                    <p className="text-base max-md:text-center max-md:text-[13px] font-light leading-relaxed max-md:leading-snug text-alt-fg/90">{description}</p>
+                    <Link
+                      to={`/contact?focus=${focusKey}`}
+                      className="inline-flex h-12 w-[260px] max-md:h-10 max-md:w-[220px] items-center justify-center rounded-full border-2 border-accent bg-bg font-sans text-sm font-semibold text-fg transition hover:-translate-y-0.5"
+                    >
+                      {cta}
+                    </Link>
+                    <Link
+                      to={`/services/${slug}`}
+                      className="inline-flex items-center gap-1.5 border-b-2 border-accent pb-1 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-alt-fg transition-colors hover:text-accent"
+                    >
+                      View Service Page
+                      <ArrowUpRight size={14} />
+                    </Link>
+                  </div>
+
+                  {/* left open so the balls show through */}
+                  <div aria-hidden="true" className="max-md:hidden" />
+
+                  <ul className="grid gap-x-3 gap-y-3 max-md:grid-cols-2 max-md:gap-y-1 md:self-stretch md:content-center md:border-l md:border-accent/40 md:pl-8">
+                    {includes.map((item) => (
+                      <li key={item} className="flex items-center gap-2.5 font-sans text-[13px] max-md:text-[9px] uppercase tracking-wide text-alt-fg">
+                        <span className="h-0.5 w-5 max-md:w-2.5 shrink-0 bg-accent" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             ))}
