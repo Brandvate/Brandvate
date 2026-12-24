@@ -124,7 +124,7 @@ export default function PackagesSection() {
 
       {/* claw machine: full-width white band behind the dark machine card */}
       {showClaw && (
-        <div className="-mx-5 -mb-20 mt-16 bg-white pb-20 pt-6 sm:-mx-8 sm:-mb-24 sm:pb-24 md:-mx-10 md:-mb-32 md:pb-32">
+                <div className="mt-6 bg-white pb-20 pt-6 sm:pb-24 md:pb-32">
           <div className="relative mx-auto aspect-[7/5] w-full max-w-[min(100rem,calc((100vh-40px)*1.4))] overflow-hidden">
             <iframe
               src="/perihel-claw.html"
