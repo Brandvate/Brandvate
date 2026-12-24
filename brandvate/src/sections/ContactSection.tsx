@@ -129,9 +129,9 @@ export default function ContactSection() {
           <div className="relative flex flex-col rounded-[32px] crystal p-5 sm:p-8 md:px-10 md:py-8">
             <header>
               <div className="flex items-center justify-center gap-4">
-                <span className="h-px w-10 bg-line sm:w-20" />
+                <span className="hidden w-10 bg-line sm:w-20" />
                 <p className={eyebrow}>Get in touch</p>
-                <span className="h-px w-10 bg-line sm:w-20" />
+                <span className="hidden w-10 bg-line sm:w-20" />
               </div>
               <h1 className="mt-2 text-center font-sans text-2xl font-semibold leading-[1.15] tracking-tight text-fg sm:text-4xl">
                 Let’s Talk Growth.
