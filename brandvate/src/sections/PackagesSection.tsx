@@ -84,37 +84,38 @@ export default function PackagesSection() {
 
   return (
     <section id="packages" className={`relative z-10 ${showClaw ? 'bg-bg' : ''}`}>
-      <div className="flex min-h-[100svh] flex-col justify-center gap-[2.5svh] px-6 pb-16 pt-20 md:px-10 md:pb-4">
-        <div>
-          <SectionHeading className="!text-left font-serif !text-[clamp(28px,min(6svh,8.4vw),60px)] !text-fg">Choose your package</SectionHeading>
-          <FadeIn as="p" className="mt-1 font-sans text-[11px] uppercase tracking-[0.18em] text-body sm:text-sm">
+      <div className="flex min-h-[100svh] flex-col justify-center gap-[2svh] px-6 pb-14 pt-[72px] md:px-10 md:pb-4 md:pt-20">
+        {/* heading on the left, note on the right, one line under both */}
+        <div className="flex flex-col gap-1 border-b border-fg/20 pb-[1.5svh] md:flex-row md:items-center md:gap-6">
+          <SectionHeading className="!text-left font-serif !text-[clamp(28px,min(6svh,8.4vw),56px)] !text-fg">Choose your package</SectionHeading>
+          <FadeIn as="p" className="font-sans text-[11px] uppercase tracking-[0.08em] text-fg md:ml-auto md:border-l md:border-fg/20 md:py-2 md:pl-6 md:text-sm">
             Custom pricing tailored to your scope · <span className="font-semibold text-accent">Proposal within 24 hours</span>
           </FadeIn>
         </div>
 
-        <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
+        <div className="flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-3 md:divide-x md:divide-fg/20 md:overflow-visible">
           {packages.map(({ name, tagline, features, cta, focusParam, featured }, i) => (
-            <FadeIn key={name} delay={i * 0.1} className="flex flex-col items-start text-left text-fg max-md:w-[80%] max-md:shrink-0 max-md:snap-start">
-              {/* third card stays empty; on Home the particles draw the first two */}
+            <FadeIn key={name} delay={i * 0.1} className="flex flex-col items-center px-4 text-center text-fg max-md:w-[80%] max-md:shrink-0 max-md:snap-center">
+              {/* third column stays empty; on Home the particles draw the first two */}
               {showClaw && i < 2 ? (
                 <PackageArt index={i} />
               ) : (
-                <div data-art={i} aria-hidden="true" className="h-[clamp(80px,15svh,210px)] w-[clamp(90px,22svh,260px)] md:h-[clamp(80px,24svh,260px)]" />
+                <div data-art={i} aria-hidden="true" className="h-[clamp(72px,11svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,23svh,260px)] md:w-[clamp(90px,22svh,260px)]" />
               )}
-              <p className="mt-[1.5svh] font-sans text-[11px] uppercase tracking-[0.3em] text-accent">{featured ? 'Most popular' : 'Package'}</p>
-              <h3 className="font-serif text-[clamp(20px,3.8svh,32px)] font-bold uppercase leading-tight">{name}</h3>
-              <p className="font-sans text-sm text-body">{tagline}</p>
-              <ul className="my-[1.5svh] flex flex-1 flex-col gap-[0.6svh]">
+              <p className="mt-[1.5svh] font-sans text-xs font-semibold uppercase tracking-[0.12em] text-accent">{featured ? 'Most popular' : 'Package'}</p>
+              <h3 className="font-serif text-[clamp(22px,4.4svh,36px)] font-bold uppercase leading-tight">{name}</h3>
+              <p className="font-sans text-sm">{tagline}</p>
+              <ul className="my-[1.5svh] flex flex-1 flex-col gap-[0.6svh] text-left">
                 {features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-2 font-sans text-[13px]">
-                    <Check size={15} className="shrink-0 text-accent" />
+                  <li key={feature} className="flex items-center gap-2 font-sans text-[13px] md:text-sm">
+                    <Check size={16} className="shrink-0 text-accent" />
                     {feature}
                   </li>
                 ))}
               </ul>
               <Link
                 to={`/contact?package=${encodeURIComponent(name)}&focus=${encodeURIComponent(focusParam)}`}
-                className={`inline-flex h-10 w-[240px] max-w-full items-center justify-center gap-2 rounded-full font-sans text-sm font-semibold transition hover:-translate-y-0.5 ${featured ? 'bg-accent text-bg' : 'bg-fg/10 text-fg'}`}
+                className={`inline-flex h-10 w-[260px] max-w-full items-center justify-center gap-2 rounded-full border font-sans text-sm font-semibold text-fg transition hover:-translate-y-0.5 ${i === 2 ? 'border-transparent bg-fg/10' : 'border-accent hover:bg-accent/10'}`}
               >
                 {cta}
                 <ArrowUpRight size={16} />
