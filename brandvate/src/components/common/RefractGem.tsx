@@ -234,8 +234,8 @@ void main() {
     // Fire at the edges: the spectrum is widest where the ray grazes, so the
     // colour separation is weighted by the same fresnel term.
        float band = facing * 2.2 + vLocal.y * 0.9 + vLocal.x * 0.6 - uTime * 0.35;
-    vec3 rainbow = 0.5 + 0.5 * cos( 6.28318 * ( band + vec3( 0.0, 0.33, 0.67 ) ) );
-    col += rainbow * uAccent * ( 0.12 + fres * uEdgeGlow * 1.6 );
+        vec3 rainbow = 0.55 + 0.35 * cos( 6.28318 * ( band + vec3( 0.0, 0.33, 0.67 ) ) );
+    col += rainbow * uAccent * ( 0.45 + fres * uEdgeGlow * 0.6 );
 
     // Two lobes off the key: a pinpoint and a tighter core inside it. The pair
     // gives the highlight a hard middle without shrinking it to a single pixel,
