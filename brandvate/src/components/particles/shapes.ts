@@ -64,19 +64,6 @@ const path = (pts: P2[], closed = true) => {
 const circle = (cx: number, cy: number, rad: number) =>
   path(Array.from({ length: 28 }, (_, k): P2 => [cx + Math.cos((k * TAU) / 28) * rad, cy + Math.sin((k * TAU) / 28) * rad]))
 
-/** Rounded rectangle outline. */
-const roundRect = (x0: number, y0: number, x1: number, y1: number, rad: number) => {
-  const pts: P2[] = []
-  const corners: [number, number, number][] = [[x1 - rad, y1 - rad, 0], [x0 + rad, y1 - rad, 1], [x0 + rad, y0 + rad, 2], [x1 - rad, y0 + rad, 3]]
-  for (const [cx, cy, q] of corners) {
-    for (let k = 0; k <= 6; k++) {
-      const a = ((q + k / 6) * Math.PI) / 2
-      pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad])
-    }
-  }
-  return path(pts)
-}
-
 const rect = (x0: number, y0: number, x1: number, y1: number) => path([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
 const fill = (x0: number, y0: number, x1: number, y1: number) => (): P2 => [between(x0, x1), between(y0, y1)]
 
@@ -92,55 +79,46 @@ const flat = (parts: [number, () => P2][], depth = 0.12) => {
   }
 }
 
-/** Point inside a polygon (rejection sampling). */
-const inside = (poly: P2[], x: number, y: number) => {
-  let hit = false
-  for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
-    const [x1, y1] = poly[a], [x2, y2] = poly[b]
-    if ((y1 > y) !== (y2 > y) && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) hit = !hit
-  }
-  return hit
-}
-const fillPoly = (poly: P2[]) => {
-  const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1])
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+/** Thick line through the points. */
+const stroke = (pts: P2[], width = 0.08) => {
+  const line = path(pts, false)
   return (): P2 => {
-    for (;;) {
-      const x = between(x0, x1), y = between(y0, y1)
-      if (inside(poly, x, y)) return [x, y]
-    }
+    const [x, y] = line()
+    return [x + between(-width, width), y + between(-width, width)]
   }
 }
 
-/** Fountain-pen nib. */
-const penNib = (() => {
-  const left: P2[] = [[0, -2.3], [-0.35, -1.6], [-0.85, -0.85], [-1.25, -0.1], [-1.4, 0.5], [-1.2, 1.0], [-0.8, 1.3], [-0.8, 2.3]]
-  const body: P2[] = [...left, ...left.map(([x, y]): P2 => [-x, y]).reverse()]
-  const inner = body.map(([x, y]): P2 => [x * 0.8, y * 0.8])
-  return flat([
-    [40, path(body)],
-    [14, path(inner)],
-    [12, path([[0, -2.25], [0, -0.36]], false)],
-    [8, circle(0, -0.1, 0.24)],
-    [5, path([[-0.8, 1.3], [0.8, 1.3]], false)],
-    [15, fillPoly(body)],
-  ], 0.15)
-})()
+/** Growing bar graph: four rising bars on a baseline. */
+const barGraph = flat([
+  ...[-0.7, 0.2, 1.1, 2.1].flatMap((top, i): [number, () => P2][] => {
+    const x = -1.95 + i * 1.05
+    const height = top + 1.9
+    return [
+      [height * 5, rect(x, -1.9, x + 0.75, top)],
+      [height * 3, fill(x, -1.9, x + 0.75, top)],
+    ]
+  }),
+  [10, stroke([[-2.3, -2.1], [2.3, -2.1]], 0.03)],
+], 0.15)
 
-/** Browser / app window. */
-const appWindow = flat([
-  [26, roundRect(-2.4, -1.7, 2.4, 1.7, 0.18)],
-  [6, path([[-2.4, 1.05], [2.4, 1.05]], false)],
-  [4, circle(-2.0, 1.4, 0.09)],
-  [4, circle(-1.7, 1.4, 0.09)],
-  [4, circle(-1.4, 1.4, 0.09)],
-  [8, roundRect(-0.9, 1.22, 1.9, 1.52, 0.1)],
-  [10, rect(-2.2, -1.5, -1.3, 0.85)],
-  [12, rect(-1.1, 0.05, 2.2, 0.85)],
-  [6, fill(-1.1, 0.05, 2.2, 0.85)],
-  [9, rect(-1.1, -1.5, 0.4, -0.2)],
-  [9, rect(0.7, -1.5, 2.2, -0.2)],
-], 0.1)
+/** "www." */
+const www = flat([
+  ...[-2.4, -0.95, 0.5].map((x): [number, () => P2] => [
+    30,
+    stroke([[x, 0.7], [x + 0.33, -0.7], [x + 0.65, 0.3], [x + 0.97, -0.7], [x + 1.3, 0.7]]),
+  ]),
+  [3, circle(2.2, -0.6, 0.1)],
+  [3, fill(2.11, -0.69, 2.29, -0.51)],
+])
+
+/** "SMM" */
+const S: P2[] = [[1, 0.7], [0.75, 1], [0.25, 1], [0, 0.7], [0, 0.3], [0.25, 0.05], [0.75, -0.05], [1, -0.3], [1, -0.7], [0.75, -1], [0.25, -1], [0, -0.7]]
+const letterM = (x: number) => stroke([[x, -0.9], [x, 0.9], [x + 0.72, -0.15], [x + 1.45, 0.9], [x + 1.45, -0.9]])
+const smm = flat([
+  [28, stroke(S.map(([x, y]): P2 => [-2.32 + x * 1.25, y * 0.9]))],
+  [36, letterM(-0.82)],
+  [36, letterM(0.88)],
+])
 
 /** Wireframe globe: latitude rings, meridians and a light surface, tilted. */
 const globe = (): Vec => {
@@ -160,25 +138,9 @@ const globe = (): Vec => {
   return [p[0] * Math.cos(tilt) - p[1] * Math.sin(tilt), p[0] * Math.sin(tilt) + p[1] * Math.cos(tilt), p[2]]
 }
 
-/** Smartphone showing a rising growth graph. */
-const phone = flat([
-  [26, roundRect(-1.2, -2.3, 1.2, 2.3, 0.3)],
-  [12, roundRect(-1.02, -2.05, 1.02, 2.05, 0.18)],
-  [4, path([[-0.3, 1.82], [0.3, 1.82]], false)],
-  [3, path([[-0.35, -1.9], [0.35, -1.9]], false)],
-  [5, path([[-0.75, -1.2], [0.75, -1.2]], false)],
-  [10, rect(-0.7, -1.2, -0.45, -0.6)],
-  [10, rect(-0.35, -1.2, -0.1, -0.2)],
-  [10, rect(0.0, -1.2, 0.25, 0.3)],
-  [10, rect(0.35, -1.2, 0.6, 0.9)],
-  [9, fill(-0.7, -1.2, 0.6, -0.4)],
-  [14, path([[-0.75, -0.5], [-0.35, 0.1], [-0.05, -0.1], [0.3, 0.8], [0.72, 1.35]], false)],
-  [4, path([[0.45, 1.3], [0.72, 1.35], [0.67, 1.07]], false)],
-], 0.1)
-
-/** Particle positions for every shape, in scroll order: BV logo, pen nib, app window, globe, phone + growth graph. */
+/** Particle positions for every shape, in scroll order: BV logo, bar graph, www., globe, SMM. */
 export function buildShapes(count: number): Float32Array[] {
-  const generators = [logo, penNib, appWindow, globe, phone] as (() => Vec)[]
+  const generators = [logo, barGraph, www, globe, smm] as (() => Vec)[]
   return generators.map((make) => {
     const out = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) out.set(make(), i * 3)
