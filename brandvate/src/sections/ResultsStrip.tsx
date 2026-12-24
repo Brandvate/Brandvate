@@ -62,6 +62,5 @@ export default function ResultsStrip() {
         </div>
       ))}
     </div>
-    </div>
   )
 }
