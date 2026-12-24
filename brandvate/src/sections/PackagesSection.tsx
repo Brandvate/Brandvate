@@ -246,7 +246,7 @@ function Globe() {
   )
 }
 
-export default function PackageArt({ index }: { index: number }) {
+function PackageArt({ index }: { index: number }) {
   return (
     <svg viewBox="0 0 200 180" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="0.8"
       className="mx-auto h-44 w-full text-accent drop-shadow-[0_0_10px_rgba(229,193,88,0.6)] md:h-52">
