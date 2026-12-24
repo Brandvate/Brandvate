@@ -200,3 +200,65 @@ export default function PackagesSection() {
     </section>
   )
 }
+const range = (n: number) => Array.from({ length: n }, (_, i) => i)
+
+function Cube() {
+  return (
+    <>
+      {range(9).map((i) => {
+        const s = 1 - i * 0.105
+        return (
+          <path key={i} opacity={i ? 0.45 : 1} transform={`translate(100 90) scale(${s}) translate(-100 -90)`}
+            d="M100 15 165 50V130L100 170 35 130V50ZM35 50 100 88 165 50M100 88V170" />
+        )
+      })}
+    </>
+  )
+}
+
+function Ring({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {range(36).map((i) => (
+        <ellipse key={i} cx="36" rx="13" ry="6" opacity="0.6" transform={`rotate(${i * 10})`} />
+      ))}
+      <circle r="49" />
+      <circle r="36" opacity="0.5" />
+      <circle r="23" />
+    </g>
+  )
+}
+
+function Globe() {
+  return (
+    <>
+      <circle cx="100" cy="90" r="62" />
+      {[10, 26, 44].map((rx) => <ellipse key={rx} cx="100" cy="90" rx={rx} ry="62" opacity="0.6" />)}
+      {[-40, -20, 0, 20, 40].map((dy) => {
+        const w = Math.sqrt(62 * 62 - dy * dy)
+        return <ellipse key={dy} cx="100" cy={90 + dy} rx={w} ry={w * 0.12} opacity="0.6" />
+      })}
+      <ellipse cx="100" cy="90" rx="92" ry="28" transform="rotate(-22 100 90)" />
+      <ellipse cx="100" cy="90" rx="90" ry="24" transform="rotate(18 100 90)" />
+      <circle cx="185" cy="56" r="4" fill="currentColor" />
+      <circle cx="68" cy="124" r="4" fill="currentColor" />
+    </>
+  )
+}
+
+export default function PackageArt({ index }: { index: number }) {
+  return (
+    <svg viewBox="0 0 200 180" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="0.8"
+      className="mx-auto h-44 w-full text-accent drop-shadow-[0_0_10px_rgba(229,193,88,0.6)] md:h-52">
+      {index === 0 && <Cube />}
+      {index === 1 && (
+        <>
+          <Ring x={100} y={58} />
+          <Ring x={70} y={112} />
+          <Ring x={130} y={112} />
+        </>
+      )}
+      {index === 2 && <Globe />}
+    </svg>
+  )
+}
