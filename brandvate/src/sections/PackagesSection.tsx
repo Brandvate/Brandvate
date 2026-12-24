@@ -83,7 +83,7 @@ export default function PackagesSection() {
   }, [showClaw])
 
   return (
-       <section className="relative z-10 bg-bg px-5 py-20 sm:px-8 sm:py-24 md:px-10 md:py-28">
+       <section className="relative z-10 bg-bg px-5 pt-8 pb-20 sm:px-8 sm:pb-24 md:px-10 md:pb-28">
       <SectionHeading className="mb-4 font-serif !text-fg">Choose your package</SectionHeading>
       <FadeIn as="p" className="mb-10 text-center font-sans text-xs uppercase tracking-[0.2em] text-body sm:text-sm">
         Custom pricing tailored to your scope · <span className="font-semibold text-accent">Proposal within 24 hours</span>
