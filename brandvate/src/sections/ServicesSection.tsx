@@ -12,7 +12,7 @@ const steps = [
   { title: 'Optimise', text: 'We monitor performance, identify opportunities and refine our approach.' },
 ]
 
-const pad = 'px-5 py-20 sm:px-8 sm:py-24 md:px-10 md:py-28'
+const pad = 'px-5 py-12 sm:px-8 md:px-10 md:py-16'
 const eyebrow = 'mb-4 text-center text-xs uppercase tracking-widest opacity-60'
 const intro = 'mx-auto max-w-2xl text-center text-base font-light leading-relaxed opacity-70 md:text-lg'
 
@@ -20,7 +20,7 @@ export default function ServicesSection() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-bg px-5 pb-20 pt-6 text-center sm:px-8 sm:pb-24 sm:pt-8 md:px-10 md:pb-28 md:pt-10">
+      <section className="bg-bg px-5 pb-12 pt-6 text-center sm:px-8 md:px-10 md:pt-10">
         <FadeIn>
           <p className={eyebrow}>Our Services</p>
           <h1 className="mx-auto mb-6 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-accent sm:text-5xl lg:text-6xl">
