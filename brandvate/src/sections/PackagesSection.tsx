@@ -83,7 +83,7 @@ export default function PackagesSection() {
   }, [showClaw])
 
   return (
-          <section className="relative z-10 bg-bg">
+    <section id="packages" className={`relative z-10 ${showClaw ? 'bg-bg' : ''}`}>
       <div className="flex min-h-[100svh] flex-col justify-center gap-[2.5svh] px-6 pb-16 pt-20 md:px-10 md:pb-4">
         <div>
           <SectionHeading className="!text-left font-serif !text-[clamp(28px,min(6svh,8.4vw),60px)] !text-fg">Choose your package</SectionHeading>
@@ -95,7 +95,12 @@ export default function PackagesSection() {
         <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
           {packages.map(({ name, tagline, features, cta, focusParam, featured }, i) => (
             <FadeIn key={name} delay={i * 0.1} className="flex flex-col items-start text-left text-fg max-md:w-[80%] max-md:shrink-0 max-md:snap-start">
-              <PackageArt index={i} />
+              {/* third card stays empty; on Home the particles draw the first two */}
+              {showClaw && i < 2 ? (
+                <PackageArt index={i} />
+              ) : (
+                <div data-art={i} aria-hidden="true" className="h-[clamp(80px,15svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,19svh,210px)]" />
+              )}
               <p className="mt-[1.5svh] font-sans text-[11px] uppercase tracking-[0.3em] text-accent">{featured ? 'Most popular' : 'Package'}</p>
               <h3 className="font-serif text-[clamp(20px,3.8svh,32px)] font-bold uppercase leading-tight">{name}</h3>
               <p className="font-sans text-sm text-body">{tagline}</p>
@@ -124,7 +129,7 @@ export default function PackagesSection() {
 
       {/* claw machine: full-width white band behind the dark machine card */}
       {showClaw && (
-                <div className="mt-6 bg-white pb-20 pt-6 sm:pb-24 md:pb-32">
+        <div className="mt-6 bg-white pb-20 pt-6 sm:pb-24 md:pb-32">
           <div className="relative mx-auto aspect-[7/5] w-full max-w-[min(100rem,calc((100vh-40px)*1.4))] overflow-hidden">
             <iframe
               src="/perihel-claw.html"
@@ -217,27 +222,10 @@ function Ring({ x, y }: { x: number; y: number }) {
   )
 }
 
-function Globe() {
-  return (
-    <>
-      <circle cx="100" cy="90" r="62" />
-      {[10, 26, 44].map((rx) => <ellipse key={rx} cx="100" cy="90" rx={rx} ry="62" opacity="0.6" />)}
-      {[-40, -20, 0, 20, 40].map((dy) => {
-        const w = Math.sqrt(62 * 62 - dy * dy)
-        return <ellipse key={dy} cx="100" cy={90 + dy} rx={w} ry={w * 0.12} opacity="0.6" />
-      })}
-      <ellipse cx="100" cy="90" rx="92" ry="28" transform="rotate(-22 100 90)" />
-      <ellipse cx="100" cy="90" rx="90" ry="24" transform="rotate(18 100 90)" />
-      <circle cx="185" cy="56" r="4" fill="currentColor" />
-      <circle cx="68" cy="124" r="4" fill="currentColor" />
-    </>
-  )
-}
-
 function PackageArt({ index }: { index: number }) {
   return (
     <svg viewBox="0 0 200 180" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="0.8"
-      className="h-[clamp(80px,15svh,210px)] w-auto text-accent drop-shadow-[0_0_10px_rgba(229,193,88,0.6)] md:h-[clamp(80px,19svh,210px)]"
+      className="h-[clamp(80px,15svh,210px)] w-auto text-accent drop-shadow-[0_0_10px_rgba(229,193,88,0.6)] md:h-[clamp(80px,19svh,210px)]">
       {index === 0 && <Cube />}
       {index === 1 && (
         <>
@@ -246,7 +234,6 @@ function PackageArt({ index }: { index: number }) {
           <Ring x={130} y={112} />
         </>
       )}
-      {index === 2 && <Globe />}
     </svg>
   )
 }
