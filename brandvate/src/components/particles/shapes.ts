@@ -223,3 +223,39 @@ export function buildWordmark(count: number, text = 'Brandvate'): Float32Array {
   }
   return out
 }
+
+/** Points along the cube and the three rings, centred on 0 and about 2 units tall. */
+export function packageShapes(count: number) {
+  const cube = [[100, 15, 165, 50], [165, 50, 165, 130], [165, 130, 100, 170], [100, 170, 35, 130], [35, 130, 35, 50], [35, 50, 100, 15], [35, 50, 100, 88], [100, 88, 165, 50], [100, 88, 100, 170]]
+  const rings = [[100, 58], [70, 112], [130, 112]]
+  const out = new Float32Array(count * 2)
+  for (let n = 0; n < count; n++) {
+    let x: number, y: number
+    if (n % 2 === 0) {
+      const [x1, y1, x2, y2] = cube[Math.floor(Math.random() * cube.length)]
+      const t = Math.random()
+      const s = Math.random() < 0.55 ? 1 : 1 - Math.floor(Math.random() * 8) * 0.12
+      x = 100 + (x1 + (x2 - x1) * t - 100) * s
+      y = 90 + (y1 + (y2 - y1) * t - 90) * s
+    } else {
+      const [cx, cy] = rings[Math.floor(Math.random() * 3)]
+      const a = Math.random() * Math.PI * 2
+      const k = Math.random()
+      const turn = (Math.floor(Math.random() * 30) / 30) * Math.PI * 2
+      // half on the two ring edges, half on the small loops between them
+      let dx = Math.cos(a) * (k < 0.25 ? 49 : 23)
+      let dy = Math.sin(a) * (k < 0.25 ? 49 : 23)
+      if (k > 0.5) {
+        const lx = 36 + 13 * Math.cos(a)
+        const ly = 6 * Math.sin(a)
+        dx = lx * Math.cos(turn) - ly * Math.sin(turn)
+        dy = lx * Math.sin(turn) + ly * Math.cos(turn)
+      }
+      x = cx + dx
+      y = cy + dy
+    }
+    out[n * 2] = (x - 100) / 90
+    out[n * 2 + 1] = (90 - y) / 90
+  }
+  return out
+}
