@@ -4,6 +4,8 @@ import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
 import ProjectCard from '../components/projects/ProjectCard'
 import { projects } from '../data/projects'
+import StarburstGraph from '../components/projects/StarburstGraph'
+const BURST_COLORS = ['#E5C158', '#E5C158', '#E5C158', '#3B82F6']
 
 export default function ProjectsSection() {
   const container = useRef<HTMLDivElement>(null)
