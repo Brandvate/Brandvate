@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView, useReducedMotion } from 'framer-motion'
+import { animate, useInView, useReducedMotion } from 'framer-motion'
 import { heroResults } from '../data/site'
 
 // '₹79' -> prefix '₹', end 79 | '155,000+' -> end 155000, grouped, suffix '+' | '4.9 ⭐' -> end 4.9, 1 decimal
@@ -52,24 +52,15 @@ export default function ResultsStrip() {
   const reduce = !!useReducedMotion()
 
   return (
-           <div ref={ref} aria-label="Client achievements" className="w-full md:pr-32">
-      <div className="grid grid-cols-4 gap-2 md:grid-cols-7">
-        {heroResults.map(({ value, label }, i) => (
-          <div key={label} className="crystal relative flex flex-col items-center justify-center overflow-hidden rounded-2xl px-3 pb-2.5 pt-2 text-center">
-            <span className="font-sans text-lg font-bold tracking-tight text-accent sm:text-xl">
-              <CountUp value={value} play={inView} delay={i * 0.12} reduce={reduce} />
-            </span>
-            <span className="mt-1 font-sans text-[10px] uppercase tracking-[0.14em] text-body">{label}</span>
-            <motion.span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent"
-              initial={{ scaleX: reduce ? 1 : 0 }}
-              animate={{ scaleX: inView || reduce ? 1 : 0 }}
-              transition={{ duration: 1.1, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </div>
-        ))}
-      </div>
+    <div ref={ref} aria-label="Client achievements" className="grid w-full grid-cols-4 gap-y-2 rounded-2xl bg-card py-[1.2svh] md:grid-cols-7 md:divide-x md:divide-fg/20 md:pr-36">
+      {heroResults.map(({ value, label }, i) => (
+        <div key={label} className="flex flex-col items-center px-2 text-center">
+          <span className="font-sans text-lg font-bold tracking-tight text-accent sm:text-2xl">
+            <CountUp value={value} play={inView} delay={i * 0.12} reduce={reduce} />
+          </span>
+          <span className="font-sans text-[9px] font-medium uppercase tracking-[0.08em] text-fg sm:text-[11px]">{label}</span>
+        </div>
+      ))}
     </div>
   )
 }
