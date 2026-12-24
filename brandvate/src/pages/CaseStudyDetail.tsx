@@ -133,20 +133,21 @@ export default function CaseStudyDetail() {
 
         {/* Performance Evidence / Analytics Snapshots */}
         <FadeIn as="section">
+                  {/* Performance Evidence / Analytics Snapshots */}
+        <FadeIn as="section">
           <div className="flex items-center gap-2 text-accent">
             <BarChart3 size={16} />
             <p className="font-head text-xs font-semibold uppercase tracking-[0.22em]">Performance Breakdown &amp; Evidence</p>
           </div>
-          <div className="mt-5 grid gap-6 md:grid-cols-2">
+          <div className="mt-5 grid gap-6">
             {project.evidence.map((panel) => (
               <div key={panel.title} className="crystal rounded-3xl p-6">
                 <p className="font-head text-[10px] font-semibold uppercase tracking-[0.2em] text-body">{panel.source}</p>
                 <h3 className="mt-1 font-head text-xl font-semibold text-fg">{panel.title}</h3>
                 <EvidenceChart
-  items={panel.items}
-  average={project.metrics.find((m) => m.label === 'Average Cost Per Lead')?.value}
-/>
-<p className="mt-4 font-sans text-xs text-body">{panel.note}</p>
+                  items={panel.items}
+                  average={project.metrics.find((m) => m.label === 'Average Cost Per Lead')?.value}
+                />
                 <p className="mt-4 font-sans text-xs text-body">{panel.note}</p>
               </div>
             ))}
