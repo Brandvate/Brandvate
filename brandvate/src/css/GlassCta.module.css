@@ -185,3 +185,37 @@
   .compact .cta { width: 100%; }
   .arrow { width: 13px; height: 13px; flex-shrink: 0; }
 }
+/* one CTA style everywhere: same as the buttons on the white services section */
+.cta,
+.cta:hover,
+.cta:active {
+  height: 48px;
+  border: 2px solid var(--accent-primary);
+  border-radius: 999px;
+  background: var(--bg-canvas);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: var(--text-heading);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 24px;
+}
+.cta::before,
+.cta::after,
+.arrow {
+  display: none;
+}
+.cta,
+.compact,
+.compact .cta {
+  width: auto;
+  min-width: 260px;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  .cta,
+  .cta:hover,
+  .cta:active { height: 40px; font-size: clamp(10px, 3vw, 14px); padding: 0 12px; }
+  .cta, .compact, .compact .cta { min-width: min(220px, 100%); }
+}
