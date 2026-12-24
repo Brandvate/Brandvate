@@ -53,7 +53,9 @@ export default function CaseStudyDetail() {
                   <dt className="text-[11px] uppercase tracking-wider text-body">Web Presence</dt>
                   <dd className="mt-0.5 flex items-center gap-1.5 text-fg">
                     <Globe2 size={14} className="text-accent" />
-                    {project.website}
+                    <a href={`https://www.${project.website}/`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent">
+  {project.website}
+</a>
                   </dd>
                 </div>
               </dl>
