@@ -101,8 +101,8 @@ export default function PackagesSection() {
               {showClaw && i < 2 ? (
                 <PackageArt index={i} />
               ) : (
-                <div data-art={i} aria-hidden="true" className="h-[clamp(72px,11svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,20svh,260px)] md:w-[clamp(90px,22svh,260px)]" />{i === 2 && <GemIcon />}</div>
-              )}
+                <div data-art={i} aria-hidden="true" className="h-[clamp(72px,11svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,20svh,260px)] md:w-[clamp(90px,22svh,260px)]">{i === 2 && <GemIcon />}</div>
+            )}
               <p className="mt-[1.5svh] font-head text-xs font-semibold uppercase tracking-[0.12em] text-accent">{featured ? 'Most popular' : 'Package'}</p>
               <h3 className="font-head text-[clamp(22px,4.4svh,36px)] font-bold uppercase leading-tight">{name}</h3>
               <p className="font-sans text-sm">{tagline}</p>
