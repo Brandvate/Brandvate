@@ -76,25 +76,6 @@ section {
   scroll-margin-top: 112px;
 }
 
-/* every section fills the screen, content centred; taller content still grows */
-main section {
-  min-height: 100svh;
-  align-content: center;
-}
-/* don't vertically centre sections that use a sticky scroll animation */
-main section:has([class*='sticky']) {
-  align-content: normal;
-}
-/* first section on pages that sit below the fixed nav */
-main.pt-20 > div > section:first-of-type {
-  min-height: calc(100svh - 5rem);
-}
-@media (min-width: 768px) {
-  main.pt-20 > div > section:first-of-type {
-    min-height: calc(100svh - 6rem);
-  }
-}
-
 .crystal {
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
