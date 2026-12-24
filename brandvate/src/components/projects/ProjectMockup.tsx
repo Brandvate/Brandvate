@@ -18,11 +18,7 @@ export default function ProjectMockup({ project, compact = false }: ProjectMocku
     <div className={`overflow-hidden rounded-2xl border bg-gradient-to-br ${surface} shadow-xl`}>
       {/* Browser chrome */}
       <div className="flex items-center justify-between border-b border-white/10 bg-black/40 px-3 py-2">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-white/25" />
-          <span className="h-2 w-2 rounded-full bg-white/20" />
-          <span className="h-2 w-2 rounded-full bg-white/15" />
-        </div>
+<span className="w-12" />
         <span className="rounded-full bg-white/5 px-3 py-0.5 font-sans text-[10px] tracking-wide text-white/60">
           {website}
         </span>
