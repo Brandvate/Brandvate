@@ -13,7 +13,7 @@ export default function PackagesSection() {
 
   return (
     <section id="packages" className={`relative z-10 ${showClaw ? 'bg-bg' : ''}`}>
-      <div className="flex min-h-[100svh] flex-col justify-center gap-[2svh] px-6 pb-14 pt-[72px] md:px-10 md:pb-4 md:pt-20">
+      <div className={`flex flex-col gap-[2svh] px-6 md:px-10 ${showClaw ? 'pb-6 pt-2' : 'min-h-[100svh] justify-center pb-14 pt-[72px] md:pb-4 md:pt-20'}`}>
         {/* centred on /packages; heading left and note right on the home page */}
         <div className={`flex flex-col gap-1 ${showClaw ? 'items-center text-center' : 'md:flex-row md:items-center md:gap-6'}`}>
           <SectionHeading className={`font-head text-5xl !text-fg ${showClaw ? '' : '!text-left'}`}>Choose your package</SectionHeading>
