@@ -739,3 +739,17 @@ export default function RefractGem(props: RefractGemProps) {
 }
 
 RefractGem.displayName = "Refract Gem"
+export function GemIcon() {
+    const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+        const el = e.currentTarget
+        const r = el.getBoundingClientRect()
+        const x = (e.clientX - r.left) / r.width - 0.5
+        const y = (e.clientY - r.top) / r.height - 0.5
+        el.style.transform = `perspective(600px) rotateX(${-y * 22}deg) rotateY(${x * 22}deg) translate(${x * 10}px, ${y * 10}px)`
+    }
+    return (
+        <div onPointerMove={tilt} onPointerLeave={(e) => (e.currentTarget.style.transform = "")} className="h-full w-full transition-transform duration-200 ease-out max-md:pointer-events-none">
+            <RefractGem tint="#05060a" shine="#9aa4c8" speed={6} style={{ minWidth: 0, minHeight: 0 }} />
+        </div>
+    )
+}
