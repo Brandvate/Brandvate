@@ -22,7 +22,7 @@ export default function ContactFaq() {
 
           <FadeIn className="md:col-span-2">
             {contact.faqs.map(({ q, a }) => (
-              <details key={q} className="group border-t border-line py-4 last:border-b">
+              <details key={q} className="group border-line py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-sans text-base font-medium text-fg [&::-webkit-details-marker]:hidden">
                   {q}
                   <Plus size={20} className="shrink-0 text-accent group-open:hidden" />
