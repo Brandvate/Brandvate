@@ -23,7 +23,7 @@ export default function ProjectsSection() {
             lineColors={BURST_COLORS}
             density={isMobile ? 110 : 200}
             dotSize={isMobile ? 4 : 6}
-            spread={isMobile ? 40 : 31}
+            spread={50}
             lineWidth={1}
             cursor={{ hover: isMobile ? 0 : 100 }}
             style={{ position: 'absolute', inset: 0, minWidth: 0, minHeight: 0 }}
