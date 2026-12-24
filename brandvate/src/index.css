@@ -74,7 +74,9 @@ body,
 
 section {
   scroll-margin-top: 112px;
-  /* every section fills the screen, content centred; taller content still grows */
+}
+
+/* every section fills the screen, content centred; taller content still grows */
 main section {
   min-height: 100svh;
   align-content: center;
@@ -88,7 +90,7 @@ main.pt-20 > div > section:first-of-type {
     min-height: calc(100svh - 6rem);
   }
 }
-}
+
 .crystal {
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
