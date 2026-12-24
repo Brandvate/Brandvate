@@ -4,7 +4,7 @@ import NewtonCradle from '../components/particles/NewtonCradle'
 
 export default function CaseStudies() {
   return (
-    <section id="cases" className="relative z-10 flex items-center bg-bg px-6 max-md:px-3 pt-24 pb-4 max-md:pt-16 md:px-10">
+    <section id="cases" className="relative z-10 flex items-center px-6 max-md:px-3 pt-24 pb-4 max-md:pt-16 md:px-10">
       {/* two columns on every screen size, so the animation stays on the right on phones too */}
       <div className="grid w-full grid-cols-2 items-center gap-12 max-md:gap-3">
         {/* left: text + CTA */}
