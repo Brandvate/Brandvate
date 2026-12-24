@@ -7,6 +7,7 @@ import FadeIn from '../components/motion/FadeIn'
 import GradientButton from '../components/common/GradientButton'
 import NotFound from './NotFound'
 import { h1Detail, backLink, eyebrow } from '../lib/styles'
+import EvidenceChart from '../components/projects/EvidenceChart'
 
 export default function CaseStudyDetail() {
   const { slug } = useParams()
