@@ -36,7 +36,7 @@
 }
 
 @layer base {
-   h1,
+  h1,
   h2 {
     color: var(--text-heading);
   }
@@ -80,6 +80,10 @@ section {
 main section {
   min-height: 100svh;
   align-content: center;
+}
+/* don't vertically centre sections that use a sticky scroll animation */
+main section:has([class*='sticky']) {
+  align-content: normal;
 }
 /* first section on pages that sit below the fixed nav */
 main.pt-20 > div > section:first-of-type {
