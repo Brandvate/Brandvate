@@ -115,21 +115,26 @@ section {
 .card-gold p { opacity: 0.8; }
 .card-gold li svg { color: #5a3d00; }
 
-/* one size for every main heading and every subheading */
-h1,
-h2[class*='text-3xl'],
-h2[class*='text-4xl'],
-h2[class*='text-5xl'] {
-  font-size: clamp(28px, 7.5vw, 48px) !important;
-  line-height: 1.1 !important;
+/* one type scale for the whole site: heading, subheading, text */
+:root {
+  --fs-heading: clamp(26px, 3.6vw, 56px);
+  --fs-sub: clamp(18px, 1.9vw, 26px);
+  --fs-text: clamp(14px, 1.25vw, 18px);
 }
-
-h1 + p,
-h2[class*='text-3xl'] + p,
-h2[class*='text-4xl'] + p,
-h2[class*='text-5xl'] + p,
-[data-part] h3 + p,
-#hero .ml-auto > p {
-  font-size: clamp(13px, 3.6vw, 16px) !important;
-  line-height: 1.6 !important;
+h1,
+h2 {
+  font-size: var(--fs-heading) !important;
+  line-height: 1.15 !important;
+}
+h3,
+h2[class*='text-lg'],
+h2[class*='text-xl'] {
+  font-size: var(--fs-sub) !important;
+  line-height: 1.25 !important;
+}
+p:not([class*='tracking-widest']):not([class*='tracking-[0']),
+li:not(nav li),
+.body-text {
+  font-size: var(--fs-text) !important;
+  line-height: 1.55 !important;
 }
