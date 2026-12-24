@@ -237,7 +237,7 @@ function Globe() {
 function PackageArt({ index }: { index: number }) {
   return (
     <svg viewBox="0 0 200 180" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="0.8"
-      className="mx-auto h-44 w-full text-accent drop-shadow-[0_0_10px_rgba(229,193,88,0.6)] md:h-52">
+      className="h-[clamp(80px,15svh,210px)] w-auto text-accent drop-shadow-[0_0_10px_rgba(229,193,88,0.6)] md:h-[clamp(80px,19svh,210px)]"
       {index === 0 && <Cube />}
       {index === 1 && (
         <>
