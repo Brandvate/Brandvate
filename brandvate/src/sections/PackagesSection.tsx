@@ -85,15 +85,15 @@ export default function PackagesSection() {
   return (
     <section id="packages" className={`relative z-10 ${showClaw ? 'bg-bg' : ''}`}>
       <div className="flex min-h-[100svh] flex-col justify-center gap-[2svh] px-6 pb-14 pt-[72px] md:px-10 md:pb-4 md:pt-20">
-        {/* heading on the left, note on the right, one line under both */}
-        <div className="flex flex-col gap-1 border-b border-fg/20 pb-[1.5svh] md:flex-row md:items-center md:gap-6">
-          <SectionHeading className="!text-left font-serif !text-[clamp(28px,min(6svh,8.4vw),56px)] !text-fg">Choose your package</SectionHeading>
-          <FadeIn as="p" className="font-sans text-[11px] uppercase tracking-[0.08em] text-fg md:ml-auto md:border-l md:border-fg/20 md:py-2 md:pl-6 md:text-sm">
+        {/* heading on the left, note on the right */}
+        <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6">
+          <SectionHeading className="!text-left font-serif text-5xl !text-fg">Choose your package</SectionHeading>
+          <FadeIn as="p" className="font-sans text-[11px] uppercase tracking-[0.08em] text-fg md:ml-auto md:py-2 md:pl-6 md:text-sm">
             Custom pricing tailored to your scope · <span className="font-semibold text-accent">Proposal within 24 hours</span>
           </FadeIn>
         </div>
 
-        <div className="flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-3 md:divide-x md:divide-fg/20 md:overflow-visible">
+        <div className="flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
           {packages.map(({ name, tagline, features, cta, focusParam, featured }, i) => (
             <FadeIn key={name} delay={i * 0.1} className="flex flex-col items-center px-4 text-center text-fg max-md:w-[80%] max-md:shrink-0 max-md:snap-center">
               {/* third column stays empty; on Home the particles draw the first two */}
