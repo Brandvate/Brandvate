@@ -88,7 +88,7 @@ export default function PackagesSection() {
         {/* heading on the left, note on the right */}
         <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6">
           <SectionHeading className="!text-left font-serif text-5xl !text-fg">Choose your package</SectionHeading>
-          <FadeIn as="p" className="font-sans text-[11px] uppercase tracking-[0.08em] text-fg md:ml-auto md:py-2 md:pl-6 md:text-sm">
+          <FadeIn as="p" className="body-text font-sans text-[11px] uppercase tracking-[0.08em] text-fg md:ml-auto md:py-2 md:pl-6 md:text-sm">
             Custom pricing tailored to your scope · <span className="font-semibold text-accent">Proposal within 24 hours</span>
           </FadeIn>
         </div>
@@ -100,7 +100,7 @@ export default function PackagesSection() {
               {showClaw && i < 2 ? (
                 <PackageArt index={i} />
               ) : (
-                <div data-art={i} aria-hidden="true" className="h-[clamp(72px,11svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,23svh,260px)] md:w-[clamp(90px,22svh,260px)]" />
+                <div data-art={i} aria-hidden="true" className="h-[clamp(72px,11svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,20svh,260px)] md:w-[clamp(90px,22svh,260px)]" />
               )}
               <p className="mt-[1.5svh] font-sans text-xs font-semibold uppercase tracking-[0.12em] text-accent">{featured ? 'Most popular' : 'Package'}</p>
               <h3 className="font-serif text-[clamp(22px,4.4svh,36px)] font-bold uppercase leading-tight">{name}</h3>
