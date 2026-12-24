@@ -13,7 +13,6 @@ export default function ProjectMockup({ project, compact = false }: ProjectMocku
     : 'from-[#141D33] via-[#0E1525] to-[#070B14] border-accent/35'
   const accentText = isGold ? 'text-[#e8c66a]' : 'text-accent-2'
   const badgeBg = isGold ? 'bg-[#d4af37]/15 text-[#f3d98b] border-[#d4af37]/30' : 'bg-accent/15 text-accent-2 border-accent/30'
-  const ctaBg = isGold ? 'bg-[#d4af37] text-[#090806]' : 'bg-accent text-[#070B14]'
 
   return (
     <div className={`overflow-hidden rounded-2xl border bg-gradient-to-br ${surface} shadow-xl`}>
@@ -43,7 +42,7 @@ export default function ProjectMockup({ project, compact = false }: ProjectMocku
         </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className={`rounded-full px-3 py-1 font-head text-[11px] font-semibold ${ctaBg}`}>
+          <span className={`rounded-full border px-2.5 py-0.5 font-sans text-[10px] ${badgeBg}`}>
             {mockup.cta}
           </span>
           {mockup.highlights.map((item) => (
