@@ -1,87 +1,14 @@
 import { GemIcon } from '../components/common/RefractGem'
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, Check, X } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
-import GradientButton from '../components/common/GradientButton'
 import ResultsStrip from './ResultsStrip'
 import { packages } from '../data/packages'
-
-interface CapsuleSpec {
-  title: string
-  slug: string
-  features: string[]
-}
-
-const capsuleSpecs: Record<string, CapsuleSpec> = {
-  'brand launch': {
-    title: 'Brand Launch',
-    slug: 'brand-launch',
-    features: [
-      'Custom Logo & Visual Identity',
-      'Colour Palette & Typography',
-      'Brand Guidelines System',
-      'Social Media Launch Kit',
-    ],
-  },
-  'meta lead ads': {
-    title: 'Meta Lead Ads',
-    slug: 'meta-lead-ads',
-    features: [
-      'Audience & Funnel Strategy',
-      'High-Converting Ad Creatives',
-      'Lead Form & Pixel Setup',
-      'Weekly CPL Optimisation',
-    ],
-  },
-  'seo & ai search': {
-    title: 'SEO & AI Search',
-    slug: 'seo-ai-search',
-    features: [
-      'Google Local & Map Pack SEO',
-      'AI Search Visibility (AEO/AIO)',
-      'Technical & On-Page Audit',
-      'Monthly Ranking Reporting',
-    ],
-  },
-  'custom website': {
-    title: 'Custom Website',
-    slug: 'custom-website',
-    features: [
-      'Custom UI/UX Design',
-      'Responsive Development',
-      'SEO Optimization',
-      'Speed Optimization',
-    ],
-  },
-  'full growth': {
-    title: 'Full Growth',
-    slug: 'full-growth',
-    features: [
-      'Brand Identity & Positioning',
-      'High-Converting Website',
-      'SEO & AI Search System',
-      'Meta & Google Lead Ads',
-    ],
-  },
-}
 
 export default function PackagesSection() {
   // the home page reuses this section, so the claw machine is limited to /packages
   const showClaw = useLocation().pathname.replace(/\/$/, '') === '/packages'
-  const [selectedCapsule, setSelectedCapsule] = useState<CapsuleSpec | null>(null)
-
-  useEffect(() => {
-    if (!showClaw) return
-    const onMessage = (event: MessageEvent) => {
-      if (event.data?.type !== 'claw-grab' || typeof event.data.value !== 'string') return
-      const spec = capsuleSpecs[event.data.value.toLowerCase()]
-      if (spec) setSelectedCapsule(spec)
-    }
-    window.addEventListener('message', onMessage)
-    return () => window.removeEventListener('message', onMessage)
-  }, [showClaw])
 
   return (
     <section id="packages" className={`relative z-10 ${showClaw ? 'bg-bg' : ''}`}>
@@ -102,7 +29,7 @@ export default function PackagesSection() {
                 <PackageArt index={i} />
               ) : (
                 <div data-art={i} aria-hidden="true" className="h-[clamp(72px,11svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,20svh,260px)] md:w-[clamp(90px,22svh,260px)]">{i === 2 && <GemIcon />}</div>
-            )}
+              )}
               <p className="mt-[1.5svh] font-head text-xs font-semibold uppercase tracking-[0.12em] text-accent">{featured ? 'Most popular' : 'Package'}</p>
               <h3 className="font-head text-[clamp(22px,4.4svh,36px)] font-bold uppercase leading-tight">{name}</h3>
               <p className="font-sans text-sm">{tagline}</p>
@@ -139,56 +66,6 @@ export default function PackagesSection() {
               loading="lazy"
               className="absolute left-[-18.57%] top-[-4%] h-[108%] w-[137.14%] max-w-none border-0"
             />
-          </div>
-        </div>
-      )}
-
-      {/* Claw capsule result popup */}
-      {selectedCapsule && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="claw-capsule-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          onClick={() => setSelectedCapsule(null)}
-        >
-          <div
-            className="crystal relative w-full max-w-md rounded-[32px] p-7 text-fg shadow-2xl outline outline-1 outline-accent/40 sm:p-8"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              aria-label="Close popup"
-              onClick={() => setSelectedCapsule(null)}
-              className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-body transition-colors hover:border-accent hover:text-fg"
-            >
-              <X size={16} />
-            </button>
-
-            <p className="font-head text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
-              Capsule Selected
-            </p>
-            <h3 id="claw-capsule-title" className="mt-2 font-head text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-              {selectedCapsule.title}
-            </h3>
-
-            <ul className="mt-5 space-y-3">
-              {selectedCapsule.features.map((item) => (
-                <li key={item} className="flex items-center gap-3 font-sans text-sm text-fg/90 sm:text-base">
-                  <Check size={17} className="shrink-0 text-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-7 flex flex-col gap-3">
-              <GradientButton
-                to={`/contact?focus=${selectedCapsule.slug}`}
-                onClick={() => setSelectedCapsule(null)}
-              >
-                {`Request Proposal for ${selectedCapsule.title}`}
-              </GradientButton>
-            </div>
           </div>
         </div>
       )}
