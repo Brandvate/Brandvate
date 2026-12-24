@@ -3,7 +3,7 @@ import { useScroll } from 'framer-motion'
 import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
 import ProjectCard from '../components/projects/ProjectCard'
-import StarburstGraph from '../components/projects/StarburstGraph'
+import StarburstGraph from '../components/StarburstGraph'
 import { projects } from '../data/projects'
 
 const BURST_COLORS = ['#E5C158', '#E5C158', '#E5C158', '#3B82F6']
