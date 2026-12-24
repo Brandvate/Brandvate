@@ -99,7 +99,7 @@ export default function PackagesSection() {
               {showClaw && i < 2 ? (
                 <PackageArt index={i} />
               ) : (
-                <div data-art={i} aria-hidden="true" className="h-[clamp(80px,15svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,19svh,210px)]" />
+                <div data-art={i} aria-hidden="true" className="h-[clamp(80px,15svh,210px)] w-[clamp(90px,22svh,260px)] md:h-[clamp(80px,24svh,260px)]" />
               )}
               <p className="mt-[1.5svh] font-sans text-[11px] uppercase tracking-[0.3em] text-accent">{featured ? 'Most popular' : 'Package'}</p>
               <h3 className="font-serif text-[clamp(20px,3.8svh,32px)] font-bold uppercase leading-tight">{name}</h3>
