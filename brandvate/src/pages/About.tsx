@@ -65,7 +65,7 @@ export default function About() {
               Splitting branding, web development, search and paid media across disconnected vendors slows execution and leaks conversions. Brandvate unifies craft and performance under one roof.
             </p>
           </FadeIn>
-          <FadeIn delay={0.15} className="min-w-0 border-l border-line pl-3 md:pl-16">
+          <FadeIn delay={0.15} className="min-w-0ine pl-3 md:pl-16">
             <p className={label}>How we operate</p>
             <h2 className={h2Section}>
               High-craft execution backed by verified market data.
