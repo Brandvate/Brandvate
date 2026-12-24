@@ -5,7 +5,7 @@ import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
 import ResultsStrip from './ResultsStrip'
 import { packages } from '../data/packages'
-
+import PackageParticles from '../components/particles/PackageParticles'
 export default function PackagesSection() {
   // the home page reuses this section, so the claw machine is limited to /packages
   const showClaw = useLocation().pathname.replace(/\/$/, '') === '/packages'
