@@ -10,7 +10,7 @@ const BURST_COLORS = ['#E5C158', '#E5C158', '#E5C158', '#3B82F6']
 export default function ProjectsSection() {
   const container = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: container, offset: ['start start', 'end end'] })
-
+const isMobile = window.matchMedia('(max-width: 639px)').matches
   return (
     <section className="bg-bg px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-8 md:px-10 md:pb-24 md:pt-10">
       <div className="mx-auto max-w-6xl">
