@@ -22,22 +22,19 @@ function cubeLines(): Line[] {
   return lines
 }
 
-/** Three linked rings, each a wireframe tube. */
-function ringLines(): Line[] {
+/** A rising line graph with depth: two copies of the line and axes, joined at each point. */
+function graphLines(): Line[] {
   const lines: Line[] = []
-  for (const [cx, cy] of [[0, 0.34], [-0.33, -0.23], [0.33, -0.23]]) {
-    const point = (i: number, j: number): Vec => {
-      const a = (i / 48) * TAU
-      const b = (j / 8) * TAU
-      const r = 0.45 + 0.085 * Math.cos(b)
-      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, 0.085 * Math.sin(b)]
-    }
-    for (let i = 0; i < 48; i++)
-      for (let j = 0; j < 8; j++) {
-        lines.push([point(i, j), point(i + 1, j)]) // around the ring
-        if (i % 4 === 0) lines.push([point(i, j), point(i, j + 1)]) // around the tube
-      }
+  const add = (pts: [number, number][]) => {
+    pts.forEach(([x, y], i) => {
+      lines.push([[x, y, -0.16], [x, y, 0.16]])
+      if (i === 0) return
+      const [px, py] = pts[i - 1]
+      for (const z of [-0.16, 0.16]) lines.push([[px, py, z], [x, y, z]])
+    })
   }
+  add([[-0.75, 0.75], [-0.75, -0.7], [0.8, -0.7]]) // axes
+  add([[-0.62, -0.48], [-0.25, -0.05], [0.05, -0.25], [0.38, 0.3], [0.78, 0.72]])
   return lines
 }
 
@@ -48,7 +45,7 @@ export default function PackageParticles({ index }: { index: number }) {
     const canvas = ref.current!
     const ctx = canvas.getContext('2d')!
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const lines = index === 0 ? cubeLines() : ringLines()
+    const lines = index === 0 ? cubeLines() : graphLines()
     const tilt = index === 0 ? 0.45 : 0.25
     let frame = 0
 
@@ -82,7 +79,7 @@ export default function PackageParticles({ index }: { index: number }) {
           const near = Math.max(0, Math.min(1, (a[2] + b[2]) / 2 + 0.5))
           ctx.strokeStyle = `hsl(44 72% ${40 + near * 34}%)`
           ctx.globalAlpha = 0.25 + near * 0.75
-          ctx.lineWidth = index === 0 ? 0.8 + near * 1.8 : 0.4 + near * 0.8
+          ctx.lineWidth = 0.8 + near * 1.8
           ctx.beginPath()
           ctx.moveTo(a[0], a[1])
           ctx.lineTo(b[0], b[1])
