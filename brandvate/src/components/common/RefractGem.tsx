@@ -749,7 +749,7 @@ export function GemIcon() {
     }
     return (
         <div onPointerMove={tilt} onPointerLeave={(e) => (e.currentTarget.style.transform = "")} className="h-full w-full transition-transform duration-200 ease-out max-md:pointer-events-none">
-            <RefractGem tint="#05060a" shine="#9aa4c8" speed={6} style={{ minWidth: 0, minHeight: 0 }} />
+                        <RefractGem tint="#3b4a86" shine="#9aa4c8" speed={6} sizePercent={120} style={{ minWidth: 0, minHeight: 0 }} />
         </div>
     )
 }
