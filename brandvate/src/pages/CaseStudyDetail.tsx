@@ -131,8 +131,6 @@ export default function CaseStudyDetail() {
           </div>
         </FadeIn>
 
-        {/* Performance Evidence / Analytics Snapshots */}
-        <FadeIn as="section">
                   {/* Performance Evidence / Analytics Snapshots */}
         <FadeIn as="section">
           <div className="flex items-center gap-2 text-accent">
