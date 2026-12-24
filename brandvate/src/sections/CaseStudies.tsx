@@ -4,7 +4,7 @@ import NewtonCradle from '../components/particles/NewtonCradle'
 
 export default function CaseStudies() {
   return (
-    <section id="cases" className="relative z-10 flex items-center px-6 max-md:px-3 pt-24 pb-4 max-md:pt-16 md:px-10">
+    <section id="cases" className="relative z-10 flex min-h-[100svh] items-center px-6 max-md:px-3 pt-24 pb-4 max-md:pt-16 md:px-10">
       {/* two columns on every screen size, so the animation stays on the right on phones too */}
       <div className="grid w-full grid-cols-2 items-center gap-12 max-md:gap-3">
         {/* left: text + CTA */}
@@ -21,7 +21,7 @@ export default function CaseStudies() {
         </FadeIn>
 
         {/* right: animation, same spot on every device */}
-        <FadeIn delay={0.2} className="h-[55vh] min-h-[260px] min-w-0 md:h-[50vh]">
+        <FadeIn delay={0.2} className="h-[55vh] min-h-[260px] min-w-0 md:h-[70vh]">
           <NewtonCradle background="transparent" distance={12} style={{ minWidth: 0, minHeight: 0 }} />
         </FadeIn>
       </div>
