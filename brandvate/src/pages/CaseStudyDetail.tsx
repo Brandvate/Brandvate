@@ -121,7 +121,7 @@ export default function CaseStudyDetail() {
                   <h3 className="mt-3 font-sans text-lg font-semibold text-fg">{creative.title}</h3>
                   <p className="mt-2 font-sans text-sm italic text-fg/80">{creative.hook}</p>
                 </div>
-                <div className="mt-5 flex items-center gap-2 border-t border-line pt-3 font-sans text-xs text-metric">
+                <div className="mt-5 flex items-center gap-2 border-line pt-3 font-sans text-xs text-metric">
                   <CheckCircle2 size={14} />
                   <span>{creative.metric}</span>
                 </div>
