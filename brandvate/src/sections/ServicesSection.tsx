@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-  import FadeIn from '../components/motion/FadeIn'
+import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
 import GradientButton from '../components/common/GradientButton'
 import FinalCta from './FinalCta'
@@ -66,8 +66,8 @@ export default function ServicesSection() {
           you need, whenever you need it.
         </FadeIn>
         <FadeIn delay={0.1} className="mt-10 flex flex-wrap justify-center gap-4">
-          <GradientButton to="/packages">Explore Packages</GradientButton>
-          <GradientButton to="/contact">Customise My Services</GradientButton>
+                   <Link to="/packages" className="inline-flex h-12 w-[260px] max-md:h-10 max-md:w-[220px] items-center justify-center rounded-full border-2 border-accent bg-bg font-head text-sm font-semibold text-fg transition hover:-translate-y-0.5">Explore Packages</Link>
+          <Link to="/contact" className="inline-flex h-12 w-[260px] max-md:h-10 max-md:w-[220px] items-center justify-center rounded-full border-2 border-accent bg-bg font-head text-sm font-semibold text-fg transition hover:-translate-y-0.5">Customise My Services</Link>
         </FadeIn>
       </section>
 
