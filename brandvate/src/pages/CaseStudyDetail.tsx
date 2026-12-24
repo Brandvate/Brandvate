@@ -146,8 +146,7 @@ export default function CaseStudyDetail() {
   items={panel.items}
   average={project.metrics.find((m) => m.label === 'Average Cost Per Lead')?.value}
 />
-                  ))}
-                </div>
+<p className="mt-4 font-sans text-xs text-body">{panel.note}</p>
                 <p className="mt-4 font-sans text-xs text-body">{panel.note}</p>
               </div>
             ))}
