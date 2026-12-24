@@ -142,12 +142,10 @@ export default function CaseStudyDetail() {
               <div key={panel.title} className="crystal rounded-3xl p-6">
                 <p className="font-head text-[10px] font-semibold uppercase tracking-[0.2em] text-body">{panel.source}</p>
                 <h3 className="mt-1 font-head text-xl font-semibold text-fg">{panel.title}</h3>
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  {panel.items.map(({ label, value }) => (
-                    <div key={label} className="rounded-2xl border border-line/70 bg-bg/60 p-3">
-                      <p className="font-sans text-base font-bold text-metric">{value}</p>
-                      <p className="mt-0.5 font-sans text-[11px] text-body">{label}</p>
-                    </div>
+                <EvidenceChart
+  items={panel.items}
+  average={project.metrics.find((m) => m.label === 'Average Cost Per Lead')?.value}
+/>
                   ))}
                 </div>
                 <p className="mt-4 font-sans text-xs text-body">{panel.note}</p>
