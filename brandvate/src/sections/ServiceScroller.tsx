@@ -94,7 +94,7 @@ export default function ServiceScroller() {
               colorMode="Single"
               balloonColor="#ffffff"
               anchorX={0}
-              density={window.innerWidth < 768 ? 29 : 44}
+              density={window.innerWidth < 768 ? 40 : 72}
               dotSize={window.innerWidth < 1024 ? Math.round(window.innerWidth * 0.17) : Math.min(ballSize, Math.round(window.innerHeight * 0.34))}
               images={logoImages}
             />
