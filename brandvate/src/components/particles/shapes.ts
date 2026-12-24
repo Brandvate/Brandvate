@@ -80,7 +80,7 @@ const flat = (parts: [number, () => P2][], depth = 0.12) => {
 }
 
 /** Thick line through the points. */
-const stroke = (pts: P2[], width = 0.08) => {
+const stroke = (pts: P2[], width = 0.06) => {
   const line = path(pts, false)
   return (): P2 => {
     const [x, y] = line()
@@ -103,21 +103,21 @@ const barGraph = flat([
 
 /** "www." */
 const www = flat([
-  ...[-2.4, -0.95, 0.5].map((x): [number, () => P2] => [
+  ...[-2.45, -0.95, 0.55].map((x): [number, () => P2] => [
     30,
-    stroke([[x, 0.7], [x + 0.33, -0.7], [x + 0.65, 0.3], [x + 0.97, -0.7], [x + 1.3, 0.7]]),
+    stroke([[x, 0.7], [x + 0.26, -0.7], [x + 0.525, 0.3], [x + 0.79, -0.7], [x + 1.05, 0.7]]),
   ]),
-  [3, circle(2.2, -0.6, 0.1)],
-  [3, fill(2.11, -0.69, 2.29, -0.51)],
+  [3, circle(2.15, -0.6, 0.1)],
+  [3, fill(2.06, -0.69, 2.24, -0.51)],
 ])
 
 /** "SMM" */
 const S: P2[] = [[1, 0.7], [0.75, 1], [0.25, 1], [0, 0.7], [0, 0.3], [0.25, 0.05], [0.75, -0.05], [1, -0.3], [1, -0.7], [0.75, -1], [0.25, -1], [0, -0.7]]
-const letterM = (x: number) => stroke([[x, -0.9], [x, 0.9], [x + 0.72, -0.15], [x + 1.45, 0.9], [x + 1.45, -0.9]])
+const letterM = (x: number) => stroke([[x, -0.9], [x, 0.9], [x + 0.625, -0.15], [x + 1.25, 0.9], [x + 1.25, -0.9]])
 const smm = flat([
-  [28, stroke(S.map(([x, y]): P2 => [-2.32 + x * 1.25, y * 0.9]))],
-  [36, letterM(-0.82)],
-  [36, letterM(0.88)],
+  [28, stroke(S.map(([x, y]): P2 => [-2.35 + x * 1.1, y * 0.9]))],
+  [36, letterM(-0.7)],
+  [36, letterM(1.1)],
 ])
 
 /** Wireframe globe: latitude rings, meridians and a light surface, tilted. */
@@ -186,10 +186,11 @@ export function buildWordmark(count: number, text = 'Brandvate'): Float32Array {
   return out
 }
 
-/** Points along the cube and the three rings, centred on 0 and about 2 units tall. */
+/** Points along the cube and the line graph, centred on 0 and about 2 units tall. */
 export function packageShapes(count: number) {
   const cube = [[100, 15, 165, 50], [165, 50, 165, 130], [165, 130, 100, 170], [100, 170, 35, 130], [35, 130, 35, 50], [35, 50, 100, 15], [35, 50, 100, 88], [100, 88, 165, 50], [100, 88, 100, 170]]
-  const rings = [[100, 58], [70, 112], [130, 112]]
+  const axes = path([[30, 20], [30, 160], [175, 160]], false)
+  const line = path([[42, 138], [75, 100], [102, 118], [132, 68], [170, 30]], false)
   const out = new Float32Array(count * 2)
   for (let n = 0; n < count; n++) {
     let x: number, y: number
@@ -200,21 +201,12 @@ export function packageShapes(count: number) {
       x = 100 + (x1 + (x2 - x1) * t - 100) * s
       y = 90 + (y1 + (y2 - y1) * t - 90) * s
     } else {
-      const [cx, cy] = rings[Math.floor(Math.random() * 3)]
-      const a = Math.random() * Math.PI * 2
-      const k = Math.random()
-      const turn = (Math.floor(Math.random() * 30) / 30) * Math.PI * 2
-      // half on the two ring edges, half on the small loops between them
-      let dx = Math.cos(a) * (k < 0.25 ? 49 : 23)
-      let dy = Math.sin(a) * (k < 0.25 ? 49 : 23)
-      if (k > 0.5) {
-        const lx = 36 + 13 * Math.cos(a)
-        const ly = 6 * Math.sin(a)
-        dx = lx * Math.cos(turn) - ly * Math.sin(turn)
-        dy = lx * Math.sin(turn) + ly * Math.cos(turn)
-      }
-      x = cx + dx
-      y = cy + dy
+      // two thirds on the line, the rest on the axes
+      const onLine = Math.random() < 0.67
+      ;[x, y] = onLine ? line() : axes()
+      const spread = onLine ? 6 : 2
+      x += (Math.random() - 0.5) * spread
+      y += (Math.random() - 0.5) * spread
     }
     out[n * 2] = (x - 100) / 90
     out[n * 2 + 1] = (90 - y) / 90
