@@ -1,8 +1,8 @@
 import usePageTitle from '../hooks/usePageTitle'
-import ServicesSection from '../sections/ServicesSection'
+import ProcessReplay from '../sections/ProcessReplay'
 
 export default function Services() {
   usePageTitle('Services')
 
-  return <ServicesSection />
+  return <ProcessReplay />
 }
