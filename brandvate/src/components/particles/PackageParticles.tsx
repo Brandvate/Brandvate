@@ -1,28 +1,44 @@
 import { useEffect, useRef } from 'react'
 
-const COUNT = 1400
 const TAU = Math.PI * 2
 const TURN_SECONDS = 12 // one full rotation; lower = faster
 
 type Vec = [number, number, number]
+type Line = [Vec, Vec]
 
-const CUBE_EDGES: [Vec, Vec][] = []
-for (const a of [-1, 1])
-  for (const b of [-1, 1])
-    CUBE_EDGES.push([[-1, a, b], [1, a, b]], [[a, -1, b], [a, 1, b]], [[a, b, -1], [a, b, 1]])
-
-const cubePoint = (): Vec => {
-  const [p, q] = CUBE_EDGES[Math.floor(Math.random() * CUBE_EDGES.length)]
-  const t = Math.random()
-  return p.map((v, i) => (v + (q[i] - v) * t) * 0.58 + (Math.random() - 0.5) * 0.03) as Vec
+/** A cube inside a cube, with the corners joined. */
+function cubeLines(): Line[] {
+  const corners: Vec[] = []
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push([x, y, z])
+  const scaled = (v: Vec, s: number) => v.map((n) => n * s) as Vec
+  const lines: Line[] = []
+  corners.forEach((a, i) => {
+    corners.slice(i + 1).forEach((b) => {
+      if (a.filter((n, k) => n !== b[k]).length !== 1) return // edges only
+      lines.push([scaled(a, 0.58), scaled(b, 0.58)], [scaled(a, 0.28), scaled(b, 0.28)])
+    })
+    lines.push([scaled(a, 0.58), scaled(a, 0.28)])
+  })
+  return lines
 }
 
-const ringPoint = (): Vec => {
-  const [cx, cy] = [[0, 0.34], [-0.33, -0.23], [0.33, -0.23]][Math.floor(Math.random() * 3)]
-  const a = Math.random() * TAU
-  const b = Math.random() * TAU
-  const r = 0.45 + 0.09 * Math.cos(b)
-  return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, 0.09 * Math.sin(b)]
+/** Three linked rings, each a wireframe tube. */
+function ringLines(): Line[] {
+  const lines: Line[] = []
+  for (const [cx, cy] of [[0, 0.34], [-0.33, -0.23], [0.33, -0.23]]) {
+    const point = (i: number, j: number): Vec => {
+      const a = (i / 48) * TAU
+      const b = (j / 8) * TAU
+      const r = 0.45 + 0.085 * Math.cos(b)
+      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, 0.085 * Math.sin(b)]
+    }
+    for (let i = 0; i < 48; i++)
+      for (let j = 0; j < 8; j++) {
+        lines.push([point(i, j), point(i + 1, j)]) // around the ring
+        if (i % 4 === 0) lines.push([point(i, j), point(i, j + 1)]) // around the tube
+      }
+  }
+  return lines
 }
 
 export default function PackageParticles({ index }: { index: number }) {
@@ -32,20 +48,9 @@ export default function PackageParticles({ index }: { index: number }) {
     const canvas = ref.current!
     const ctx = canvas.getContext('2d')!
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const points = Array.from({ length: COUNT }, () => ({
-      p: index === 0 ? cubePoint() : ringPoint(),
-      seed: Math.random(),
-      size: 1 + Math.random() * 1.8,
-    }))
-    const mouse = { x: -999, y: -999 }
+    const lines = index === 0 ? cubeLines() : ringLines()
+    const tilt = index === 0 ? 0.45 : 0.25
     let frame = 0
-
-    const onMove = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect()
-      mouse.x = e.clientX - r.left
-      mouse.y = e.clientY - r.top
-    }
-    addEventListener('pointermove', onMove)
 
     const draw = (time: number) => {
       const w = canvas.clientWidth
@@ -57,54 +62,38 @@ export default function PackageParticles({ index }: { index: number }) {
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
-      ctx.globalCompositeOperation = 'lighter'
 
-      const t = reduced ? 0 : time / 1000
-      const spin = reduced ? 0.6 : (t / TURN_SECONDS) * TAU
-      const tilt = index === 0 ? 0.45 : 0.2
+      const spin = reduced ? 0.6 : (time / 1000 / TURN_SECONDS) * TAU
       const unit = Math.min(h, w) * 0.48
 
-      for (const { p: [px, py, pz], seed, size } of points) {
-        // spin around the vertical axis, then tilt towards the viewer
-        const rx = px * Math.cos(spin) + pz * Math.sin(spin)
-        const rz = pz * Math.cos(spin) - px * Math.sin(spin)
-        const ry = py * Math.cos(tilt) - rz * Math.sin(tilt)
-        const depth = py * Math.sin(tilt) + rz * Math.cos(tilt)
-        const scale = 1 + depth * 0.12
-
-        let x = w / 2 + rx * unit * scale
-        let y = h / 2 - ry * unit * scale
-        const dx = x - mouse.x
-        const dy = y - mouse.y
-        const d = Math.hypot(dx, dy)
-        if (d < 50 && d > 0) {
-          x += (dx / d) * (50 - d) * 0.6
-          y += (dy / d) * (50 - d) * 0.6
-        }
-
-        const glint = Math.abs(Math.sin(t * (0.3 + seed) + seed * TAU)) ** 12
-        const s = size * scale
-        ctx.globalAlpha = Math.max(0.15, Math.min(1, 0.55 + depth * 0.3 + glint))
-        ctx.fillStyle = glint > 0.6 ? '#FFF1B8' : '#E5C158'
-
-        // diamond-shaped shard, slowly rotating
-        const c = Math.cos(seed * TAU + t * (seed - 0.5)) * s
-        const n = Math.sin(seed * TAU + t * (seed - 0.5)) * s
-        ctx.beginPath()
-        ctx.moveTo(x + c * 1.4, y + n * 1.4)
-        ctx.lineTo(x - n, y + c)
-        ctx.lineTo(x - c * 1.4, y - n * 1.4)
-        ctx.lineTo(x + n, y - c)
-        ctx.fill()
+      const project = ([px, py, pz]: Vec): Vec => {
+        const x = px * Math.cos(spin) + pz * Math.sin(spin)
+        const z = pz * Math.cos(spin) - px * Math.sin(spin)
+        const y = py * Math.cos(tilt) - z * Math.sin(tilt)
+        const depth = py * Math.sin(tilt) + z * Math.cos(tilt)
+        const scale = 1 + depth * 0.15
+        return [w / 2 + x * unit * scale, h / 2 - y * unit * scale, depth]
       }
+
+      lines
+        .map(([a, b]) => [project(a), project(b)])
+        .sort((m, n) => m[0][2] + m[1][2] - n[0][2] - n[1][2]) // back lines first
+        .forEach(([a, b]) => {
+          const near = Math.max(0, Math.min(1, (a[2] + b[2]) / 2 + 0.5))
+          ctx.strokeStyle = `hsl(44 72% ${40 + near * 34}%)`
+          ctx.globalAlpha = 0.25 + near * 0.75
+          ctx.lineWidth = index === 0 ? 0.8 + near * 1.8 : 0.4 + near * 0.8
+          ctx.beginPath()
+          ctx.moveTo(a[0], a[1])
+          ctx.lineTo(b[0], b[1])
+          ctx.stroke()
+        })
+
       frame = requestAnimationFrame(draw)
     }
     frame = requestAnimationFrame(draw)
 
-    return () => {
-      cancelAnimationFrame(frame)
-      removeEventListener('pointermove', onMove)
-    }
+    return () => cancelAnimationFrame(frame)
   }, [index])
 
   return <canvas ref={ref} aria-hidden="true" className="h-[clamp(80px,19svh,210px)] w-[clamp(100px,24svh,260px)]" />
