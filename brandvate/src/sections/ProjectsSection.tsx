@@ -14,22 +14,24 @@ export default function ProjectsSection() {
   const isMobile = window.matchMedia('(max-width: 639px)').matches
 
   return (
-    <section className="bg-bg px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-8 md:px-10 md:pb-24 md:pt-10">
+    <section className="bg-bg px-5 pb-16 pt-2 sm:px-8 sm:pb-20 md:px-10 md:pb-24">
       <div className="mx-auto max-w-6xl">
-    <div className="relative -mx-5 mb-10 flex min-h-[340px] flex-col justify-center overflow-hidden px-5 sm:-mx-8 sm:min-h-[400px] sm:px-8 md:-mx-10 md:px-10">
-          <StarburstGraph
-            background="transparent"
-            dotColor="#E5C158"
-            lineColors={BURST_COLORS}
-            density={isMobile ? 110 : 200}
-            dotSize={isMobile ? 4 : 6}
-            spread={50}
-            lineWidth={1}
-            cursor={{ hover: isMobile ? 0 : 100 }}
-            style={{ position: 'absolute', inset: 0, minWidth: 0, minHeight: 0 }}
-          />
-          {/* darkens the centre so the text stays readable */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,11,20,0.85),transparent_65%)]" />
+        <div className="relative -mx-5 mb-6 px-5 py-8 sm:-mx-8 sm:px-8 md:-mx-10 md:px-10">
+          {/* the burst keeps its size and spills past the text, so it adds no space */}
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[340px] -translate-y-1/2 sm:h-[400px]">
+            <StarburstGraph
+              background="transparent"
+              dotColor="#E5C158"
+              lineColors={BURST_COLORS}
+              density={isMobile ? 110 : 200}
+              dotSize={isMobile ? 4 : 6}
+              spread={50}
+              lineWidth={1}
+              cursor={{ hover: isMobile ? 0 : 100 }}
+              style={{ position: 'absolute', inset: 0, minWidth: 0, minHeight: 0 }}
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,11,20,0.85),transparent_65%)]" />
+          </div>
 
           <div className="relative">
             <FadeIn as="p" className="mb-3 text-center font-head text-xs uppercase tracking-[0.25em] text-accent">
