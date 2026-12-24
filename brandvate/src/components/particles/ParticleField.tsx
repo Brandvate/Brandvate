@@ -263,7 +263,7 @@ points.scale.setScalar(size)
             if (!r) continue
             const x = ((r.x + r.width / 2) / innerWidth) * 2 - 1
             const y = 1 - ((r.y + r.height / 2) / innerHeight) * 2
-            const unit = (r.height / innerHeight) * halfH
+            const unit = (r.height / innerHeight) * halfH * 1.1
             packs.setXYZ(n, x * halfW + art[n * 2] * unit, y * halfH + art[n * 2 + 1] * unit, 0)
           }
           packs.needsUpdate = true
