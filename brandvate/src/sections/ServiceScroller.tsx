@@ -88,7 +88,7 @@ export default function ServiceScroller() {
       <div className={pinned ? 'sticky top-0 grid h-[100svh] grid-cols-1 grid-rows-1 px-10 max-md:px-4 pb-3 pt-20 max-md:pt-16 max-md:pb-16 md:pb-10' : 'px-5 py-12 sm:px-8'}>
         {/* animation: full-size layer behind the text; balls rest in the middle and spread across the screen on hover */}
         {pinned && (
-          <div className="absolute inset-x-0 bottom-0 z-0 max-md:opacity-25" style={{ top: ballTop }}>
+          <div className="absolute inset-x-0 bottom-0 z-0 max-md:opacity-25" style={{ top: ballTop, transform: 'translateY(60px)' }}>
             <RubberSpheres
               background="transparent"
               colorMode="Single"
