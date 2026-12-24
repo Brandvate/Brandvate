@@ -1,9 +1,26 @@
-import ProcessReplay from './ProcessReplay'
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import FadeIn from '../components/motion/FadeIn'
+import SectionHeading from '../components/common/SectionHeading'
+import GradientButton from '../components/common/GradientButton'
+import FinalCta from './FinalCta'
+import ServiceScroller from './ServiceScroller'
+
+const steps = [
+  { title: 'Discover', text: 'We understand your business, audience, challenges and ambitions.' },
+  { title: 'Strategise', text: 'We identify the right services and create a plan around your goals.' },
+  { title: 'Create', text: 'We bring your vision to life through design, development and content.' },
+  { title: 'Launch', text: 'We introduce your brand, website or campaigns to the right audience.' },
+  { title: 'Optimise', text: 'We monitor performance, identify opportunities and refine our approach.' },
+]
+
+const pad = 'px-5 py-12 sm:px-8 md:px-10 md:py-16'
+const eyebrow = 'mb-4 text-center text-xs uppercase tracking-widest opacity-60'
+const intro = 'mx-auto max-w-2xl text-center text-base font-light leading-relaxed opacity-70 md:text-lg'
 
 const H = 130
 
-export default function ProcessReplay({ steps }: { steps: { title: string; text: string }[] }) {
+function RelayDiagram({ steps }: { steps: { title: string; text: string }[] }) {
   const [active, setActive] = useState(0)
   const [w, setW] = useState(0)
   const [ys, setYs] = useState<number[]>([])
@@ -97,5 +114,57 @@ export default function ProcessReplay({ steps }: { steps: { title: string; text:
       </ul>
       </div>
     </div>
+  )
+}
+
+export default function ProcessReplay() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="bg-bg px-5 pb-12 pt-6 text-center sm:px-8 md:px-10 md:pt-10">
+        <FadeIn>
+          <p className={eyebrow}>Our Services</p>
+          <h1 className="mx-auto mb-6 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-accent sm:text-5xl lg:text-6xl">
+            Everything Your Business Needs. All in One Place.
+          </h1>
+          <p className={`${intro} mb-10`}>
+            From creating your brand's identity to expanding its digital reach, we bring creativity, technology and
+            marketing together. Whether you're starting from scratch, strengthening your existing presence or looking
+            for a specific service, Brandvate has you covered.
+          </p>
+          <GradientButton onClick={() => document.getElementById('service-list')?.scrollIntoView({ behavior: 'smooth' })}>
+            Explore Our Services
+          </GradientButton>
+        </FadeIn>
+      </section>
+
+      {/* Services */}
+      <ServiceScroller />
+
+      {/* How we work */}
+      <section className={`bg-bg ${pad}`}>
+        <FadeIn as="p" className={eyebrow}>How We Work</FadeIn>
+        <SectionHeading className="mb-12 md:mb-16">From Understanding to Execution.</SectionHeading>
+        <RelayDiagram steps={steps} />
+      </section>
+
+      {/* Your choice */}
+      <section className={`bg-white text-alt-fg ${pad}`}>
+        <FadeIn as="p" className={`${eyebrow} text-alt-fg`}>Your Business. Your Choice.</FadeIn>
+        <SectionHeading className="mb-6">Pick One. Combine a Few. Or Leave It All to Us.</SectionHeading>
+        <FadeIn as="p" className={`${intro} text-alt-fg`}>
+          Every business has different requirements, priorities and budgets. Choose an individual service, combine
+          multiple solutions or explore our comprehensive packages. You have the flexibility to decide how much support
+          you need, whenever you need it.
+        </FadeIn>
+        <FadeIn delay={0.1} className="mt-10 flex flex-wrap justify-center gap-4">
+                   <Link to="/packages" className="inline-flex h-12 w-[260px] max-md:h-10 max-md:w-[220px] items-center justify-center rounded-full border-2 border-accent bg-bg font-head text-sm font-semibold text-fg transition hover:-translate-y-0.5">Explore Packages</Link>
+          <Link to="/contact" className="inline-flex h-12 w-[260px] max-md:h-10 max-md:w-[220px] items-center justify-center rounded-full border-2 border-accent bg-bg font-head text-sm font-semibold text-fg transition hover:-translate-y-0.5">Customise My Services</Link>
+        </FadeIn>
+      </section>
+
+      {/* Final CTA */}
+      <FinalCta />
+    </>
   )
 }
