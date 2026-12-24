@@ -48,7 +48,7 @@ export default function About() {
             </FadeIn>
           </div>
           <div className="min-w-0 h-72 md:h-[360px]">
-            <BerylCap legend="Brandvate" />
+                       <BerylCap legend="Brandvate" background="#070B14" advanced={{ grain: 0 }} />
           </div>
         </div>
       </section>
