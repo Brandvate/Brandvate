@@ -16,7 +16,7 @@ export default function ProjectsSection() {
   return (
     <section className="bg-bg px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-8 md:px-10 md:pb-24 md:pt-10">
       <div className="mx-auto max-w-6xl">
-        <div className="relative -mx-5 mb-14 flex min-h-[420px] flex-col justify-center overflow-hidden px-5 sm:-mx-8 sm:min-h-[600px] sm:px-8 md:-mx-10 md:px-10">
+    <div className="relative -mx-5 mb-10 flex min-h-[340px] flex-col justify-center overflow-hidden px-5 sm:-mx-8 sm:min-h-[400px] sm:px-8 md:-mx-10 md:px-10">
           <StarburstGraph
             background="transparent"
             dotColor="#E5C158"
