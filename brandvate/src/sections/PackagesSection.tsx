@@ -31,7 +31,7 @@ export default function PackagesSection() {
               ) : (
                 <div data-art={i} aria-hidden="true" className="h-[clamp(72px,11svh,210px)] w-[clamp(90px,17svh,230px)] md:h-[clamp(80px,20svh,260px)] md:w-[clamp(90px,22svh,260px)]">{i === 2 && <GemIcon />}</div>
               )}
-              <p className="mt-[1.5svh] font-head text-xs font-semibold uppercase tracking-[0.12em] text-accent">{featured ? 'Most popular' : 'Package'}</p>
+              <p className="mt-[1.5svh] font-head text-xs font-semibold uppercase tracking-[0.12em] text-accent">{featured ? 'Most popular' : '\u00a0'}</p>
               <h3 className="font-head text-[clamp(22px,4.4svh,36px)] font-bold uppercase leading-tight">{name}</h3>
               <p className="font-sans text-sm">{tagline}</p>
               <ul className="my-[1.5svh] flex flex-1 flex-col gap-[0.6svh] text-left">
@@ -44,7 +44,7 @@ export default function PackagesSection() {
               </ul>
               <Link
                 to={`/contact?package=${encodeURIComponent(name)}&focus=${encodeURIComponent(focusParam)}`}
-                className={`inline-flex h-10 w-[260px] max-w-full items-center justify-center gap-2 rounded-full border font-head text-sm font-semibold text-fg transition hover:-translate-y-0.5 ${i === 2 ? 'border-transparent bg-fg/10' : 'border-accent hover:bg-accent/10'}`}
+                className={`inline-flex h-10 w-[260px] max-w-full items-center justify-center gap-2 rounded-full border font-head text-sm font-semibold transition hover:-translate-y-0.5 hover:brightness-110 border-transparent bg-gradient-to-r from-[#C9A23F] via-[#F6E27A] to-[#C9A23F] text-[#2b1d00]`}
               >
                 {cta}
                 <ArrowUpRight size={16} />
