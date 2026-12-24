@@ -52,13 +52,13 @@ export default function ResultsStrip() {
   const reduce = !!useReducedMotion()
 
   return (
-    <div ref={ref} aria-label="Client achievements" className="grid w-full grid-cols-4 gap-y-2 rounded-2xl bg-card py-[1.2svh] md:grid-cols-7 md:divide-x md:divide-fg/20 md:pr-36">
+    <div ref={ref} aria-label="Client achievements" className="grid w-full grid-cols-4 gap-2 md:grid-cols-7 md:pr-36">
       {heroResults.map(({ value, label }, i) => (
         <div key={label} className="flex flex-col items-center px-2 text-center">
           <span className="font-sans text-lg font-bold tracking-tight text-accent sm:text-2xl">
             <CountUp value={value} play={inView} delay={i * 0.12} reduce={reduce} />
           </span>
-          <span className="font-sans text-[9px] font-medium uppercase tracking-[0.08em] text-fg sm:text-[11px]">{label}</span>
+          <span className="font-sans text-[9px] uppercase tracking-[0.1em] text-body sm:text-[11px]">{label}</span>
         </div>
       ))}
     </div>
