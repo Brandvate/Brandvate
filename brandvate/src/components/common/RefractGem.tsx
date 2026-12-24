@@ -245,7 +245,7 @@ void main() {
                + pow( max( dot( n, hKey ), 0.0 ), uSpecular * 4.0 ) * 1.2;
     col += uShine * spec;
 
-    float a = clamp( 0.32 + fres * 0.7 + spec, 0.0, 1.0 );
+    float a = clamp( 0.55 + fres * 0.7 + spec, 0.0, 1.0 );
     // Premultiplied over additive blending: the far facets shine through the
     // near ones instead of being hidden, which is what a clear stone does.
     gl_FragColor = vec4( col * a, a );
@@ -749,7 +749,7 @@ export function GemIcon() {
     }
     return (
         <div onPointerMove={tilt} onPointerLeave={(e) => (e.currentTarget.style.transform = "")} className="h-full w-full transition-transform duration-200 ease-out max-md:pointer-events-none">
-                        <RefractGem tint="#3b4a86" shine="#9aa4c8" speed={6} sizePercent={120} style={{ minWidth: 0, minHeight: 0 }} />
+            <RefractGem tint="#3b4a86" shine="#9aa4c8" speed={6} sizePercent={120} style={{ minWidth: 0, minHeight: 0 }} />
         </div>
     )
 }
