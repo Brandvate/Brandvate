@@ -37,7 +37,7 @@ export default function Home() {
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const smooth = new Lenis()
+    const smooth = new Lenis({ wheelMultiplier: 0.6 })
     smooth.on('scroll', ScrollTrigger.update)
     const tick = (time: number) => smooth.raf(time * 1000)
     gsap.ticker.add(tick)
