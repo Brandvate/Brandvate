@@ -1,4 +1,5 @@
-import FadeIn from '../components/motion/FadeIn'
+import { Link } from 'react-router-dom'
+  import FadeIn from '../components/motion/FadeIn'
 import SectionHeading from '../components/common/SectionHeading'
 import GradientButton from '../components/common/GradientButton'
 import FinalCta from './FinalCta'
